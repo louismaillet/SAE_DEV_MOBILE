@@ -32,7 +32,7 @@ JOIN TERMINAL T_Arrivee_Final ON V2.id_terminal_arrivee = T_Arrivee_Final.id_ter
 JOIN AEROPORT A_Arrivee_Final ON T_Arrivee_Final.id_aeroport = A_Arrivee_Final.id_aeroport
 JOIN VILLE V_Destination ON A_Arrivee_Final.id_ville = V_Destination.id_ville
 WHERE V_Paris.nom_ville = 'Paris'
-AND ( V2.date_depart > V1.date_arrivee OR (V2.date_depart = V1.date_arrivee AND V2.heure_depart > V1.heure_arrivee))
+AND V2.date_heure_depart > V1.date_heure_arrivee
 AND V_Destination.nom_ville <> 'Paris';
 
 
@@ -52,6 +52,6 @@ JOIN TERMINAL T_Final ON Vol3.id_terminal_arrivee = T_Final.id_terminal
 JOIN AEROPORT A_Final ON T_Final.id_aeroport = A_Final.id_aeroport
 JOIN VILLE V_Dest ON A_Final.id_ville = V_Dest.id_ville
 WHERE V_Paris.nom_ville = 'Paris'
-AND (Vol2.date_depart > Vol1.date_arrivee OR (Vol2.date_depart = Vol1.date_arrivee AND Vol2.heure_depart > Vol1.heure_arrivee)) -- on verifie juste que la 2eme correspondance part apres l'arrivee de la 1ere
-AND (Vol3.date_depart > Vol2.date_arrivee OR (Vol3.date_depart = Vol2.date_arrivee AND Vol3.heure_depart > Vol2.heure_arrivee)) -- idem pour la 3eme
+AND Vol2.date_heure_depart > Vol1.date_heure_arrivee -- on verifie juste que la 2eme correspondance part apres l'arrivee de la 1ere
+AND Vol3.date_heure_depart > Vol2.date_heure_arrivee -- idem pour la 3eme
 AND V_Dest.nom_ville <> 'Paris'; -- et on enleve paris des resultats

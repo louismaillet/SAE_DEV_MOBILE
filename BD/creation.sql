@@ -25,7 +25,6 @@ COLUMN HEURE_DEPART FORMAT A10;
 COLUMN HEURE_ARRIVEE FORMAT A10;
 
 -- création des tables
-
 CREATE TABLE PAYS (
     id_pays NUMBER PRIMARY KEY,
     nom_pays VARCHAR2(50) NOT NULL
@@ -60,10 +59,8 @@ CREATE TABLE COMPAGNIE (
 
 CREATE TABLE VOL (
     num_vol NUMBER PRIMARY KEY,
-    date_depart DATE NOT NULL,
-    heure_depart TIMESTAMP NOT NULL,
-    date_arrivee DATE NOT NULL,
-    heure_arrivee TIMESTAMP NOT NULL,
+    date_heure_depart TIMESTAMP NOT NULL,
+    date_heure_arrivee TIMESTAMP NOT NULL,
     id_terminal_depart NUMBER NOT NULL,
     id_terminal_arrivee NUMBER NOT NULL,
     id_compagnie NUMBER NOT NULL,
