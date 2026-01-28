@@ -1,108 +1,93 @@
-INSERT INTO PAYS (id_pays, nom_pays) VALUES
-(1, 'France'), (2, 'USA'), (3, 'Brésil'), (4, 'Allemagne'), (5, 'Japon');
 
-INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES
-(1, 'Paris', 1),
-(2, 'New York', 2),
-(3, 'Los Angeles', 2),
-(4, 'Rio de Janeiro', 3),
-(5, 'Berlin', 4),
-(6, 'Tokyo', 5);
+-- 1. PAYS
+INSERT INTO PAYS (id_pays, nom_pays) VALUES (1, 'France');
+INSERT INTO PAYS (id_pays, nom_pays) VALUES (2, 'USA');
+INSERT INTO PAYS (id_pays, nom_pays) VALUES (3, 'Brésil');
+INSERT INTO PAYS (id_pays, nom_pays) VALUES (4, 'Allemagne');
+INSERT INTO PAYS (id_pays, nom_pays) VALUES (5, 'Japon');
 
-INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES
-(1, 'CDG', 1),
-(2, 'JFK', 2),
-(3, 'LAX', 3),
-(4, 'GIG', 4),
-(5, 'TXL', 5),
-(6, 'HND', 6);
+-- 2. VILLE
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (1, 'Paris', 1);
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (2, 'New York', 2);
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (3, 'Los Angeles', 2);
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (4, 'Rio de Janeiro', 3);
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (5, 'Berlin', 4);
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (6, 'Tokyo', 5);
 
-INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES
-(1, 'CDG256', 1),
-(2, 'CDG789', 1),
-(3, 'JFK625', 2),
-(4, 'JFK754', 2),
-(5, 'GIG12', 4),
-(6, 'GIG761', 4),
-(7, 'TXL1', 5),
-(8, 'TXL2', 5),
-(9, 'HND1', 6),
-(10, 'HND2', 6);
+-- 3. AEROPORT
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (1, 'CDG', 1);
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (2, 'JFK', 2);
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (3, 'LAX', 3);
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (4, 'GIG', 4);
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (5, 'TXL', 5);
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (6, 'HND', 6);
 
-INSERT INTO COMPAGNIE (id_compagnie, nom_compagnie) VALUES
-(1, 'Air France'),
-(2, 'Delta Airlines'),
-(3, 'Lufthansa'),
-(4, 'Japan Airlines');
+-- 4. TERMINAL
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (1, 'CDG256', 1);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (2, 'CDG789', 1);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (3, 'LAX345', 3);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (4, 'LAX890', 3);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (5, 'JFK625', 2);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (6, 'JFK754', 2);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (7, 'GIG12', 4);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (8, 'GIG761', 4);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (9, 'TXL1', 5);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (10, 'TXL2', 5);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (11, 'HND1', 6);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (12, 'HND2', 6);
 
--- 100 vols générés automatiquement
-INSERT INTO VOL (num_vol, date_depart, heure_depart, date_arrivee, heure_arrivee, id_terminal_depart, id_terminal_arrivee, id_compagnie) VALUES
-(401, '2023-07-01', '08:15:00', '2023-07-01', '16:15:00', 1, 3, 1),
-(402, '2023-07-01', '09:30:00', '2023-07-01', '17:30:00', 2, 4, 2),
-(403, '2023-07-01', '10:45:00', '2023-07-01', '18:45:00', 3, 5, 3),
--- 404 not found
-(405, '2023-07-02', '07:15:00', '2023-07-02', '15:15:00', 1, 5, 1),
-(406, '2023-07-02', '08:30:00', '2023-07-02', '16:30:00', 2, 6, 2),
-(407, '2023-07-03', '09:45:00', '2023-07-03', '17:45:00', 3, 1, 3),
-(408, '2023-07-03', '11:00:00', '2023-07-03', '19:00:00', 4, 2, 4),
-(409, '2023-07-03', '12:15:00', '2023-07-03', '20:15:00', 1, 4, 1),
-(410, '2023-07-04', '05:30:00', '2023-07-04', '13:30:00', 2, 3, 2),
-(411, '2023-07-04', '06:45:00', '2023-07-04', '14:45:00', 3, 6, 3),
-(412, '2023-07-04', '08:00:00', '2023-07-04', '16:00:00', 4, 5, 4),
-(413, '2023-07-05', '09:15:00', '2023-07-05', '17:15:00', 1, 6, 1),
-(414, '2023-07-05', '10:30:00', '2023-07-05', '18:30:00', 2, 1, 2),
-(415, '2023-07-05', '11:45:00', '2023-07-05', '19:45:00', 3, 2, 3),
-(416, '2023-07-06', '07:00:00', '2023-07-06', '15:00:00', 4, 1, 4),
-(417, '2023-07-06', '08:15:00', '2023-07-06', '16:15:00', 1, 3, 1),
-(418, '2023-07-06', '09:30:00', '2023-07-06', '17:30:00', 2, 4, 2),
-(419, '2023-07-07', '10:45:00', '2023-07-07', '18:45:00', 3, 5, 3),
-(420, '2023-07-07', '06:00:00', '2023-07-07', '14:00:00', 4, 6, 4),
-(421, '2023-07-07', '07:15:00', '2023-07-07', '15:15:00', 1, 5, 1),
-(422, '2023-07-08', '08:30:00', '2023-07-08', '16:30:00', 2, 6, 2),
-(423, '2023-07-08', '09:45:00', '2023-07-08', '17:45:00', 3, 1, 3),
-(424, '2023-07-08', '11:00:00', '2023-07-08', '19:00:00', 4, 2, 4),
-(425, '2023-07-09', '12:15:00', '2023-07-09', '20:15:00', 1, 4, 1),
-(426, '2023-07-09', '05:30:00', '2023-07-09', '13:30:00', 2, 3, 2),
-(427, '2023-07-09', '06:45:00', '2023-07-09', '14:45:00', 3, 6, 3),
-(428, '2023-07-10', '08:00:00', '2023-07-10', '16:00:00', 4, 5, 4),
-(429, '2023-07-10', '09:15:00', '2023-07-10', '17:15:00', 1, 6, 1),
-(430, '2023-07-10', '10:30:00', '2023-07-10', '18:30:00', 2, 1, 2),
-(431, '2023-07-11', '11:45:00', '2023-07-11', '19:45:00', 3, 2, 3),
-(432, '2023-07-11', '07:00:00', '2023-07-11', '15:00:00', 4, 1, 4),
-(433, '2023-07-11', '08:15:00', '2023-07-11', '16:15:00', 1, 3, 1),
-(434, '2023-07-12', '09:30:00', '2023-07-12', '17:30:00', 2, 4, 2),
-(435, '2023-07-12', '10:45:00', '2023-07-12', '18:45:00', 3, 5, 3),
-(436, '2023-07-12', '06:00:00', '2023-07-12', '14:00:00', 4, 6, 4),
-(437, '2023-07-13', '07:15:00', '2023-07-13', '15:15:00', 1, 5, 1),
-(438, '2023-07-13', '08:30:00', '2023-07-13', '16:30:00', 2, 6, 2),
-(439, '2023-07-13', '09:45:00', '2023-07-13', '17:45:00', 3, 1, 3),
-(440, '2023-07-14', '11:00:00', '2023-07-14', '19:00:00', 4, 2, 4),
-(441, '2023-07-14', '12:15:00', '2023-07-14', '20:15:00', 1, 4, 1),
-(442, '2023-07-14', '05:30:00', '2023-07-14', '13:30:00', 2, 3, 2),
-(443, '2023-07-15', '06:45:00', '2023-07-15', '14:45:00', 3, 6, 3),
-(444, '2023-07-15', '08:00:00', '2023-07-15', '16:00:00', 4, 5, 4),
-(445, '2023-07-15', '09:15:00', '2023-07-15', '17:15:00', 1, 6, 1),
-(446, '2023-07-16', '10:30:00', '2023-07-16', '18:30:00', 2, 1, 2),
-(447, '2023-07-16', '11:45:00', '2023-07-16', '19:45:00', 3, 2, 3),
-(448, '2023-07-16', '07:00:00', '2023-07-16', '15:00:00', 4, 1, 4),
-(449, '2023-07-17', '08:15:00', '2023-07-17', '16:15:00', 1, 3, 1),
-(450, '2023-07-17', '09:30:00', '2023-07-17', '17:30:00', 2, 4, 2),
-(451, '2023-07-17', '10:45:00', '2023-07-17', '18:45:00', 3, 5, 3),
-(452, '2023-07-18', '06:00:00', '2023-07-18', '14:00:00', 4, 6, 4),
-(453, '2023-07-18', '07:15:00', '2023-07-18', '15:15:00', 1, 5, 1),
-(454, '2023-07-18', '08:30:00', '2023-07-18', '16:30:00', 2, 6, 2),
-(455, '2023-07-19', '09:45:00', '2023-07-19', '17:45:00', 3, 1, 3);
+-- 5. COMPAGNIE
+INSERT INTO COMPAGNIE (id_compagnie, nom_compagnie) VALUES (1, 'Air France');
+INSERT INTO COMPAGNIE (id_compagnie, nom_compagnie) VALUES (2, 'Delta Airlines');
+INSERT INTO COMPAGNIE (id_compagnie, nom_compagnie) VALUES (3, 'Lufthansa');
+INSERT INTO COMPAGNIE (id_compagnie, nom_compagnie) VALUES (4, 'Japan Airlines');
+
+-- 6. VOLS (Dates et Heures synchronisées)
+-- Paris -> New York
+INSERT INTO VOL VALUES (405, TO_DATE('2023-07-02','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-02 07:15:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-07-02','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-02 15:15:00','YYYY-MM-DD HH24:MI:SS'), 1, 5, 1);
+INSERT INTO VOL VALUES (404, TO_DATE('2023-07-02','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-02 06:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-07-02','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-02 14:00:00','YYYY-MM-DD HH24:MI:SS'), 1, 6, 4);
+
+-- Paris -> LA / Rio
+INSERT INTO VOL VALUES (406, TO_DATE('2023-07-03','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-03 11:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-07-03','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-03 19:00:00','YYYY-MM-DD HH24:MI:SS'), 2, 3, 2);
+INSERT INTO VOL VALUES (408, TO_DATE('2023-07-03','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-03 11:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-07-03','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-03 19:00:00','YYYY-MM-DD HH24:MI:SS'), 2, 7, 2);
+
+-- LA -> Rio / Berlin
+INSERT INTO VOL VALUES (407, TO_DATE('2023-07-03','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-03 20:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-07-04','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-04 04:00:00','YYYY-MM-DD HH24:MI:SS'), 3, 7, 2);
+INSERT INTO VOL VALUES (411, TO_DATE('2023-07-03','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-03 08:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-07-03','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-03 16:00:00','YYYY-MM-DD HH24:MI:SS'), 4, 9, 2);
+
+-- NY -> LA
+INSERT INTO VOL VALUES (410, TO_DATE('2023-07-02','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-02 16:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-07-02','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-02 22:00:00','YYYY-MM-DD HH24:MI:SS'), 5, 4, 1);
+
+-- Berlin -> Rio / NY
+INSERT INTO VOL VALUES (777, TO_DATE('2023-09-15','YYYY-MM-DD'), TO_TIMESTAMP('2023-09-15 14:30:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-09-15','YYYY-MM-DD'), TO_TIMESTAMP('2023-09-15 22:30:00','YYYY-MM-DD HH24:MI:SS'), 10, 7, 3);
+INSERT INTO VOL VALUES (412, TO_DATE('2023-07-04','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-04 10:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-07-05','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-05 04:00:00','YYYY-MM-DD HH24:MI:SS'), 9, 5, 3);
+
+-- Rio -> Tokyo
+INSERT INTO VOL VALUES (413, TO_DATE('2023-07-05','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-05 09:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-07-05','YYYY-MM-DD'), TO_TIMESTAMP('2023-07-05 17:00:00','YYYY-MM-DD HH24:MI:SS'), 7, 11, 1);
 
 
+-- 1. Nouvelles Villes
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (7, 'V1', 1);
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (8, 'V2', 5);
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (9, 'V3', 5);
+INSERT INTO VILLE (id_ville, nom_ville, id_pays) VALUES (10, 'V4', 5);
 
+-- 2. Nouveaux Aéroports
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (7, 'ARE1', 7);
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (8, 'ARE2', 8);
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (9, 'ARE3', 9);
+INSERT INTO AEROPORT (id_aeroport, nom_aeroport, id_ville) VALUES (10, 'ARE4', 10);
 
+-- 3. Nouveaux Terminaux
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (13, 'T5', 7);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (14, 'T3', 8);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (15, 'T1', 9);
+INSERT INTO TERMINAL (id_terminal, nom_terminal, id_aeroport) VALUES (16, 'T1', 10);
 
+-- 4. Vols qui fait paris -> V1 -> V2 -> V3 -> V4
+INSERT INTO VOL VALUES (501, TO_DATE('2023-10-01','YYYY-MM-DD'), TO_TIMESTAMP('2023-10-01 08:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-10-01','YYYY-MM-DD'), TO_TIMESTAMP('2023-10-01 09:30:00','YYYY-MM-DD HH24:MI:SS'), 1, 13, 1);
+INSERT INTO VOL VALUES (502, TO_DATE('2023-10-01','YYYY-MM-DD'), TO_TIMESTAMP('2023-10-01 12:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-10-01','YYYY-MM-DD'), TO_TIMESTAMP('2023-10-01 22:00:00','YYYY-MM-DD HH24:MI:SS'), 13, 14, 3);
+INSERT INTO VOL VALUES (503, TO_DATE('2023-10-02','YYYY-MM-DD'), TO_TIMESTAMP('2023-10-02 01:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-10-02','YYYY-MM-DD'), TO_TIMESTAMP('2023-10-02 13:00:00','YYYY-MM-DD HH24:MI:SS'), 14, 15, 4);
+INSERT INTO VOL VALUES (504, TO_DATE('2023-10-02','YYYY-MM-DD'), TO_TIMESTAMP('2023-10-02 16:00:00','YYYY-MM-DD HH24:MI:SS'), TO_DATE('2023-10-03','YYYY-MM-DD'), TO_TIMESTAMP('2023-10-03 02:00:00','YYYY-MM-DD HH24:MI:SS'), 15, 16, 2);
 
-
-
-
-
-INSERT INTO VOL(num_vol, date_depart, heure_depart, date_arrivee, heure_arrivee, id_terminal_depart, id_terminal_arrivee, id_compagnie) VALUES
-(404, '2023-07-02', '06:00:00', '2023-07-02', '14:00:00', 1, 6, 4),
-(789, '2023-08-01', '12:00:00', '2023-08-01', '20:00:00', 6, 10, 2),
-(777, '2023-09-15', '14:30:00', '2023-09-15', '22:30:00', 10, 7, 3);
+COMMIT;

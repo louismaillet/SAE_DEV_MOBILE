@@ -1,3 +1,3 @@
-source creation.sql;
-source insertion.sql;
-source requete.sql;
+@creation.sql;
+@insertion.sql;
+@requete.sql;
