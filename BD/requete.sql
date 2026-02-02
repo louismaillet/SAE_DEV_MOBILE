@@ -1,4 +1,5 @@
 -- (a) Donner les villes que nous pouvons atteindre par vols directs qui partent de Paris.
+-- (a) Donner les villes que nous pouvons atteindre par vols directs qui partent de Paris.
 SELECT DISTINCT V_Arrivee.nom_ville 
 FROM VILLE V_Depart
 JOIN AEROPORT A_Depart ON V_Depart.id_ville = A_Depart.id_ville
@@ -16,8 +17,6 @@ WHERE V_Depart.nom_ville = 'Paris';
 -- puis on fait une jointure sur les vols on recup le terminal d'arrivee du premier vol et le terminal de depart du deuxieme vol
 -- ensuite on recupere la destination finale via les aeroports et terminaux again 
 -- et on verifie les dates et sinon les horaires et on enleve paris pour evite de faire paris - correspondance - paris qui est inutile
-
-
 
 
 SELECT DISTINCT V_Destination.nom_ville
