@@ -1,0 +1,21 @@
+CREATE (:Ville {nom:"Paris"});
+CREATE (:Ville {nom:"Rio"});
+CREATE (:Ville {nom:"New York"});
+CREATE (:Ville {nom:"Tokyo"});
+CREATE (:Ville {nom:"Londres"});
+
+
+
+MATCH (a:Ville {nom:"Paris"}),(b:Ville {nom:"Rio"})
+MATCH (a:Ville {nom:"Paris"}),(b:Ville {nom:"New York"})
+MATCH (a:Ville {nom:"New York"}),(b:Ville {nom:"Tokyo"})
+MATCH (a:Ville {nom:"Londres"}),(b:Ville {nom:"Paris"})
+
+
+MATCH path = (v1:Ville)-[:VOL*]->(v2:Ville)
+WHERE v1.nom <> v2.nom
+RETURN
+    v1.nom AS Depart,
+    v2.nom AS Arrivee,
+    length(path) AS Distance
+ORDER BY Depart, Arrivee;
