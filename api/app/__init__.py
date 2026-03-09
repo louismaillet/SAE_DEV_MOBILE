@@ -9,6 +9,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from app.api import register_namespaces
 from app.extensions import api, db
 from app.models import Base
+from app.seed import register_seed_command, seed_database
 
 
 def _enable_sqlite_foreign_keys(dbapi_connection: Any, _connection_record: Any) -> None:
@@ -23,6 +24,7 @@ def create_app() -> Flask:
     app.config["SQLALCHEMY_ENGINES"] = {"default": "sqlite:///flights.sqlite"}
 
     db.init_app(app)
+    register_seed_command(app)
     register_namespaces()
     api.init_app(app)
 
@@ -40,5 +42,6 @@ def create_app() -> Flask:
         with db.engine.connect() as connection:
             connection.exec_driver_sql("PRAGMA foreign_keys=ON")
         Base.metadata.create_all(db.engine)
+        seed_database(reset=True, flights_count=30, seed=None)
 
     return app

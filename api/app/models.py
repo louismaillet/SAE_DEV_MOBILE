@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -29,8 +29,8 @@ class AirportModel(Base):
     name: Mapped[str] = mapped_column(String(180), nullable=False, unique=True)
     city: Mapped[str] = mapped_column(String(120), nullable=False)
     country: Mapped[str] = mapped_column(String(120), nullable=False)
-    coordinate_x: Mapped[float]
-    coordinate_y: Mapped[float]
+    coordinate_x: Mapped[float] = mapped_column(Float, nullable=False)
+    coordinate_y: Mapped[float] = mapped_column(Float, nullable=False)
 
     departing_flights: Mapped[list[FlightModel]] = relationship(
         foreign_keys="FlightModel.departure_airport_id",

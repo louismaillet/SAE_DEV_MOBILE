@@ -1,6 +1,5 @@
 from flask import request
 from flask_restx import Namespace, Resource, fields
-from werkzeug.exceptions import BadRequest
 
 from app.extensions import db
 from app.models import AirportModel
