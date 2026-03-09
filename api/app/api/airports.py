@@ -1,6 +1,5 @@
 from flask import request
 from flask_restx import Namespace, Resource, fields
-from werkzeug.exceptions import BadRequest
 
 from app.extensions import db
 from app.models import AirportModel
@@ -14,6 +13,8 @@ airport_model = ns.model(
         "name": fields.String(required=True, description="Unique airport name"),
         "city": fields.String(required=True, description="Airport city"),
         "country": fields.String(required=True, description="Airport country"),
+        "coordinate_x": fields.Float(description="Airport coordinate X"),
+        "coordinate_y": fields.Float(description="Airport coordinate Y"),
     },
 )
 
@@ -49,6 +50,9 @@ class AirportResource(Resource):
         airport.name = payload["name"].strip()
         airport.city = payload["city"].strip()
         airport.country = payload["country"].strip()
+        airport.coordinate_x = payload.get("coordinate_x")
+        airport.coordinate_y = payload.get("coordinate_y")
+
         db.session.commit()
         return airport
 
