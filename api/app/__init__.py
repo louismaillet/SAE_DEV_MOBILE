@@ -7,7 +7,7 @@ from werkzeug.exceptions import BadRequest
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.api import register_namespaces
-from app.extensions import api, db
+from app.extensions import api, cors, db
 from app.models import Base
 
 
@@ -23,6 +23,7 @@ def create_app() -> Flask:
     app.config["SQLALCHEMY_ENGINES"] = {"default": "sqlite:///flights.sqlite"}
 
     db.init_app(app)
+    cors.init_app(app)
     register_namespaces()
     api.init_app(app)
 
