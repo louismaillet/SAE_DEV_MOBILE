@@ -58,6 +58,13 @@ flight_model = ns.model(
     },
 )
 
+itinerary_model = ns.model(
+    "Itinerary",
+    {
+        "flights": fields.List(fields.Nested(flight_model)),
+    },
+)
+
 
 def _parse_datetime(value: object, field_name: str) -> datetime:
     if not isinstance(value, str) or not value.strip():
@@ -136,6 +143,59 @@ def _get_flight_or_abort(airline_id: int, number: str, departure_at: str) -> Fli
     return db.get_or_abort(FlightModel, (airline_id, number, departure_at_dt))
 
 
+def _find_itineraries(
+    departure_airport_id: int,
+    arrival_airport_id: int,
+    max_stops: int,
+) -> list[list[FlightModel]]:
+    """Find all flight paths from departure to arrival airport using DFS."""
+    all_flights = (
+        db.session.query(FlightModel)
+        .options(
+            joinedload(FlightModel.departure_airport),
+            joinedload(FlightModel.arrival_airport),
+        )
+        .order_by(FlightModel.departure_at)
+        .all()
+    )
+
+    flights_by_departure: dict[int, list[FlightModel]] = {}
+    for flight in all_flights:
+        flights_by_departure.setdefault(flight.departure_airport_id, []).append(flight)
+
+    results: list[list[FlightModel]] = []
+
+    def _search(
+        current_airport_id: int,
+        visited: set[int],
+        path: list[FlightModel],
+        last_arrival_at: datetime | None,
+    ) -> None:
+        if len(path) > max_stops + 1:
+            return
+
+        for flight in flights_by_departure.get(current_airport_id, []):
+            if flight.arrival_airport_id in visited:
+                continue
+            if last_arrival_at is not None and flight.departure_at < last_arrival_at:
+                continue
+
+            new_path = path + [flight]
+
+            if flight.arrival_airport_id == arrival_airport_id:
+                results.append(new_path)
+            else:
+                _search(
+                    flight.arrival_airport_id,
+                    visited | {flight.arrival_airport_id},
+                    new_path,
+                    flight.scheduled_arrival_at,
+                )
+
+    _search(departure_airport_id, {departure_airport_id}, [], None)
+    return results
+
+
 @ns.route("/")
 class FlightListResource(Resource):
     @ns.marshal_list_with(flight_model)
@@ -161,6 +221,42 @@ class FlightListResource(Resource):
         db.session.commit()
         db.session.refresh(flight)
         return flight, 201
+
+
+@ns.route("/search")
+class FlightSearchResource(Resource):
+    @ns.doc(
+        params={
+            "departure_airport_id": "Departure airport ID (required)",
+            "arrival_airport_id": "Arrival airport ID (required)",
+            "max_stops": "Maximum number of stops (default: 3)",
+        },
+    )
+    @ns.marshal_list_with(itinerary_model)
+    def get(self):
+        departure_airport_id = request.args.get("departure_airport_id", type=int)
+        arrival_airport_id = request.args.get("arrival_airport_id", type=int)
+        max_stops = request.args.get("max_stops", default=3, type=int)
+
+        if departure_airport_id is None:
+            raise BadRequest("'departure_airport_id' query parameter is required")
+        if arrival_airport_id is None:
+            raise BadRequest("'arrival_airport_id' query parameter is required")
+        if departure_airport_id == arrival_airport_id:
+            raise BadRequest(
+                "'departure_airport_id' and 'arrival_airport_id' must be different"
+            )
+
+        if db.session.get(AirportModel, departure_airport_id) is None:
+            raise BadRequest("Unknown 'departure_airport_id'")
+        if db.session.get(AirportModel, arrival_airport_id) is None:
+            raise BadRequest("Unknown 'arrival_airport_id'")
+
+        itineraries = _find_itineraries(
+            departure_airport_id, arrival_airport_id, max_stops
+        )
+
+        return [{"flights": it} for it in itineraries]
 
 
 @ns.route("/<int:airline_id>/<string:number>/<string:departure_at>")
