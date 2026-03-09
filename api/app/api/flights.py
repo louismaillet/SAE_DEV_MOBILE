@@ -31,6 +31,8 @@ airport_embedded_model = ns.model(
         "name": fields.String,
         "city": fields.String,
         "country": fields.String,
+        "coordinate_x": fields.Float,
+        "coordinate_y": fields.Float,
     },
 )
 

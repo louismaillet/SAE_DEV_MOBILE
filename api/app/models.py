@@ -29,6 +29,8 @@ class AirportModel(Base):
     name: Mapped[str] = mapped_column(String(180), nullable=False, unique=True)
     city: Mapped[str] = mapped_column(String(120), nullable=False)
     country: Mapped[str] = mapped_column(String(120), nullable=False)
+    coordinate_x: Mapped[float]
+    coordinate_y: Mapped[float]
 
     departing_flights: Mapped[list[FlightModel]] = relationship(
         foreign_keys="FlightModel.departure_airport_id",
