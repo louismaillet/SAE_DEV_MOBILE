@@ -15,6 +15,8 @@ part 'airport.g.dart';
 /// * [name] - Unique airport name
 /// * [city] - Airport city
 /// * [country] - Airport country
+/// * [coordinateX] - Airport coordinate X
+/// * [coordinateY] - Airport coordinate Y
 @BuiltValue()
 abstract class Airport implements Built<Airport, AirportBuilder> {
   /// Airport identifier
@@ -32,6 +34,14 @@ abstract class Airport implements Built<Airport, AirportBuilder> {
   /// Airport country
   @BuiltValueField(wireName: r'country')
   String get country;
+
+  /// Airport coordinate X
+  @BuiltValueField(wireName: r'coordinate_x')
+  num? get coordinateX;
+
+  /// Airport coordinate Y
+  @BuiltValueField(wireName: r'coordinate_y')
+  num? get coordinateY;
 
   Airport._();
 
@@ -78,6 +88,20 @@ class _$AirportSerializer implements PrimitiveSerializer<Airport> {
       object.country,
       specifiedType: const FullType(String),
     );
+    if (object.coordinateX != null) {
+      yield r'coordinate_x';
+      yield serializers.serialize(
+        object.coordinateX,
+        specifiedType: const FullType(num),
+      );
+    }
+    if (object.coordinateY != null) {
+      yield r'coordinate_y';
+      yield serializers.serialize(
+        object.coordinateY,
+        specifiedType: const FullType(num),
+      );
+    }
   }
 
   @override
@@ -128,6 +152,20 @@ class _$AirportSerializer implements PrimitiveSerializer<Airport> {
             specifiedType: const FullType(String),
           ) as String;
           result.country = valueDes;
+          break;
+        case r'coordinate_x':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(num),
+          ) as num;
+          result.coordinateX = valueDes;
+          break;
+        case r'coordinate_y':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(num),
+          ) as num;
+          result.coordinateY = valueDes;
           break;
         default:
           unhandled.add(key);

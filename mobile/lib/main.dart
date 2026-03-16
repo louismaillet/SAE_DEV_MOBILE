@@ -23,7 +23,7 @@ class TD2App extends StatelessWidget {
       child: Consumer<SettingViewModel>(
         builder: (context, settingViewModel, child){
           return MaterialApp(
-          title: 'TD2',
+          title: 'Flight Apps',
           theme: settingViewModel.isDark ? MyTheme.dark() : MyTheme.light(),
           home: TD2Home()
           );
@@ -59,7 +59,7 @@ class _TD2HomeState extends State<TD2Home> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('TD2', style: Theme.of(context).appBarTheme.titleTextStyle),
+        title: Text('Flights App', style: Theme.of(context).appBarTheme.titleTextStyle),
       ),
       body: widget.mesPages[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
@@ -68,8 +68,8 @@ class _TD2HomeState extends State<TD2Home> {
         type: BottomNavigationBarType.fixed,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
+            icon: Icon(Icons.home),
+            label: 'Home',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.settings),

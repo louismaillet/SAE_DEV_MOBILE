@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:my_api_client/src/api_util.dart';
 import 'package:my_api_client/src/model/flight.dart';
+import 'package:my_api_client/src/model/itinerary.dart';
 
 class FlightsApi {
 
@@ -218,6 +219,95 @@ class FlightsApi {
     }
 
     return Response<Flight>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// getFlightSearchResource
+  /// 
+  ///
+  /// Parameters:
+  /// * [departureAirportId] - Departure airport ID (required)
+  /// * [arrivalAirportId] - Arrival airport ID (required)
+  /// * [maxStops] - Maximum number of stops (default: 3)
+  /// * [xFields] - An optional fields mask
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [BuiltList<Itinerary>] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<BuiltList<Itinerary>>> getFlightSearchResource({ 
+    String? departureAirportId,
+    String? arrivalAirportId,
+    String? maxStops,
+    String? xFields,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/flights/search';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        if (xFields != null) r'X-Fields': xFields,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (departureAirportId != null) r'departure_airport_id': encodeQueryParameter(_serializers, departureAirportId, const FullType(String)),
+      if (arrivalAirportId != null) r'arrival_airport_id': encodeQueryParameter(_serializers, arrivalAirportId, const FullType(String)),
+      if (maxStops != null) r'max_stops': encodeQueryParameter(_serializers, maxStops, const FullType(String)),
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    BuiltList<Itinerary>? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(BuiltList, [FullType(Itinerary)]),
+      ) as BuiltList<Itinerary>;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<BuiltList<Itinerary>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

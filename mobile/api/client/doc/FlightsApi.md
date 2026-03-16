@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**deleteFlightResource**](FlightsApi.md#deleteflightresource) | **DELETE** /flights/{airline_id}/{number}/{departure_at} | 
 [**getFlightListResource**](FlightsApi.md#getflightlistresource) | **GET** /flights/ | 
 [**getFlightResource**](FlightsApi.md#getflightresource) | **GET** /flights/{airline_id}/{number}/{departure_at} | 
+[**getFlightSearchResource**](FlightsApi.md#getflightsearchresource) | **GET** /flights/search | 
 [**postFlightListResource**](FlightsApi.md#postflightlistresource) | **POST** /flights/ | 
 [**putFlightResource**](FlightsApi.md#putflightresource) | **PUT** /flights/{airline_id}/{number}/{departure_at} | 
 
@@ -136,6 +137,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**Flight**](Flight.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getFlightSearchResource**
+> BuiltList<Itinerary> getFlightSearchResource(departureAirportId, arrivalAirportId, maxStops, xFields)
+
+
+
+### Example
+```dart
+import 'package:my_api_client/api.dart';
+
+final api = MyApiClient().getFlightsApi();
+final String departureAirportId = departureAirportId_example; // String | Departure airport ID (required)
+final String arrivalAirportId = arrivalAirportId_example; // String | Arrival airport ID (required)
+final String maxStops = maxStops_example; // String | Maximum number of stops (default: 3)
+final String xFields = xFields_example; // String | An optional fields mask
+
+try {
+    final response = api.getFlightSearchResource(departureAirportId, arrivalAirportId, maxStops, xFields);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling FlightsApi->getFlightSearchResource: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **departureAirportId** | **String**| Departure airport ID (required) | [optional] 
+ **arrivalAirportId** | **String**| Arrival airport ID (required) | [optional] 
+ **maxStops** | **String**| Maximum number of stops (default: 3) | [optional] 
+ **xFields** | **String**| An optional fields mask | [optional] 
+
+### Return type
+
+[**BuiltList&lt;Itinerary&gt;**](Itinerary.md)
 
 ### Authorization
 

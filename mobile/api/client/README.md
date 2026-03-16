@@ -77,6 +77,7 @@ Class | Method | HTTP request | Description
 [*FlightsApi*](doc/FlightsApi.md) | [**deleteFlightResource**](doc/FlightsApi.md#deleteflightresource) | **DELETE** /flights/{airline_id}/{number}/{departure_at} | 
 [*FlightsApi*](doc/FlightsApi.md) | [**getFlightListResource**](doc/FlightsApi.md#getflightlistresource) | **GET** /flights/ | 
 [*FlightsApi*](doc/FlightsApi.md) | [**getFlightResource**](doc/FlightsApi.md#getflightresource) | **GET** /flights/{airline_id}/{number}/{departure_at} | 
+[*FlightsApi*](doc/FlightsApi.md) | [**getFlightSearchResource**](doc/FlightsApi.md#getflightsearchresource) | **GET** /flights/search | 
 [*FlightsApi*](doc/FlightsApi.md) | [**postFlightListResource**](doc/FlightsApi.md#postflightlistresource) | **POST** /flights/ | 
 [*FlightsApi*](doc/FlightsApi.md) | [**putFlightResource**](doc/FlightsApi.md#putflightresource) | **PUT** /flights/{airline_id}/{number}/{departure_at} | 
 
@@ -87,6 +88,7 @@ Class | Method | HTTP request | Description
  - [Airport](doc/Airport.md)
  - [AirportEmbedded](doc/AirportEmbedded.md)
  - [Flight](doc/Flight.md)
+ - [Itinerary](doc/Itinerary.md)
 
 
 ## Documentation For Authorization

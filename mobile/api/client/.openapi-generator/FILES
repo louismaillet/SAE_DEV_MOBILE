@@ -9,6 +9,7 @@ doc/AirportEmbedded.md
 doc/AirportsApi.md
 doc/Flight.md
 doc/FlightsApi.md
+doc/Itinerary.md
 lib/my_api_client.dart
 lib/src/api.dart
 lib/src/api/airlines_api.dart
@@ -26,6 +27,7 @@ lib/src/model/airport.dart
 lib/src/model/airport_embedded.dart
 lib/src/model/date.dart
 lib/src/model/flight.dart
+lib/src/model/itinerary.dart
 lib/src/serializers.dart
 pubspec.yaml
 test/airline_test.dart
@@ -35,3 +37,4 @@ test/airport_test.dart
 test/airports_api_test.dart
 test/flight_test.dart
 test/flights_api_test.dart
+test/itinerary_test.dart

@@ -31,5 +31,17 @@ void main() {
       // TODO
     });
 
+    // Airport coordinate X
+    // num coordinateX
+    test('to test the property `coordinateX`', () async {
+      // TODO
+    });
+
+    // Airport coordinate Y
+    // num coordinateY
+    test('to test the property `coordinateY`', () async {
+      // TODO
+    });
+
   });
 }

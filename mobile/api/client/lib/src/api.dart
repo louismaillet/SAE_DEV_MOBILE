@@ -14,7 +14,7 @@ import 'package:my_api_client/src/api/airports_api.dart';
 import 'package:my_api_client/src/api/flights_api.dart';
 
 class MyApiClient {
-  static const String basePath = r'http://localhost:5000';
+  static const String basePath = r'http://localhost';
 
   final Dio dio;
   final Serializers serializers;

@@ -18,4 +18,5 @@ export 'package:my_api_client/src/model/airline.dart';
 export 'package:my_api_client/src/model/airport.dart';
 export 'package:my_api_client/src/model/airport_embedded.dart';
 export 'package:my_api_client/src/model/flight.dart';
+export 'package:my_api_client/src/model/itinerary.dart';
 

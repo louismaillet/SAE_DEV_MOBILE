@@ -15,6 +15,8 @@ part 'airport_embedded.g.dart';
 /// * [name] 
 /// * [city] 
 /// * [country] 
+/// * [coordinateX] 
+/// * [coordinateY] 
 @BuiltValue()
 abstract class AirportEmbedded implements Built<AirportEmbedded, AirportEmbeddedBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -28,6 +30,12 @@ abstract class AirportEmbedded implements Built<AirportEmbedded, AirportEmbedded
 
   @BuiltValueField(wireName: r'country')
   String? get country;
+
+  @BuiltValueField(wireName: r'coordinate_x')
+  num? get coordinateX;
+
+  @BuiltValueField(wireName: r'coordinate_y')
+  num? get coordinateY;
 
   AirportEmbedded._();
 
@@ -80,6 +88,20 @@ class _$AirportEmbeddedSerializer implements PrimitiveSerializer<AirportEmbedded
         specifiedType: const FullType(String),
       );
     }
+    if (object.coordinateX != null) {
+      yield r'coordinate_x';
+      yield serializers.serialize(
+        object.coordinateX,
+        specifiedType: const FullType(num),
+      );
+    }
+    if (object.coordinateY != null) {
+      yield r'coordinate_y';
+      yield serializers.serialize(
+        object.coordinateY,
+        specifiedType: const FullType(num),
+      );
+    }
   }
 
   @override
@@ -130,6 +152,20 @@ class _$AirportEmbeddedSerializer implements PrimitiveSerializer<AirportEmbedded
             specifiedType: const FullType(String),
           ) as String;
           result.country = valueDes;
+          break;
+        case r'coordinate_x':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(num),
+          ) as num;
+          result.coordinateX = valueDes;
+          break;
+        case r'coordinate_y':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(num),
+          ) as num;
+          result.coordinateY = valueDes;
           break;
         default:
           unhandled.add(key);

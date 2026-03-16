@@ -1,4 +1,4 @@
-// Openapi Generator last run: : 2026-03-09T16:50:29.573453
+// Openapi Generator last run: : 2026-03-09T18:05:32.797017
 import 'package:openapi_generator_annotations/openapi_generator_annotations.dart';
 
 

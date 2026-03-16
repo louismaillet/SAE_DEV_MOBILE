@@ -27,5 +27,15 @@ void main() {
       // TODO
     });
 
+    // num coordinateX
+    test('to test the property `coordinateX`', () async {
+      // TODO
+    });
+
+    // num coordinateY
+    test('to test the property `coordinateY`', () async {
+      // TODO
+    });
+
   });
 }

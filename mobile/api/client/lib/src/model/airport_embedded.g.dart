@@ -15,11 +15,21 @@ class _$AirportEmbedded extends AirportEmbedded {
   final String? city;
   @override
   final String? country;
+  @override
+  final num? coordinateX;
+  @override
+  final num? coordinateY;
 
   factory _$AirportEmbedded([void Function(AirportEmbeddedBuilder)? updates]) =>
       (AirportEmbeddedBuilder()..update(updates))._build();
 
-  _$AirportEmbedded._({this.id, this.name, this.city, this.country})
+  _$AirportEmbedded._(
+      {this.id,
+      this.name,
+      this.city,
+      this.country,
+      this.coordinateX,
+      this.coordinateY})
       : super._();
   @override
   AirportEmbedded rebuild(void Function(AirportEmbeddedBuilder) updates) =>
@@ -35,7 +45,9 @@ class _$AirportEmbedded extends AirportEmbedded {
         id == other.id &&
         name == other.name &&
         city == other.city &&
-        country == other.country;
+        country == other.country &&
+        coordinateX == other.coordinateX &&
+        coordinateY == other.coordinateY;
   }
 
   @override
@@ -45,6 +57,8 @@ class _$AirportEmbedded extends AirportEmbedded {
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, city.hashCode);
     _$hash = $jc(_$hash, country.hashCode);
+    _$hash = $jc(_$hash, coordinateX.hashCode);
+    _$hash = $jc(_$hash, coordinateY.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -55,7 +69,9 @@ class _$AirportEmbedded extends AirportEmbedded {
           ..add('id', id)
           ..add('name', name)
           ..add('city', city)
-          ..add('country', country))
+          ..add('country', country)
+          ..add('coordinateX', coordinateX)
+          ..add('coordinateY', coordinateY))
         .toString();
   }
 }
@@ -80,6 +96,14 @@ class AirportEmbeddedBuilder
   String? get country => _$this._country;
   set country(String? country) => _$this._country = country;
 
+  num? _coordinateX;
+  num? get coordinateX => _$this._coordinateX;
+  set coordinateX(num? coordinateX) => _$this._coordinateX = coordinateX;
+
+  num? _coordinateY;
+  num? get coordinateY => _$this._coordinateY;
+  set coordinateY(num? coordinateY) => _$this._coordinateY = coordinateY;
+
   AirportEmbeddedBuilder() {
     AirportEmbedded._defaults(this);
   }
@@ -91,6 +115,8 @@ class AirportEmbeddedBuilder
       _name = $v.name;
       _city = $v.city;
       _country = $v.country;
+      _coordinateX = $v.coordinateX;
+      _coordinateY = $v.coordinateY;
       _$v = null;
     }
     return this;
@@ -116,6 +142,8 @@ class AirportEmbeddedBuilder
           name: name,
           city: city,
           country: country,
+          coordinateX: coordinateX,
+          coordinateY: coordinateY,
         );
     replace(_$result);
     return _$result;

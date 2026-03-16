@@ -18,6 +18,7 @@ import 'package:my_api_client/src/model/airline.dart';
 import 'package:my_api_client/src/model/airport.dart';
 import 'package:my_api_client/src/model/airport_embedded.dart';
 import 'package:my_api_client/src/model/flight.dart';
+import 'package:my_api_client/src/model/itinerary.dart';
 
 part 'serializers.g.dart';
 
@@ -26,11 +27,16 @@ part 'serializers.g.dart';
   Airport,
   AirportEmbedded,
   Flight,
+  Itinerary,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Airline)]),
         () => ListBuilder<Airline>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Itinerary)]),
+        () => ListBuilder<Itinerary>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Flight)]),

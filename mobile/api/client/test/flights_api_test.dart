@@ -22,6 +22,11 @@ void main() {
       // TODO
     });
 
+    //Future<BuiltList<Itinerary>> getFlightSearchResource({ String departureAirportId, String arrivalAirportId, String maxStops, String xFields }) async
+    test('test getFlightSearchResource', () async {
+      // TODO
+    });
+
     //Future<Flight> postFlightListResource(Flight payload, { String xFields }) async
     test('test postFlightListResource', () async {
       // TODO

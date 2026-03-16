@@ -15,12 +15,21 @@ class _$Airport extends Airport {
   final String city;
   @override
   final String country;
+  @override
+  final num? coordinateX;
+  @override
+  final num? coordinateY;
 
   factory _$Airport([void Function(AirportBuilder)? updates]) =>
       (AirportBuilder()..update(updates))._build();
 
   _$Airport._(
-      {this.id, required this.name, required this.city, required this.country})
+      {this.id,
+      required this.name,
+      required this.city,
+      required this.country,
+      this.coordinateX,
+      this.coordinateY})
       : super._();
   @override
   Airport rebuild(void Function(AirportBuilder) updates) =>
@@ -36,7 +45,9 @@ class _$Airport extends Airport {
         id == other.id &&
         name == other.name &&
         city == other.city &&
-        country == other.country;
+        country == other.country &&
+        coordinateX == other.coordinateX &&
+        coordinateY == other.coordinateY;
   }
 
   @override
@@ -46,6 +57,8 @@ class _$Airport extends Airport {
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, city.hashCode);
     _$hash = $jc(_$hash, country.hashCode);
+    _$hash = $jc(_$hash, coordinateX.hashCode);
+    _$hash = $jc(_$hash, coordinateY.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -56,7 +69,9 @@ class _$Airport extends Airport {
           ..add('id', id)
           ..add('name', name)
           ..add('city', city)
-          ..add('country', country))
+          ..add('country', country)
+          ..add('coordinateX', coordinateX)
+          ..add('coordinateY', coordinateY))
         .toString();
   }
 }
@@ -80,6 +95,14 @@ class AirportBuilder implements Builder<Airport, AirportBuilder> {
   String? get country => _$this._country;
   set country(String? country) => _$this._country = country;
 
+  num? _coordinateX;
+  num? get coordinateX => _$this._coordinateX;
+  set coordinateX(num? coordinateX) => _$this._coordinateX = coordinateX;
+
+  num? _coordinateY;
+  num? get coordinateY => _$this._coordinateY;
+  set coordinateY(num? coordinateY) => _$this._coordinateY = coordinateY;
+
   AirportBuilder() {
     Airport._defaults(this);
   }
@@ -91,6 +114,8 @@ class AirportBuilder implements Builder<Airport, AirportBuilder> {
       _name = $v.name;
       _city = $v.city;
       _country = $v.country;
+      _coordinateX = $v.coordinateX;
+      _coordinateY = $v.coordinateY;
       _$v = null;
     }
     return this;
@@ -117,6 +142,8 @@ class AirportBuilder implements Builder<Airport, AirportBuilder> {
           city: BuiltValueNullFieldError.checkNotNull(city, r'Airport', 'city'),
           country: BuiltValueNullFieldError.checkNotNull(
               country, r'Airport', 'country'),
+          coordinateX: coordinateX,
+          coordinateY: coordinateY,
         );
     replace(_$result);
     return _$result;
