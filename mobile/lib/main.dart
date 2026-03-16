@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sae_dev_mobile/UI/ecran2.dart';
 import 'package:sae_dev_mobile/UI/mytheme.dart';
 import 'package:sae_dev_mobile/UI/ecran1.dart';
 import 'package:sae_dev_mobile/UI/settings.dart';
@@ -39,6 +40,7 @@ class TD2Home extends StatefulWidget {
 
   final List<Widget> mesPages = <Widget>[
     ScreenOne(),
+    ScreenTwo(),
     EcranSettings(),
   ];
 
@@ -70,6 +72,10 @@ class _TD2HomeState extends State<TD2Home> {
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.map),
+            label: 'Map',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.settings),
