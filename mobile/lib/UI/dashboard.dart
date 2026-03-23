@@ -3,14 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:my_api_client/my_api_client.dart';
 import 'package:dio/dio.dart';
 
-class ScreenOne extends StatefulWidget {
-  const ScreenOne({super.key});
+class Dashboard extends StatefulWidget {
+  const Dashboard({super.key});
 
   @override
-  State<ScreenOne> createState() => _ScreenOneState();
+  State<Dashboard> createState() => _DashboardState();
 }
 
-class _ScreenOneState extends State<ScreenOne> {
+class _DashboardState extends State<Dashboard> {
   final _api = MyApiClient(
     dio: Dio(BaseOptions(baseUrl: 'http://localhost:5000')),
   );

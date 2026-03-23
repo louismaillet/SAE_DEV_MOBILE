@@ -5,11 +5,11 @@ import 'package:settings_ui/settings_ui.dart';
 import '../viewmodel/settingsVewModel.dart';
 import 'mytheme.dart';
 
-class EcranSettings extends StatefulWidget{
+class Settings extends StatefulWidget{
   @override
-  State<EcranSettings> createState() => _EcranSettingsState();
+  State<Settings> createState() => _SettingsState();
 }
-class _EcranSettingsState extends State<EcranSettings> {
+class _SettingsState extends State<Settings> {
   @override
   Widget build(BuildContext context) {
     return Center(

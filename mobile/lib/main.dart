@@ -1,21 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:sae_dev_mobile/UI/ecran2.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sae_dev_mobile/UI/mytheme.dart';
-import 'package:sae_dev_mobile/UI/ecran1.dart';
+import 'package:sae_dev_mobile/UI/dashboard.dart';
+import 'package:sae_dev_mobile/UI/airportsMap.dart';
 import 'package:sae_dev_mobile/UI/settings.dart';
 import 'package:sae_dev_mobile/viewmodel/settingsVewModel.dart';
 
-
-
-
+final GoRouter _router = GoRouter(
+  initialLocation: '/',
+  routes: [
+    ShellRoute(
+      builder: (context, state, child) {
+        return Home(child: child);
+      },
+      routes: [
+        GoRoute(path: '/', builder: (context, state) => const Dashboard()),
+        GoRoute(path: '/map', builder: (context, state) => const AirportsMap()),
+        GoRoute(path: '/settings', builder: (context, state) => Settings()),
+      ],
+    ),
+  ],
+);
 
 void main() {
-  runApp(const TD2App());
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const App());
 }
 
-class TD2App extends StatelessWidget {
-  const TD2App({super.key});
+class App extends StatelessWidget {
+  const App({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,10 +37,10 @@ class TD2App extends StatelessWidget {
       create: (_) => SettingViewModel(),
       child: Consumer<SettingViewModel>(
         builder: (context, settingViewModel, child){
-          return MaterialApp(
-          title: 'Flight Apps',
-          theme: settingViewModel.isDark ? MyTheme.dark() : MyTheme.light(),
-          home: TD2Home()
+          return MaterialApp.router(
+            title: 'Flight Apps',
+            theme: settingViewModel.isDark ? MyTheme.dark() : MyTheme.light(),
+            routerConfig: _router,
           );
         }
       )
@@ -35,52 +49,47 @@ class TD2App extends StatelessWidget {
   }
 }
 
-class TD2Home extends StatefulWidget {
-  TD2Home({super.key});
-
-  final List<Widget> mesPages = <Widget>[
-    ScreenOne(),
-    ScreenTwo(),
-    EcranSettings(),
-  ];
+class Home extends StatefulWidget {
+  final Widget child;
+  const Home({super.key, required this.child});
 
   @override
-  State<TD2Home> createState() => _TD2HomeState();
+  State<Home> createState() => _HomeState();
 }
 
-class _TD2HomeState extends State<TD2Home> {
-  int _selectedIndex = 0;
+class _HomeState extends State<Home> {
+  int _calculateSelectedIndex(BuildContext context) {
+    final String location = GoRouterState.of(context).uri.path;
+    if (location == '/map') return 1;
+    if (location == '/settings') return 2;
+    return 0;
+  }
 
   void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
+    switch (index) {
+      case 0: context.go('/'); break;
+      case 1: context.go('/map'); break;
+      case 2: context.go('/settings'); break;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Added AppBar here so the Map content starts below the notch
       appBar: AppBar(
-        title: Text('Flights App', style: Theme.of(context).appBarTheme.titleTextStyle),
+        title: const Text('FlightDeck', style: TextStyle(fontWeight: FontWeight.bold)),
+        elevation: 0,
       ),
-      body: widget.mesPages[_selectedIndex],
+      body: widget.child, 
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
+        currentIndex: _calculateSelectedIndex(context),
         onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
         items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.map),
-            label: 'Map',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Settings',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Recherche'),
+          BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Carte'),
+          BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Paramètres'),
         ],
       ),
     );
