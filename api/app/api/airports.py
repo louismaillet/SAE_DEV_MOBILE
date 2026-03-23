@@ -1,7 +1,7 @@
 from flask import request
 from flask_restx import Namespace, Resource, fields
 
-from app.api.custom_fields import NonEmptyString
+from app.api.pagination import get_pagination_params, paginate, paginated_model, pagination_params
 from app.extensions import db
 from app.models import AirportModel
 
@@ -20,11 +20,17 @@ airport_model = ns.model(
 )
 
 
+paginated_airport_model = paginated_model(ns, "Airport", airport_model)
+
+
 @ns.route("/")
 class AirportListResource(Resource):
-    @ns.marshal_list_with(airport_model)
+    @ns.doc(params=pagination_params)
+    @ns.marshal_with(paginated_airport_model)
     def get(self):
-        return db.session.query(AirportModel).order_by(AirportModel.id).all()
+        page, per_page = get_pagination_params()
+        query = db.session.query(AirportModel).order_by(AirportModel.id)
+        return paginate(query, page, per_page)
 
     @ns.expect(airport_model, validate=True)
     @ns.response(201, "Airport created")

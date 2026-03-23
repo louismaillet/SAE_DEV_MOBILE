@@ -8,7 +8,7 @@ from flask_restx import Namespace, Resource, fields
 from sqlalchemy.orm import joinedload
 from werkzeug.exceptions import BadRequest
 
-from app.api.custom_fields import NonEmptyString
+from app.api.pagination import get_pagination_params, paginate, paginated_model, pagination_params
 from app.extensions import db
 from app.models import AirlineModel, AirportModel, FlightModel
 from app.api.airports import airport_model
@@ -57,6 +57,9 @@ itinerary_model = ns.model(
         "flights": fields.List(fields.Nested(flight_model)),
     },
 )
+
+
+paginated_flight_model = paginated_model(ns, "Flight", flight_model)
 
 
 def _parse_datetime(value: object, field_name: str) -> datetime:
@@ -181,17 +184,19 @@ def _find_itineraries(
 
 @ns.route("/")
 class FlightListResource(Resource):
-    @ns.marshal_list_with(flight_model)
+    @ns.doc(params=pagination_params)
+    @ns.marshal_with(paginated_flight_model)
     def get(self):
-        return (
+        page, per_page = get_pagination_params()
+        query = (
             db.session.query(FlightModel)
             .options(
                 joinedload(FlightModel.departure_airport),
                 joinedload(FlightModel.arrival_airport),
             )
             .order_by(FlightModel.departure_at)
-            .all()
         )
+        return paginate(query, page, per_page)
 
     @ns.expect(flight_model, validate=True)
     @ns.response(201, "Flight created")
