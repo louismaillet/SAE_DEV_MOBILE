@@ -119,3 +119,6 @@ app.*.symbols
 
 # direnv
 .direnv
+
+# database
+instance/flights.sqlite
