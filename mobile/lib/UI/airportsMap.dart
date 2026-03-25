@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'widgets/airport_search_field.dart';
 
 const _navy = Color(0xFF0D1B6E);
 const _navyMid = Color(0xFF1A2FA8);
@@ -37,13 +38,10 @@ class _AirportsMapState extends State<AirportsMap> {
   ).getFlightsApi();
 
   List<Airport> _airports = [];
-  List<Airport> _filteredAirports = [];
   List<Flight> _flights = [];
   bool _isLoading = true;
   Airport? _selectedAirport;
 
-  final _searchController = TextEditingController();
-  bool _showSuggestions = false;
   final _mapController = MapController();
   final _sheetController = DraggableScrollableController();
 
@@ -53,43 +51,18 @@ class _AirportsMapState extends State<AirportsMap> {
   void initState() {
     super.initState();
     _initializeData();
-    _searchController.addListener(_onSearchChanged);
   }
 
   @override
   void dispose() {
-    _searchController.dispose();
     _sheetController.dispose();
     super.dispose();
-  }
-
-  void _onSearchChanged() {
-    final q = _searchController.text.trim().toLowerCase();
-    setState(() {
-      if (q.isEmpty) {
-        _filteredAirports = [];
-        _showSuggestions = false;
-      } else {
-        _filteredAirports = _airports
-            .where(
-              (a) =>
-                  a.name.toLowerCase().contains(q) ||
-                  a.city.toLowerCase().contains(q),
-            )
-            .take(6)
-            .toList();
-        _showSuggestions = _filteredAirports.isNotEmpty;
-      }
-    });
   }
 
   void _selectAirportFromSearch(Airport airport) {
     setState(() {
       _selectedAirport = airport;
-      _showSuggestions = false;
     });
-    _searchController.clear();
-    FocusScope.of(context).unfocus();
 
     _mapController.move(
       LatLng(
@@ -191,10 +164,10 @@ class _AirportsMapState extends State<AirportsMap> {
               top: 16,
               left: 16,
               right: 16,
-              child: _SearchBar(
-                controller: _searchController,
-                showSuggestions: _showSuggestions,
-                filteredAirports: _filteredAirports,
+              child: AirportSearchField(
+                api: _airportsApi,
+                hintText: 'Search airports...',
+                clearOnSelect: true,
                 onSelected: _selectAirportFromSearch,
               ),
             ),
@@ -381,82 +354,6 @@ class _AirportSheet extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SearchBar extends StatelessWidget {
-  final TextEditingController controller;
-  final bool showSuggestions;
-  final List<Airport> filteredAirports;
-  final ValueChanged<Airport> onSelected;
-
-  const _SearchBar({
-    required this.controller,
-    required this.showSuggestions,
-    required this.filteredAirports,
-    required this.onSelected,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          height: 46,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black12,
-                blurRadius: 8,
-                offset: Offset(0, 2),
-              ),
-            ],
-          ),
-          child: TextField(
-            controller: controller,
-            decoration: InputDecoration(
-              hintText: 'Search airports...',
-              prefixIcon: const Icon(Icons.search, size: 20),
-              border: InputBorder.none,
-              contentPadding: const EdgeInsets.symmetric(vertical: 12),
-            ),
-          ),
-        ),
-        if (showSuggestions)
-          Container(
-            margin: const EdgeInsets.only(top: 4),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: const [
-                BoxShadow(color: Colors.black12, blurRadius: 10),
-              ],
-            ),
-            child: Column(
-              children: filteredAirports
-                  .map(
-                    (a) => ListTile(
-                      title: Text(
-                        a.name,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      subtitle: Text(
-                        '${a.city}, ${a.country}',
-                        style: const TextStyle(fontSize: 11),
-                      ),
-                      onTap: () => onSelected(a),
-                    ),
-                  )
-                  .toList(),
-            ),
-          ),
-      ],
     );
   }
 }

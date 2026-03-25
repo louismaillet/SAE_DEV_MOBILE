@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:my_api_client/my_api_client.dart';
 import 'package:dio/dio.dart';
+import 'widgets/airport_search_field.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -15,37 +15,13 @@ class _DashboardState extends State<Dashboard> {
     dio: Dio(BaseOptions(baseUrl: 'http://localhost:5000')),
   );
 
-  List<Airport> _airports = [];
   List<Itinerary> _itineraries = [];
 
-  bool _isLoading = true;
   bool _isSearching = false;
   String? _errorMessage;
 
   Airport? _selectedDeparture;
   Airport? _selectedArrival;
-
-  @override
-  void initState() {
-    super.initState();
-    _fetchAirports();
-  }
-
-  Future<void> _fetchAirports() async {
-    try {
-      final response = await _api.getAirportsApi().getAirportListResource();
-      setState(() {
-        _airports = response.data?.items?.toList() ?? [];
-        _isLoading = false;
-      });
-    } catch (e) {
-      debugPrint(e.toString());
-      setState(() {
-        _errorMessage = "Erreur lors du chargement des aéroports";
-        _isLoading = false;
-      });
-    }
-  }
 
   Future<void> _searchFlights() async {
     if (_selectedDeparture == null || _selectedArrival == null) return;
@@ -79,10 +55,6 @@ class _DashboardState extends State<Dashboard> {
 
   @override
   Widget build(BuildContext context) {
-    if (_isLoading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-
     return Scaffold(
       appBar: AppBar(title: const Text("Recherche de Vols")),
       body: SingleChildScrollView(
@@ -97,17 +69,11 @@ class _DashboardState extends State<Dashboard> {
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  DropdownMenu<Airport>(
-                    width: MediaQuery.of(context).size.width - 32,
-                    hintText: "Sélectionnez un aéroport",
-                    onSelected: (Airport? value) =>
-                        setState(() => _selectedDeparture = value),
-                    dropdownMenuEntries: _airports.map((Airport airport) {
-                      return DropdownMenuEntry<Airport>(
-                        value: airport,
-                        label: "${airport.name} (${airport.id})",
-                      );
-                    }).toList(),
+                  AirportSearchField(
+                    api: _api.getAirportsApi(),
+                    hintText: "Aéroport de départ",
+                    onSelected: (airport) =>
+                        setState(() => _selectedDeparture = airport),
                   ),
                   const SizedBox(height: 20),
                   const Text(
@@ -115,17 +81,11 @@ class _DashboardState extends State<Dashboard> {
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  DropdownMenu<Airport>(
-                    width: MediaQuery.of(context).size.width - 32,
-                    hintText: "Sélectionnez un aéroport",
-                    onSelected: (Airport? value) =>
-                        setState(() => _selectedArrival = value),
-                    dropdownMenuEntries: _airports.map((Airport airport) {
-                      return DropdownMenuEntry<Airport>(
-                        value: airport,
-                        label: "${airport.name} (${airport.id})",
-                      );
-                    }).toList(),
+                  AirportSearchField(
+                    api: _api.getAirportsApi(),
+                    hintText: "Aéroport d'arrivée",
+                    onSelected: (airport) =>
+                        setState(() => _selectedArrival = airport),
                   ),
                   const SizedBox(height: 30),
                   ElevatedButton(
