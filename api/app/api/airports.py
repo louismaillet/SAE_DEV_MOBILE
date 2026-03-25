@@ -1,3 +1,4 @@
+from app.api.custom_fields import NonEmptyString
 from flask import request
 from flask_restx import Namespace, Resource, fields
 
