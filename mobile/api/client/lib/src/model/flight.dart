@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:my_api_client/src/model/airport_embedded.dart';
+import 'package:my_api_client/src/model/airport.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -53,10 +53,10 @@ abstract class Flight implements Built<Flight, FlightBuilder> {
   DateTime get scheduledArrivalAt;
 
   @BuiltValueField(wireName: r'departure_airport')
-  AirportEmbedded? get departureAirport;
+  Airport? get departureAirport;
 
   @BuiltValueField(wireName: r'arrival_airport')
-  AirportEmbedded? get arrivalAirport;
+  Airport? get arrivalAirport;
 
   Flight._();
 
@@ -125,14 +125,14 @@ class _$FlightSerializer implements PrimitiveSerializer<Flight> {
       yield r'departure_airport';
       yield serializers.serialize(
         object.departureAirport,
-        specifiedType: const FullType(AirportEmbedded),
+        specifiedType: const FullType(Airport),
       );
     }
     if (object.arrivalAirport != null) {
       yield r'arrival_airport';
       yield serializers.serialize(
         object.arrivalAirport,
-        specifiedType: const FullType(AirportEmbedded),
+        specifiedType: const FullType(Airport),
       );
     }
   }
@@ -217,15 +217,15 @@ class _$FlightSerializer implements PrimitiveSerializer<Flight> {
         case r'departure_airport':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(AirportEmbedded),
-          ) as AirportEmbedded;
+            specifiedType: const FullType(Airport),
+          ) as Airport;
           result.departureAirport.replace(valueDes);
           break;
         case r'arrival_airport':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(AirportEmbedded),
-          ) as AirportEmbedded;
+            specifiedType: const FullType(Airport),
+          ) as Airport;
           result.arrivalAirport.replace(valueDes);
           break;
         default:
