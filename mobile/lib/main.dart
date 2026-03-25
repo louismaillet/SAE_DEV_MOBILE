@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sae_dev_mobile/UI/mytheme.dart';
-import 'package:sae_dev_mobile/UI/ecran1.dart';
-import 'package:sae_dev_mobile/UI/ecran2.dart';
+import 'package:sae_dev_mobile/UI/dashboard.dart';
+import 'package:sae_dev_mobile/UI/airportsMap.dart';
 import 'package:sae_dev_mobile/UI/settings.dart';
 import 'package:sae_dev_mobile/viewmodel/settingsVewModel.dart';
 
@@ -12,12 +12,12 @@ final GoRouter _router = GoRouter(
   routes: [
     ShellRoute(
       builder: (context, state, child) {
-        return TD2Home(child: child);
+        return Home(child: child);
       },
       routes: [
-        GoRoute(path: '/', builder: (context, state) => const ScreenOne()),
-        GoRoute(path: '/map', builder: (context, state) => const ScreenTwo()),
-        GoRoute(path: '/settings', builder: (context, state) => EcranSettings()),
+        GoRoute(path: '/', builder: (context, state) => const Dashboard()),
+        GoRoute(path: '/map', builder: (context, state) => const AirportsMap()),
+        GoRoute(path: '/settings', builder: (context, state) => Settings()),
       ],
     ),
   ],
@@ -25,11 +25,11 @@ final GoRouter _router = GoRouter(
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const TD2App());
+  runApp(const App());
 }
 
-class TD2App extends StatelessWidget {
-  const TD2App({super.key});
+class App extends StatelessWidget {
+  const App({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -49,15 +49,15 @@ class TD2App extends StatelessWidget {
   }
 }
 
-class TD2Home extends StatefulWidget {
+class Home extends StatefulWidget {
   final Widget child;
-  const TD2Home({super.key, required this.child});
+  const Home({super.key, required this.child});
 
   @override
-  State<TD2Home> createState() => _TD2HomeState();
+  State<Home> createState() => _HomeState();
 }
 
-class _TD2HomeState extends State<TD2Home> {
+class _HomeState extends State<Home> {
   int _calculateSelectedIndex(BuildContext context) {
     final String location = GoRouterState.of(context).uri.path;
     if (location == '/map') return 1;
@@ -76,24 +76,20 @@ class _TD2HomeState extends State<TD2Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: widget.child,
+      // Added AppBar here so the Map content starts below the notch
+      appBar: AppBar(
+        title: const Text('FlightDeck', style: TextStyle(fontWeight: FontWeight.bold)),
+        elevation: 0,
+      ),
+      body: widget.child, 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _calculateSelectedIndex(context),
         onTap: _onItemTapped,
         type: BottomNavigationBarType.fixed,
         items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search),
-            label: 'Recherche',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.map),
-            label: 'Carte',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Paramètres',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Recherche'),
+          BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Carte'),
+          BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Paramètres'),
         ],
       ),
     );
