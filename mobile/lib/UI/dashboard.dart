@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:my_api_client/my_api_client.dart';
 import 'package:dio/dio.dart';
+import 'package:provider/provider.dart';
+
+import '../viewmodel/bookmark_view_model.dart';
 import 'widgets/airport_search_field.dart';
 
 class Dashboard extends StatefulWidget {
@@ -55,6 +58,8 @@ class _DashboardState extends State<Dashboard> {
 
   @override
   Widget build(BuildContext context) {
+    final bookmarkViewModel = context.watch<BookmarkViewModel>();
+
     return Scaffold(
       appBar: AppBar(title: const Text("Recherche de Vols")),
       body: SingleChildScrollView(
@@ -150,7 +155,28 @@ class _DashboardState extends State<Dashboard> {
                           )
                           .toList(),
                     ),
-                    trailing: Text("${flights.length - 1} escale(s)"),
+                    trailing: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          "${flights.isEmpty ? 0 : flights.length - 1} escale(s)",
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            bookmarkViewModel.isBookmarked(itinerary)
+                                ? Icons.bookmark
+                                : Icons.bookmark_border,
+                          ),
+                          tooltip: bookmarkViewModel.isBookmarked(itinerary)
+                              ? 'Retirer des favoris'
+                              : 'Ajouter aux favoris',
+                          onPressed: () {
+                            bookmarkViewModel.toggleBookmark(itinerary);
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 );
               },
