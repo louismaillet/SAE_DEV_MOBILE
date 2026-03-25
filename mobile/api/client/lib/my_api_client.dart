@@ -15,8 +15,13 @@ export 'package:my_api_client/src/api/airports_api.dart';
 export 'package:my_api_client/src/api/flights_api.dart';
 
 export 'package:my_api_client/src/model/airline.dart';
+export 'package:my_api_client/src/model/airline_pagination.dart';
 export 'package:my_api_client/src/model/airport.dart';
-export 'package:my_api_client/src/model/airport_embedded.dart';
+export 'package:my_api_client/src/model/airport_pagination.dart';
 export 'package:my_api_client/src/model/flight.dart';
+export 'package:my_api_client/src/model/flight_pagination.dart';
 export 'package:my_api_client/src/model/itinerary.dart';
+export 'package:my_api_client/src/model/paginated_airline.dart';
+export 'package:my_api_client/src/model/paginated_airport.dart';
+export 'package:my_api_client/src/model/paginated_flight.dart';
 

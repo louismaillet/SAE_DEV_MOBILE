@@ -8,9 +8,9 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:built_collection/built_collection.dart';
 import 'package:my_api_client/src/api_util.dart';
 import 'package:my_api_client/src/model/airline.dart';
+import 'package:my_api_client/src/model/paginated_airline.dart';
 
 class AirlinesApi {
 
@@ -71,6 +71,9 @@ class AirlinesApi {
   /// 
   ///
   /// Parameters:
+  /// * [page] - Page number (optional)
+  /// * [perPage] - Items per page (optional, default: 20 when pagination is enabled)
+  /// * [search] - Search by airline name
   /// * [xFields] - An optional fields mask
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -79,9 +82,12 @@ class AirlinesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BuiltList<Airline>] as data
+  /// Returns a [Future] containing a [Response] with a [PaginatedAirline] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuiltList<Airline>>> getAirlineListResource({ 
+  Future<Response<PaginatedAirline>> getAirlineListResource({ 
+    int? page,
+    int? perPage,
+    String? search,
     String? xFields,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -104,22 +110,29 @@ class AirlinesApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
+      if (perPage != null) r'per_page': encodeQueryParameter(_serializers, perPage, const FullType(int)),
+      if (search != null) r'search': encodeQueryParameter(_serializers, search, const FullType(String)),
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
     );
 
-    BuiltList<Airline>? _responseData;
+    PaginatedAirline? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(BuiltList, [FullType(Airline)]),
-      ) as BuiltList<Airline>;
+        specifiedType: const FullType(PaginatedAirline),
+      ) as PaginatedAirline;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -131,7 +144,7 @@ class AirlinesApi {
       );
     }
 
-    return Response<BuiltList<Airline>>(
+    return Response<PaginatedAirline>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

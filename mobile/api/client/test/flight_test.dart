@@ -51,12 +51,12 @@ void main() {
       // TODO
     });
 
-    // AirportEmbedded departureAirport
+    // Airport departureAirport
     test('to test the property `departureAirport`', () async {
       // TODO
     });
 
-    // AirportEmbedded arrivalAirport
+    // Airport arrivalAirport
     test('to test the property `arrivalAirport`', () async {
       // TODO
     });

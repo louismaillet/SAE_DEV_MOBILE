@@ -57,7 +57,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAirportListResource**
-> BuiltList<Airport> getAirportListResource(xFields)
+> PaginatedAirport getAirportListResource(page, perPage, search, xFields)
 
 
 
@@ -66,10 +66,13 @@ No authorization required
 import 'package:my_api_client/api.dart';
 
 final api = MyApiClient().getAirportsApi();
+final int page = 56; // int | Page number (optional)
+final int perPage = 56; // int | Items per page (optional, default: 20 when pagination is enabled)
+final String search = search_example; // String | Search by airport name, city, or country
 final String xFields = xFields_example; // String | An optional fields mask
 
 try {
-    final response = api.getAirportListResource(xFields);
+    final response = api.getAirportListResource(page, perPage, search, xFields);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling AirportsApi->getAirportListResource: $e\n');
@@ -80,11 +83,14 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **page** | **int**| Page number (optional) | [optional] 
+ **perPage** | **int**| Items per page (optional, default: 20 when pagination is enabled) | [optional] 
+ **search** | **String**| Search by airport name, city, or country | [optional] 
  **xFields** | **String**| An optional fields mask | [optional] 
 
 ### Return type
 
-[**BuiltList&lt;Airport&gt;**](Airport.md)
+[**PaginatedAirport**](PaginatedAirport.md)
 
 ### Authorization
 

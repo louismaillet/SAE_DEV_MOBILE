@@ -46,6 +46,7 @@
               flutter
               androidSdk # The customized SDK that we've made above
               jdk17
+              openapi-generator-cli
             ];
           };
       }
