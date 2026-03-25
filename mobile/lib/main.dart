@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:my_api_client/my_api_client.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sae_dev_mobile/UI/bookmarks.dart';
 import 'package:sae_dev_mobile/UI/mytheme.dart';
 import 'package:sae_dev_mobile/UI/dashboard.dart';
 import 'package:sae_dev_mobile/UI/airportsMap.dart';
+import 'package:sae_dev_mobile/UI/itinerary_detail.dart';
 import 'package:sae_dev_mobile/UI/settings.dart';
 import 'package:sae_dev_mobile/viewmodel/bookmark_view_model.dart';
 import 'package:sae_dev_mobile/viewmodel/settingsVewModel.dart';
@@ -25,6 +27,13 @@ final GoRouter _router = GoRouter(
         ),
         GoRoute(path: '/settings', builder: (context, state) => Settings()),
       ],
+    ),
+    GoRoute(
+      path: '/itinerary-detail',
+      builder: (context, state) {
+        final itinerary = state.extra! as Itinerary;
+        return ItineraryDetailPage(itinerary: itinerary);
+      },
     ),
   ],
 );
