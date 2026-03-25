@@ -21,7 +21,7 @@ def test_aeroport_liste(client, setup_aeroport):
     aid = setup_aeroport["id"]
     resp = client.get("/airports/")
     assert resp.status_code == 200
-    assert any(item.get("id") == aid for item in resp.get_json())
+    assert any(item.get("id") == aid for item in resp.get_json()["items"])
 
 
 def test_aeroport_detail(client, setup_aeroport):
