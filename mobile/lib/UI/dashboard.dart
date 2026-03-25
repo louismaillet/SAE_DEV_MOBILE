@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_api_client/my_api_client.dart';
 import 'package:dio/dio.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../viewmodel/bookmark_view_model.dart';
@@ -137,6 +138,9 @@ class _DashboardState extends State<Dashboard> {
                     vertical: 8,
                   ),
                   child: ListTile(
+                    onTap: () {
+                      context.push('/itinerary-detail', extra: itinerary);
+                    },
                     leading: const Icon(
                       Icons.flight_takeoff,
                       color: Colors.blue,

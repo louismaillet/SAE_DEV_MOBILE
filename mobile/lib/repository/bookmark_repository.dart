@@ -15,12 +15,18 @@ class BookmarkRepository {
       return [];
     }
 
-    final decoded = jsonDecode(rawBookmarks) as List<dynamic>;
-    return decoded
-        .map(
-          (item) => BookmarkedItinerary.fromJson(item as Map<String, dynamic>),
-        )
-        .toList();
+    try {
+      final decoded = jsonDecode(rawBookmarks) as List<dynamic>;
+      return decoded
+          .map(
+            (item) =>
+                BookmarkedItinerary.fromJson(item as Map<String, dynamic>),
+          )
+          .toList();
+    } catch (_) {
+      await sharedPreferences.remove(bookmarksKey);
+      return [];
+    }
   }
 
   Future<void> saveBookmarks(List<BookmarkedItinerary> bookmarks) async {

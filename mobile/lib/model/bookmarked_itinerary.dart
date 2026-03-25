@@ -1,82 +1,41 @@
 import 'package:my_api_client/my_api_client.dart';
 
-class BookmarkedFlight {
-  final String number;
-  final int departureAirportId;
-  final int arrivalAirportId;
-  final String departureAirportLabel;
-  final String arrivalAirportLabel;
-  final DateTime departureAt;
-  final DateTime scheduledArrivalAt;
-
-  const BookmarkedFlight({
-    required this.number,
-    required this.departureAirportId,
-    required this.arrivalAirportId,
-    required this.departureAirportLabel,
-    required this.arrivalAirportLabel,
-    required this.departureAt,
-    required this.scheduledArrivalAt,
-  });
-
-  factory BookmarkedFlight.fromFlight(Flight flight) {
-    return BookmarkedFlight(
-      number: flight.number,
-      departureAirportId: flight.departureAirportId,
-      arrivalAirportId: flight.arrivalAirportId,
-      departureAirportLabel:
-          flight.departureAirport?.name ?? flight.departureAirportId.toString(),
-      arrivalAirportLabel:
-          flight.arrivalAirport?.name ?? flight.arrivalAirportId.toString(),
-      departureAt: flight.departureAt,
-      scheduledArrivalAt: flight.scheduledArrivalAt,
-    );
-  }
-
-  factory BookmarkedFlight.fromJson(Map<String, dynamic> json) {
-    return BookmarkedFlight(
-      number: json['number'] as String,
-      departureAirportId: json['departureAirportId'] as int,
-      arrivalAirportId: json['arrivalAirportId'] as int,
-      departureAirportLabel: json['departureAirportLabel'] as String,
-      arrivalAirportLabel: json['arrivalAirportLabel'] as String,
-      departureAt: DateTime.parse(json['departureAt'] as String),
-      scheduledArrivalAt: DateTime.parse(json['scheduledArrivalAt'] as String),
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'number': number,
-      'departureAirportId': departureAirportId,
-      'arrivalAirportId': arrivalAirportId,
-      'departureAirportLabel': departureAirportLabel,
-      'arrivalAirportLabel': arrivalAirportLabel,
-      'departureAt': departureAt.toIso8601String(),
-      'scheduledArrivalAt': scheduledArrivalAt.toIso8601String(),
-    };
-  }
-}
-
 class BookmarkedItinerary {
   final String id;
-  final List<BookmarkedFlight> flights;
+  final Map<String, dynamic> _itineraryJson;
   final DateTime savedAt;
 
-  const BookmarkedItinerary({
+  Itinerary? _cachedItinerary;
+
+  BookmarkedItinerary({
     required this.id,
-    required this.flights,
+    required Map<String, dynamic> itineraryJson,
     required this.savedAt,
-  });
+  }) : _itineraryJson = itineraryJson;
+
+  Itinerary get itinerary {
+    _cachedItinerary ??=
+        standardSerializers.deserializeWith(
+              Itinerary.serializer,
+              _itineraryJson,
+            )
+            as Itinerary;
+    return _cachedItinerary!;
+  }
+
+  List<Flight> get flights => itinerary.flights?.toList() ?? [];
 
   int get stopCount => flights.isEmpty ? 0 : flights.length - 1;
 
   factory BookmarkedItinerary.fromItinerary(Itinerary itinerary) {
     final flights = itinerary.flights?.toList() ?? <Flight>[];
+    final itineraryJson =
+        standardSerializers.serializeWith(Itinerary.serializer, itinerary)
+            as Map<String, dynamic>;
 
     return BookmarkedItinerary(
       id: buildIdFromFlights(flights),
-      flights: flights.map(BookmarkedFlight.fromFlight).toList(),
+      itineraryJson: itineraryJson,
       savedAt: DateTime.now(),
     );
   }
@@ -84,12 +43,7 @@ class BookmarkedItinerary {
   factory BookmarkedItinerary.fromJson(Map<String, dynamic> json) {
     return BookmarkedItinerary(
       id: json['id'] as String,
-      flights: (json['flights'] as List<dynamic>)
-          .map(
-            (flightJson) =>
-                BookmarkedFlight.fromJson(flightJson as Map<String, dynamic>),
-          )
-          .toList(),
+      itineraryJson: Map<String, dynamic>.from(json['itinerary'] as Map),
       savedAt: DateTime.parse(json['savedAt'] as String),
     );
   }
@@ -97,7 +51,7 @@ class BookmarkedItinerary {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'flights': flights.map((flight) => flight.toJson()).toList(),
+      'itinerary': _itineraryJson,
       'savedAt': savedAt.toIso8601String(),
     };
   }

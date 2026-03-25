@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../model/bookmarked_itinerary.dart';
@@ -55,6 +56,9 @@ class _BookmarkCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: ListTile(
+        onTap: () {
+          context.push('/itinerary-detail', extra: bookmark.itinerary);
+        },
         leading: const Icon(Icons.flight_takeoff, color: Colors.blue),
         title: Text('Itinéraire sauvegardé'),
         subtitle: Column(
@@ -64,7 +68,7 @@ class _BookmarkCard extends StatelessWidget {
                 (flight) => Padding(
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(
-                    'Vol ${flight.number}: ${flight.departureAirportLabel} → ${flight.arrivalAirportLabel}',
+                    'Vol ${flight.number}: ${flight.departureAirport?.name ?? flight.departureAirportId} → ${flight.arrivalAirport?.name ?? flight.arrivalAirportId}',
                   ),
                 ),
               )
