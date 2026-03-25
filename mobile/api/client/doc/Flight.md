@@ -16,8 +16,8 @@ Name | Type | Description | Notes
 **arrivalAirportId** | **int** |  | 
 **arrivalTerminal** | **String** |  | 
 **scheduledArrivalAt** | [**DateTime**](DateTime.md) | Scheduled arrival datetime (ISO 8601) | 
-**departureAirport** | [**AirportEmbedded**](AirportEmbedded.md) |  | [optional] 
-**arrivalAirport** | [**AirportEmbedded**](AirportEmbedded.md) |  | [optional] 
+**departureAirport** | [**Airport**](Airport.md) |  | [optional] 
+**arrivalAirport** | [**Airport**](Airport.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

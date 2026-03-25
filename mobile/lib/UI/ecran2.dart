@@ -18,10 +18,9 @@ class _ScreenTwoState extends State<ScreenTwo> {
   );
 
   List<Airport> _airports = [];
-  
+
   bool _isLoading = true;
   LatLng _initialPosition = const LatLng(46.2276, 2.2137); // Default France
-  
 
   @override
   void initState() {
@@ -46,7 +45,7 @@ class _ScreenTwoState extends State<ScreenTwo> {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) return;
     }
-    
+
     if (permission == LocationPermission.deniedForever) return;
 
     Position position = await Geolocator.getCurrentPosition();
@@ -59,7 +58,7 @@ class _ScreenTwoState extends State<ScreenTwo> {
     try {
       final response = await _api.getAirportsApi().getAirportListResource();
       setState(() {
-        _airports = response.data?.toList() ?? [];
+        _airports = response.data?.items?.toList() ?? [];
         _isLoading = false;
       });
     } catch (e) {
@@ -73,9 +72,7 @@ class _ScreenTwoState extends State<ScreenTwo> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     return Scaffold(
@@ -95,13 +92,12 @@ class _ScreenTwoState extends State<ScreenTwo> {
                 ),
                 children: [
                   TileLayer(
-                    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    urlTemplate:
+                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                     userAgentPackageName: 'com.example.app',
                   ),
-                  
-                  MarkerLayer(
-                    markers: _buildMarkers(),
-                  ),
+
+                  MarkerLayer(markers: _buildMarkers()),
                 ],
               ),
             ),
@@ -114,7 +110,10 @@ class _ScreenTwoState extends State<ScreenTwo> {
   List<Marker> _buildMarkers() {
     return _airports.map((Airport airport) {
       return Marker(
-        point: LatLng(airport.coordinateX?.toDouble() ?? 0.0, airport.coordinateY?.toDouble() ?? 0.0), 
+        point: LatLng(
+          airport.coordinateX?.toDouble() ?? 0.0,
+          airport.coordinateY?.toDouble() ?? 0.0,
+        ),
         width: 40,
         height: 40,
         child: const Icon(Icons.location_on, color: Colors.red, size: 20),

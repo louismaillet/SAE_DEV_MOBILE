@@ -12,7 +12,7 @@ void main() {
       // TODO
     });
 
-    //Future<BuiltList<Flight>> getFlightListResource({ String xFields }) async
+    //Future<PaginatedFlight> getFlightListResource({ int page, int perPage, String xFields }) async
     test('test getFlightListResource', () async {
       // TODO
     });
@@ -22,7 +22,7 @@ void main() {
       // TODO
     });
 
-    //Future<BuiltList<Itinerary>> getFlightSearchResource({ String departureAirportId, String arrivalAirportId, String maxStops, String xFields }) async
+    //Future<BuiltList<Itinerary>> getFlightSearchResource({ String departureAirportId, String arrivalAirportId, String maxStops, String departureDate, String airlineId, String xFields }) async
     test('test getFlightSearchResource', () async {
       // TODO
     });
