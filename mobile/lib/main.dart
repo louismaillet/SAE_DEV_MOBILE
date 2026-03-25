@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sae_dev_mobile/UI/bookmarks.dart';
 import 'package:sae_dev_mobile/UI/mytheme.dart';
 import 'package:sae_dev_mobile/UI/dashboard.dart';
 import 'package:sae_dev_mobile/UI/airportsMap.dart';
 import 'package:sae_dev_mobile/UI/settings.dart';
+import 'package:sae_dev_mobile/viewmodel/bookmark_view_model.dart';
 import 'package:sae_dev_mobile/viewmodel/settingsVewModel.dart';
 
 final GoRouter _router = GoRouter(
@@ -17,6 +19,10 @@ final GoRouter _router = GoRouter(
       routes: [
         GoRoute(path: '/', builder: (context, state) => const Dashboard()),
         GoRoute(path: '/map', builder: (context, state) => const AirportsMap()),
+        GoRoute(
+          path: '/bookmarks',
+          builder: (context, state) => const BookmarksPage(),
+        ),
         GoRoute(path: '/settings', builder: (context, state) => Settings()),
       ],
     ),
@@ -33,18 +39,20 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => SettingViewModel(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => SettingViewModel()),
+        ChangeNotifierProvider(create: (_) => BookmarkViewModel()),
+      ],
       child: Consumer<SettingViewModel>(
-        builder: (context, settingViewModel, child){
+        builder: (context, settingViewModel, child) {
           return MaterialApp.router(
             title: 'Flight Apps',
             theme: settingViewModel.isDark ? MyTheme.dark() : MyTheme.light(),
             routerConfig: _router,
           );
-        }
-      )
-
+        },
+      ),
     );
   }
 }
@@ -61,15 +69,25 @@ class _HomeState extends State<Home> {
   int _calculateSelectedIndex(BuildContext context) {
     final String location = GoRouterState.of(context).uri.path;
     if (location == '/map') return 1;
-    if (location == '/settings') return 2;
+    if (location == '/bookmarks') return 2;
+    if (location == '/settings') return 3;
     return 0;
   }
 
   void _onItemTapped(int index) {
     switch (index) {
-      case 0: context.go('/'); break;
-      case 1: context.go('/map'); break;
-      case 2: context.go('/settings'); break;
+      case 0:
+        context.go('/');
+        break;
+      case 1:
+        context.go('/map');
+        break;
+      case 2:
+        context.go('/bookmarks');
+        break;
+      case 3:
+        context.go('/settings');
+        break;
     }
   }
 
@@ -78,10 +96,13 @@ class _HomeState extends State<Home> {
     return Scaffold(
       // Added AppBar here so the Map content starts below the notch
       appBar: AppBar(
-        title: const Text('FlightDeck', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          'FlightDeck',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         elevation: 0,
       ),
-      body: widget.child, 
+      body: widget.child,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _calculateSelectedIndex(context),
         onTap: _onItemTapped,
@@ -89,7 +110,11 @@ class _HomeState extends State<Home> {
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Recherche'),
           BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Carte'),
-          BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Paramètres'),
+          BottomNavigationBarItem(icon: Icon(Icons.bookmark), label: 'Favoris'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: 'Paramètres',
+          ),
         ],
       ),
     );
