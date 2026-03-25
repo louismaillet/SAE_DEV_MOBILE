@@ -13,7 +13,7 @@ def test_compagnie_creation(client, flask_app):
 def test_compagnie_liste(client, setup_compagnie):
     resp = client.get("/airlines/")
     assert resp.status_code == 200
-    assert any(item.get("name") == "MyAir" for item in resp.get_json())
+    assert any(item.get("name") == "MyAir" for item in resp.get_json()["items"])
 
 
 def test_compagnie_detail(client, setup_compagnie):
