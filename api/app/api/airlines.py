@@ -66,7 +66,8 @@ class AirlineListResource(Resource):
     @ns.response(201, "Airline created")
     @ns.marshal_with(airline_model)
     def post(self):
-        airline = AirlineModel(name=request.json)
+        payload = request.json or {}
+        airline = AirlineModel(name=payload.get("name"))
         db.session.add(airline)
         db.session.commit()
         return airline, 201
@@ -83,7 +84,8 @@ class AirlineResource(Resource):
     @ns.marshal_with(airline_model)
     def put(self, airline_id: int):
         airline = db.get_or_abort(AirlineModel, airline_id)
-        airline.name = request.json
+        payload = request.json or {}
+        airline.name = payload.get("name")
         db.session.commit()
         return airline
 
