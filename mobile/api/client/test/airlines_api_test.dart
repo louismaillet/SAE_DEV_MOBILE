@@ -12,7 +12,7 @@ void main() {
       // TODO
     });
 
-    //Future<BuiltList<Airline>> getAirlineListResource({ String xFields }) async
+    //Future<PaginatedAirline> getAirlineListResource({ int page, int perPage, String search, String xFields }) async
     test('test getAirlineListResource', () async {
       // TODO
     });

@@ -1,7 +1,14 @@
+from werkzeug.exceptions import BadRequest
+from app.api.custom_fields import NonEmptyString
 from flask import request
 from flask_restx import Namespace, Resource, fields
-from werkzeug.exceptions import BadRequest
 
+from app.api.pagination import (
+    get_pagination_params,
+    paginate,
+    paginated_model,
+    pagination_params,
+)
 from app.extensions import db
 from app.models import AirlineModel
 
@@ -11,9 +18,20 @@ airline_model = ns.model(
     "Airline",
     {
         "id": fields.Integer(readonly=True, description="Airline identifier"),
-        "name": fields.String(required=True, description="Airline name"),
+        "name": NonEmptyString(required=True, description="Airline name"),
     },
 )
+
+
+paginated_airline_model = paginated_model(ns, "Airline", airline_model)
+
+airline_list_params = {
+    **pagination_params,
+    "search": {
+        "description": "Search by airline name",
+        "type": "string",
+    },
+}
 
 
 def _extract_name_or_abort(payload: object) -> str:
@@ -29,15 +47,26 @@ def _extract_name_or_abort(payload: object) -> str:
 
 @ns.route("/")
 class AirlineListResource(Resource):
-    @ns.marshal_list_with(airline_model)
+    @ns.doc(params=airline_list_params)
+    @ns.marshal_with(paginated_airline_model)
     def get(self):
-        return db.session.query(AirlineModel).order_by(AirlineModel.id).all()
+        page, per_page = get_pagination_params()
+        query = db.session.query(AirlineModel)
 
-    @ns.expect(airline_model)
+        search = request.args.get("search", type=str)
+        if search is not None:
+            search = search.strip()
+            if search:
+                query = query.filter(AirlineModel.name.ilike(f"%{search}%"))
+
+        query = query.order_by(AirlineModel.id)
+        return paginate(query, page, per_page)
+
+    @ns.expect(airline_model, validate=True)
     @ns.response(201, "Airline created")
     @ns.marshal_with(airline_model)
     def post(self):
-        airline = AirlineModel(name=_extract_name_or_abort(request.get_json(silent=True)))
+        airline = AirlineModel(name=request.json)
         db.session.add(airline)
         db.session.commit()
         return airline, 201
@@ -50,11 +79,11 @@ class AirlineResource(Resource):
     def get(self, airline_id: int):
         return db.get_or_abort(AirlineModel, airline_id)
 
-    @ns.expect(airline_model)
+    @ns.expect(airline_model, validate=True)
     @ns.marshal_with(airline_model)
     def put(self, airline_id: int):
         airline = db.get_or_abort(AirlineModel, airline_id)
-        airline.name = _extract_name_or_abort(request.get_json(silent=True))
+        airline.name = request.json
         db.session.commit()
         return airline
 

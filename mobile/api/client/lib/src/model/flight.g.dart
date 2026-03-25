@@ -24,9 +24,9 @@ class _$Flight extends Flight {
   @override
   final DateTime scheduledArrivalAt;
   @override
-  final AirportEmbedded? departureAirport;
+  final Airport? departureAirport;
   @override
-  final AirportEmbedded? arrivalAirport;
+  final Airport? arrivalAirport;
 
   factory _$Flight([void Function(FlightBuilder)? updates]) =>
       (FlightBuilder()..update(updates))._build();
@@ -140,16 +140,16 @@ class FlightBuilder implements Builder<Flight, FlightBuilder> {
   set scheduledArrivalAt(DateTime? scheduledArrivalAt) =>
       _$this._scheduledArrivalAt = scheduledArrivalAt;
 
-  AirportEmbeddedBuilder? _departureAirport;
-  AirportEmbeddedBuilder get departureAirport =>
-      _$this._departureAirport ??= AirportEmbeddedBuilder();
-  set departureAirport(AirportEmbeddedBuilder? departureAirport) =>
+  AirportBuilder? _departureAirport;
+  AirportBuilder get departureAirport =>
+      _$this._departureAirport ??= AirportBuilder();
+  set departureAirport(AirportBuilder? departureAirport) =>
       _$this._departureAirport = departureAirport;
 
-  AirportEmbeddedBuilder? _arrivalAirport;
-  AirportEmbeddedBuilder get arrivalAirport =>
-      _$this._arrivalAirport ??= AirportEmbeddedBuilder();
-  set arrivalAirport(AirportEmbeddedBuilder? arrivalAirport) =>
+  AirportBuilder? _arrivalAirport;
+  AirportBuilder get arrivalAirport =>
+      _$this._arrivalAirport ??= AirportBuilder();
+  set arrivalAirport(AirportBuilder? arrivalAirport) =>
       _$this._arrivalAirport = arrivalAirport;
 
   FlightBuilder() {

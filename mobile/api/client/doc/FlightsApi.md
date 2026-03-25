@@ -62,7 +62,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getFlightListResource**
-> BuiltList<Flight> getFlightListResource(xFields)
+> PaginatedFlight getFlightListResource(page, perPage, xFields)
 
 
 
@@ -71,10 +71,12 @@ No authorization required
 import 'package:my_api_client/api.dart';
 
 final api = MyApiClient().getFlightsApi();
+final int page = 56; // int | Page number (optional)
+final int perPage = 56; // int | Items per page (optional, default: 20 when pagination is enabled)
 final String xFields = xFields_example; // String | An optional fields mask
 
 try {
-    final response = api.getFlightListResource(xFields);
+    final response = api.getFlightListResource(page, perPage, xFields);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling FlightsApi->getFlightListResource: $e\n');
@@ -85,11 +87,13 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **page** | **int**| Page number (optional) | [optional] 
+ **perPage** | **int**| Items per page (optional, default: 20 when pagination is enabled) | [optional] 
  **xFields** | **String**| An optional fields mask | [optional] 
 
 ### Return type
 
-[**BuiltList&lt;Flight&gt;**](Flight.md)
+[**PaginatedFlight**](PaginatedFlight.md)
 
 ### Authorization
 
@@ -150,7 +154,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getFlightSearchResource**
-> BuiltList<Itinerary> getFlightSearchResource(departureAirportId, arrivalAirportId, maxStops, xFields)
+> BuiltList<Itinerary> getFlightSearchResource(departureAirportId, arrivalAirportId, maxStops, departureDate, airlineId, xFields)
 
 
 
@@ -162,10 +166,12 @@ final api = MyApiClient().getFlightsApi();
 final String departureAirportId = departureAirportId_example; // String | Departure airport ID (required)
 final String arrivalAirportId = arrivalAirportId_example; // String | Arrival airport ID (required)
 final String maxStops = maxStops_example; // String | Maximum number of stops (default: 3)
+final String departureDate = departureDate_example; // String | Departure date for the first flight (ISO 8601, optional)
+final String airlineId = airlineId_example; // String | Restrict results to a specific airline ID (optional)
 final String xFields = xFields_example; // String | An optional fields mask
 
 try {
-    final response = api.getFlightSearchResource(departureAirportId, arrivalAirportId, maxStops, xFields);
+    final response = api.getFlightSearchResource(departureAirportId, arrivalAirportId, maxStops, departureDate, airlineId, xFields);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling FlightsApi->getFlightSearchResource: $e\n');
@@ -179,6 +185,8 @@ Name | Type | Description  | Notes
  **departureAirportId** | **String**| Departure airport ID (required) | [optional] 
  **arrivalAirportId** | **String**| Arrival airport ID (required) | [optional] 
  **maxStops** | **String**| Maximum number of stops (default: 3) | [optional] 
+ **departureDate** | **String**| Departure date for the first flight (ISO 8601, optional) | [optional] 
+ **airlineId** | **String**| Restrict results to a specific airline ID (optional) | [optional] 
  **xFields** | **String**| An optional fields mask | [optional] 
 
 ### Return type

@@ -15,36 +15,34 @@ import 'package:my_api_client/src/date_serializer.dart';
 import 'package:my_api_client/src/model/date.dart';
 
 import 'package:my_api_client/src/model/airline.dart';
+import 'package:my_api_client/src/model/airline_pagination.dart';
 import 'package:my_api_client/src/model/airport.dart';
-import 'package:my_api_client/src/model/airport_embedded.dart';
+import 'package:my_api_client/src/model/airport_pagination.dart';
 import 'package:my_api_client/src/model/flight.dart';
+import 'package:my_api_client/src/model/flight_pagination.dart';
 import 'package:my_api_client/src/model/itinerary.dart';
+import 'package:my_api_client/src/model/paginated_airline.dart';
+import 'package:my_api_client/src/model/paginated_airport.dart';
+import 'package:my_api_client/src/model/paginated_flight.dart';
 
 part 'serializers.g.dart';
 
 @SerializersFor([
   Airline,
+  AirlinePagination,
   Airport,
-  AirportEmbedded,
+  AirportPagination,
   Flight,
+  FlightPagination,
   Itinerary,
+  PaginatedAirline,
+  PaginatedAirport,
+  PaginatedFlight,
 ])
 Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Airline)]),
-        () => ListBuilder<Airline>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Itinerary)]),
         () => ListBuilder<Itinerary>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Flight)]),
-        () => ListBuilder<Flight>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Airport)]),
-        () => ListBuilder<Airport>(),
       )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())
