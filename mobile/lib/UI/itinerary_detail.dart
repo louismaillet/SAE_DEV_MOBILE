@@ -87,10 +87,9 @@ class _SummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    return Card.filled(
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -111,15 +110,19 @@ class _SummaryCard extends StatelessWidget {
                       Text(
                         'Depart',
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: Colors.grey,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(horizontal: 12),
-                  child: Icon(Icons.flight, color: Colors.blue, size: 28),
+                  child: Icon(
+                    Icons.flight,
+                    color: colorScheme.primary,
+                    size: 28,
+                  ),
                 ),
                 Expanded(
                   child: Column(
@@ -136,7 +139,7 @@ class _SummaryCard extends StatelessWidget {
                       Text(
                         'Arrivee',
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: Colors.grey,
+                          color: colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -183,15 +186,15 @@ class _FlightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
     final departureLabel =
         flight.departureAirport?.name ?? flight.departureAirportId.toString();
     final arrivalLabel =
         flight.arrivalAirport?.name ?? flight.arrivalAirportId.toString();
     final duration = flight.scheduledArrivalAt.difference(flight.departureAt);
 
-    return Card(
+    return Card.outlined(
       margin: const EdgeInsets.symmetric(vertical: 4),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -200,7 +203,11 @@ class _FlightCard extends StatelessWidget {
             // Flight header
             Row(
               children: [
-                const Icon(Icons.flight_takeoff, color: Colors.blue, size: 20),
+                Icon(
+                  Icons.flight_takeoff,
+                  color: colorScheme.primary,
+                  size: 20,
+                ),
                 const SizedBox(width: 8),
                 Text(
                   'Vol ${flight.number}',
@@ -215,13 +222,13 @@ class _FlightCard extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.blue.withAlpha(25),
+                    color: colorScheme.primaryContainer,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     _formatDuration(duration),
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: Colors.blue,
+                      color: colorScheme.onPrimaryContainer,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -233,7 +240,7 @@ class _FlightCard extends StatelessWidget {
             // Departure
             _StopRow(
               icon: Icons.radio_button_checked,
-              iconColor: Colors.green,
+              iconColor: colorScheme.primary,
               label: departureLabel,
               terminal: flight.departureTerminal,
               time: _formatDateTime(flight.departureAt),
@@ -245,14 +252,14 @@ class _FlightCard extends StatelessWidget {
               child: Container(
                 width: 2,
                 height: 24,
-                color: Colors.grey.shade300,
+                color: colorScheme.outlineVariant,
               ),
             ),
 
             // Arrival
             _StopRow(
               icon: Icons.radio_button_checked,
-              iconColor: Colors.red,
+              iconColor: colorScheme.tertiary,
               label: arrivalLabel,
               terminal: flight.arrivalTerminal,
               time: _formatDateTime(flight.scheduledArrivalAt),
@@ -286,6 +293,7 @@ class _StopRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
 
     return Row(
       children: [
@@ -305,7 +313,7 @@ class _StopRow extends StatelessWidget {
                 Text(
                   'Terminal $terminal',
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: Colors.grey,
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
             ],
@@ -336,18 +344,19 @@ class _LayoverIndicator extends StatelessWidget {
     final layover = next.departureAt.difference(current.scheduledArrivalAt);
     final arrivalLabel =
         current.arrivalAirport?.name ?? current.arrivalAirportId.toString();
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.schedule, size: 16, color: Colors.orange),
+          Icon(Icons.schedule, size: 16, color: colorScheme.tertiary),
           const SizedBox(width: 6),
           Text(
             'Escale : ${_formatDuration(layover)} - $arrivalLabel',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Colors.orange.shade800,
+              color: colorScheme.tertiary,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -368,10 +377,12 @@ class _InfoChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: Colors.grey),
+        Icon(icon, size: 16, color: colorScheme.onSurfaceVariant),
         const SizedBox(width: 4),
         Text(label, style: Theme.of(context).textTheme.bodySmall),
       ],

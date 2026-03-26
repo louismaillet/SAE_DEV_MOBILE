@@ -6,6 +6,8 @@ class AirportSearchField extends StatefulWidget {
   final ValueChanged<Airport> onSelected;
   final String hintText;
   final bool clearOnSelect;
+  final Airport? selectedAirport;
+  final InputDecoration? decoration;
 
   const AirportSearchField({
     super.key,
@@ -13,6 +15,8 @@ class AirportSearchField extends StatefulWidget {
     required this.onSelected,
     this.hintText = 'Rechercher un aéroport',
     this.clearOnSelect = false,
+    this.selectedAirport,
+    this.decoration,
   });
 
   @override
@@ -32,9 +36,24 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
 
   String _label(Airport a) => '${a.name} (${a.id})';
 
+  TextEditingValue? get _initialValue {
+    final airport = widget.selectedAirport;
+    if (airport?.id == null) return null;
+    return TextEditingValue(text: _label(airport!));
+  }
+
   @override
   Widget build(BuildContext context) {
+    final effectiveDecoration = (widget.decoration ?? const InputDecoration())
+        .copyWith(
+          hintText: widget.hintText,
+          prefixIcon:
+              widget.decoration?.prefixIcon ??
+              const Icon(Icons.search, size: 20),
+        );
+
     return Autocomplete<Airport>(
+      initialValue: _initialValue,
       displayStringForOption: (a) => a.id == null ? '' : _label(a),
       optionsBuilder: (text) async {
         final query = text.text.trim();
@@ -69,11 +88,7 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
             return TextField(
               controller: controller,
               focusNode: focusNode,
-              decoration: InputDecoration(
-                hintText: widget.hintText,
-                prefixIcon: const Icon(Icons.search, size: 20),
-                border: const OutlineInputBorder(),
-              ),
+              decoration: effectiveDecoration,
             );
           },
         );

@@ -11,23 +11,28 @@ class BookmarksPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bookmarkViewModel = context.watch<BookmarkViewModel>();
+    final colorScheme = Theme.of(context).colorScheme;
 
     if (!bookmarkViewModel.isLoaded) {
       return const Center(child: CircularProgressIndicator());
     }
 
     if (bookmarkViewModel.bookmarks.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(32),
+          padding: const EdgeInsets.all(32),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.bookmark_border, size: 48, color: Colors.grey),
-              SizedBox(height: 12),
+              Icon(
+                Icons.bookmark_border,
+                size: 48,
+                color: colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(height: 12),
               Text(
                 'Aucun vol enregistré',
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
               ),
             ],
           ),
@@ -53,13 +58,14 @@ class _BookmarkCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: ListTile(
         onTap: () {
           context.push('/itinerary-detail', extra: bookmark.itinerary);
         },
-        leading: const Icon(Icons.flight_takeoff, color: Colors.blue),
+        leading: Icon(Icons.flight_takeoff, color: colorScheme.primary),
         title: Text('Itinéraire sauvegardé'),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

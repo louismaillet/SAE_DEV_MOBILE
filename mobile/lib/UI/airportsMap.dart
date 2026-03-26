@@ -8,10 +8,6 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'widgets/airport_search_field.dart';
 
-const _navy = Color(0xFF0D1B6E);
-const _navyMid = Color(0xFF1A2FA8);
-const _gold = Color(0xFFF5A623);
-const _surface = Color(0xFFF4F5F9);
 const double _snapCollapsed = 0.32;
 const double _snapExpanded = 0.72;
 
@@ -120,7 +116,7 @@ class _AirportsMapState extends State<AirportsMap> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator(color: _navy));
+      return const Center(child: CircularProgressIndicator());
     }
 
     return LayoutBuilder(
@@ -239,15 +235,18 @@ class _AirportSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerLow,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black26,
+            color: colorScheme.shadow.withValues(alpha: 0.15),
             blurRadius: 20,
-            offset: Offset(0, -4),
+            offset: const Offset(0, -4),
           ),
         ],
       ),
@@ -259,10 +258,10 @@ class _AirportSheet extends StatelessWidget {
           Center(
             child: Container(
               margin: const EdgeInsets.only(top: 12, bottom: 16),
-              width: 40,
+              width: 32,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -279,23 +278,29 @@ class _AirportSheet extends StatelessWidget {
                     Expanded(
                       child: Text(
                         airport.city,
-                        style: const TextStyle(fontWeight: FontWeight.w500),
+                        style: textTheme.bodyLarge?.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
-                    const Column(
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
                           'VFR',
-                          style: TextStyle(
-                            color: _gold,
-                            fontWeight: FontWeight.w700,
+                          style: textTheme.labelMedium?.copyWith(
                             fontSize: 13,
+                            color: colorScheme.tertiary,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                         Text(
                           'Conditions',
-                          style: TextStyle(color: _gold, fontSize: 11),
+                          style: textTheme.bodySmall?.copyWith(
+                            fontSize: 11,
+                            color: colorScheme.tertiary,
+                          ),
                         ),
                       ],
                     ),
@@ -304,7 +309,7 @@ class _AirportSheet extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   airport.name,
-                  style: const TextStyle(
+                  style: textTheme.headlineSmall?.copyWith(
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
                     height: 1.1,
@@ -331,15 +336,25 @@ class _AirportSheet extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
-                const Text(
+                Text(
                   'Scheduled Flights',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                  style: textTheme.titleMedium?.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
                 const SizedBox(height: 10),
                 if (relatedFlights.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.all(20),
-                    child: Center(child: Text('No flights found')),
+                  Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Center(
+                      child: Text(
+                        'No flights found',
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
                   )
                 else
                   ...relatedFlights.map(
@@ -371,50 +386,60 @@ class _FlightRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
     final isDep = flight.departureAirportId == originId;
     final otherAirport = airports.firstWhere(
       (a) =>
           a.id == (isDep ? flight.arrivalAirportId : flight.departureAirportId),
     );
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: _surface,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            isDep ? Icons.flight_takeoff : Icons.flight_land,
-            color: _navy,
-            size: 18,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Flight ${flight.number}',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                  ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Card.filled(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            children: [
+              Icon(
+                isDep ? Icons.flight_takeoff : Icons.flight_land,
+                color: colorScheme.primary,
+                size: 18,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Flight ${flight.number}',
+                      style: textTheme.labelLarge?.copyWith(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      '${isDep ? 'To' : 'From'} ${otherAirport.city}',
+                      style: textTheme.bodySmall?.copyWith(
+                        fontSize: 11,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  '${isDep ? 'To' : 'From'} ${otherAirport.city}',
-                  style: const TextStyle(fontSize: 11, color: Colors.grey),
+              ),
+              Text(
+                '${flight.departureAt.hour}:${flight.departureAt.minute.toString().padLeft(2, '0')}',
+                style: textTheme.labelLarge?.copyWith(
+                  fontSize: 13,
+                  color: colorScheme.primary,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          Text(
-            '${flight.departureAt.hour}:${flight.departureAt.minute.toString().padLeft(2, '0')}',
-            style: const TextStyle(fontWeight: FontWeight.bold, color: _navy),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -432,37 +457,38 @@ class _StatCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: _surface,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, color: _navy, size: 20),
-          const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 9,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.grey,
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Card.filled(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Icon(icon, color: colorScheme.primary, size: 20),
+            const SizedBox(width: 8),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: textTheme.labelSmall?.copyWith(
+                    fontSize: 9,
+                    fontWeight: FontWeight.bold,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-              Text(
-                value,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w900,
+                Text(
+                  value,
+                  style: textTheme.titleMedium?.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ],
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -473,22 +499,30 @@ class _SelectedMarker extends StatelessWidget {
   const _SelectedMarker({required this.label});
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
     return Column(
       children: [
-        const Icon(Icons.location_on, color: _navy, size: 30),
+        Icon(Icons.location_on, color: colorScheme.primary, size: 30),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: colorScheme.primaryContainer,
             borderRadius: BorderRadius.circular(4),
-            boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 4)],
+            boxShadow: [
+              BoxShadow(
+                color: colorScheme.shadow.withValues(alpha: 0.15),
+                blurRadius: 4,
+              ),
+            ],
           ),
           child: Text(
             label,
-            style: const TextStyle(
+            style: textTheme.labelSmall?.copyWith(
               fontSize: 9,
               fontWeight: FontWeight.bold,
-              color: _navy,
+              color: colorScheme.onPrimaryContainer,
             ),
           ),
         ),
@@ -502,7 +536,12 @@ class _SimpleMarker extends StatelessWidget {
   const _SimpleMarker({required this.label});
   @override
   Widget build(BuildContext context) {
-    return const Icon(Icons.fiber_manual_record, color: _navyMid, size: 14);
+    final colorScheme = Theme.of(context).colorScheme;
+    return Icon(
+      Icons.fiber_manual_record,
+      color: colorScheme.primary,
+      size: 14,
+    );
   }
 }
 
@@ -511,17 +550,20 @@ class _Badge extends StatelessWidget {
   const _Badge({required this.label});
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: _navy,
+        color: colorScheme.primary,
         borderRadius: BorderRadius.circular(4),
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: Colors.white,
+        style: textTheme.labelSmall?.copyWith(
           fontSize: 9,
+          color: colorScheme.onPrimary,
           fontWeight: FontWeight.bold,
         ),
       ),
