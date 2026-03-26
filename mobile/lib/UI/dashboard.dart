@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../viewmodel/bookmark_view_model.dart';
 import '../viewmodel/recent_search_view_model.dart';
-import 'widgets/airport_search_field.dart';
+import 'widgets/flight_search_panel.dart';
 
 class Dashboard extends StatefulWidget {
   final Airport? initialDeparture;
@@ -81,12 +81,6 @@ class _DashboardState extends State<Dashboard> {
     final month = date.month.toString().padLeft(2, '0');
     final day = date.day.toString().padLeft(2, '0');
     return '${date.year}-$month-$day';
-  }
-
-  String _formatDateForDisplay(DateTime date) {
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
-    return '$day/$month/${date.year}';
   }
 
   Future<void> _pickDepartureDate() async {
@@ -171,14 +165,6 @@ class _DashboardState extends State<Dashboard> {
   Widget build(BuildContext context) {
     final bookmarkViewModel = context.watch<BookmarkViewModel>();
     final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final airportFieldDecoration = InputDecoration(
-      border: InputBorder.none,
-      enabledBorder: InputBorder.none,
-      focusedBorder: InputBorder.none,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-    );
-
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -186,210 +172,37 @@ class _DashboardState extends State<Dashboard> {
             padding: const EdgeInsets.all(16.0),
             child: Column(
               children: [
-                // ── Airport fields ──────────────────────────────────────
-                SizedBox(
-                  height: 121,
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Material(
-                        elevation: 1,
-                        color: colorScheme.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(18),
-                        clipBehavior: Clip.antiAlias,
-                        child: Column(
-                          children: [
-                            Expanded(
-                              child: AirportSearchField(
-                                key: ValueKey(
-                                  'departure-${_selectedDeparture?.id ?? 'empty'}',
-                                ),
-                                api: _api.getAirportsApi(),
-                                hintText: "Aéroport de départ",
-                                selectedAirport: _selectedDeparture,
-                                decoration: airportFieldDecoration.copyWith(
-                                  contentPadding: const EdgeInsets.only(
-                                    left: 16,
-                                    right: 56,
-                                    top: 20,
-                                    bottom: 20,
-                                  ),
-                                  prefixIcon: const Icon(
-                                    Icons.flight_takeoff_rounded,
-                                  ),
-                                ),
-                                onSelected: (airport) => setState(
-                                  () => _selectedDeparture = airport,
-                                ),
-                              ),
-                            ),
-                            Divider(
-                              height: 1,
-                              thickness: 1,
-                              color: colorScheme.outlineVariant,
-                            ),
-                            Expanded(
-                              child: AirportSearchField(
-                                key: ValueKey(
-                                  'arrival-${_selectedArrival?.id ?? 'empty'}',
-                                ),
-                                api: _api.getAirportsApi(),
-                                hintText: "Aéroport d'arrivée",
-                                selectedAirport: _selectedArrival,
-                                decoration: airportFieldDecoration.copyWith(
-                                  contentPadding: const EdgeInsets.only(
-                                    left: 16,
-                                    right: 56,
-                                    top: 20,
-                                    bottom: 20,
-                                  ),
-                                  prefixIcon: const Icon(
-                                    Icons.flight_land_rounded,
-                                  ),
-                                ),
-                                onSelected: (airport) =>
-                                    setState(() => _selectedArrival = airport),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Positioned(
-                        top: 0,
-                        bottom: 0,
-                        right: 10,
-                        child: Center(
-                          child: SizedBox(
-                            width: 44,
-                            height: 44,
-                            child: IconButton.filledTonal(
-                              onPressed:
-                                  (_selectedDeparture == null &&
-                                      _selectedArrival == null)
-                                  ? null
-                                  : _swapAirports,
-                              tooltip: 'Inverser départ et arrivée',
-                              icon: const Icon(Icons.swap_vert_rounded),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // ── Date picker ─────────────────────────────────────────
-                Material(
-                  elevation: 1,
-                  color: colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(18),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: _pickDepartureDate,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 18,
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.calendar_today_rounded),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  'Date de départ',
-                                  style: textTheme.labelMedium?.copyWith(
-                                    color: colorScheme.primary,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  _selectedDepartureDate == null
-                                      ? 'Choisir une date'
-                                      : _formatDateForDisplay(
-                                          _selectedDepartureDate!,
-                                        ),
-                                  style: textTheme.bodyLarge,
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (_selectedDepartureDate != null)
-                            IconButton(
-                              onPressed: () {
-                                setState(() {
-                                  _selectedDepartureDate = null;
-                                  _itineraries = [];
-                                  _errorMessage = null;
-                                  _hasSearched = false;
-                                });
-                              },
-                              icon: const Icon(Icons.close_rounded),
-                              tooltip: 'Effacer la date',
-                            )
-                          else
-                            const Icon(Icons.chevron_right_rounded),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // ── Max stops filter ────────────────────────────────────
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 4, bottom: 8),
-                    child: Text(
-                      'Escales maximum',
-                      style: textTheme.labelMedium?.copyWith(
-                        color: colorScheme.primary,
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: SegmentedButton<int?>(
-                    segments: const [
-                      ButtonSegment(value: null, label: Text('Tous')),
-                      ButtonSegment(value: 0, label: Text('Direct')),
-                      ButtonSegment(value: 1, label: Text('1 max')),
-                      ButtonSegment(value: 2, label: Text('2 max')),
-                    ],
-                    selected: {_maxStops},
-                    onSelectionChanged: (selection) {
-                      setState(() {
-                        _maxStops = selection.first;
-                        _itineraries = [];
-                        _errorMessage = null;
-                        _hasSearched = false;
-                      });
-                    },
-                  ),
-                ),
-
-                const SizedBox(height: 24),
-
-                // ── Search button ───────────────────────────────────────
-                FilledButton(
-                  onPressed: _isSearching ? null : _searchFlights,
-                  style: FilledButton.styleFrom(
-                    minimumSize: const Size(double.infinity, 50),
-                  ),
-                  child: _isSearching
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Text("Rechercher"),
+                FlightSearchPanel(
+                  api: _api.getAirportsApi(),
+                  departureAirport: _selectedDeparture,
+                  arrivalAirport: _selectedArrival,
+                  departureDate: _selectedDepartureDate,
+                  onDepartureSelected: (airport) =>
+                      setState(() => _selectedDeparture = airport),
+                  onArrivalSelected: (airport) =>
+                      setState(() => _selectedArrival = airport),
+                  onPickDate: _pickDepartureDate,
+                  onClearDate: () {
+                    setState(() {
+                      _selectedDepartureDate = null;
+                      _itineraries = [];
+                      _errorMessage = null;
+                      _hasSearched = false;
+                    });
+                  },
+                  onSwapAirports: _swapAirports,
+                  maxStops: _maxStops,
+                  onMaxStopsChanged: (value) {
+                    setState(() {
+                      _maxStops = value;
+                      _itineraries = [];
+                      _errorMessage = null;
+                      _hasSearched = false;
+                    });
+                  },
+                  showMaxStops: true,
+                  isSearching: _isSearching,
+                  onSearch: _searchFlights,
                 ),
                 if (_errorMessage != null)
                   Padding(

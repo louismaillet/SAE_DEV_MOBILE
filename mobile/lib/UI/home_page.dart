@@ -8,7 +8,7 @@ import '../model/bookmarked_itinerary.dart';
 import '../model/recent_search.dart';
 import '../viewmodel/bookmark_view_model.dart';
 import '../viewmodel/recent_search_view_model.dart';
-import 'widgets/airport_search_field.dart';
+import 'widgets/flight_search_panel.dart';
 
 // ---------------------------------------------------------------------------
 // Data
@@ -71,12 +71,6 @@ class _HomePageState extends State<HomePage> {
   Airport? _selectedArrival;
   DateTime? _selectedDate;
 
-  String _formatDateForDisplay(DateTime date) {
-    final day = date.day.toString().padLeft(2, '0');
-    final month = date.month.toString().padLeft(2, '0');
-    return '$day/$month/${date.year}';
-  }
-
   Future<void> _pickDate() async {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -104,15 +98,8 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final recentSearchVM = context.watch<RecentSearchViewModel>();
     final bookmarkVM = context.watch<BookmarkViewModel>();
-    final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-
-    final fieldDecoration = InputDecoration(
-      border: InputBorder.none,
-      enabledBorder: InputBorder.none,
-      focusedBorder: InputBorder.none,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-    );
+    final colorScheme = Theme.of(context).colorScheme;
 
     return SingleChildScrollView(
       child: Column(
@@ -135,118 +122,27 @@ class _HomePageState extends State<HomePage> {
           ),
           const SizedBox(height: 20),
 
-          // Search form card
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Card.outlined(
-              child: Padding(
-                padding: const EdgeInsets.all(4),
-                child: Column(
-                  children: [
-                    // Departure
-                    SizedBox(
-                      height: 54,
-                      child: AirportSearchField(
-                        key: ValueKey(
-                          'home-dep-${_selectedDeparture?.id ?? 'e'}',
-                        ),
-                        api: _api.getAirportsApi(),
-                        hintText: 'Aéroport de départ',
-                        selectedAirport: _selectedDeparture,
-                        decoration: fieldDecoration.copyWith(
-                          prefixIcon: const Icon(Icons.flight_takeoff_rounded),
-                        ),
-                        onSelected: (a) =>
-                            setState(() => _selectedDeparture = a),
-                      ),
-                    ),
-                    Divider(
-                      height: 1,
-                      thickness: 1,
-                      indent: 16,
-                      endIndent: 16,
-                      color: colorScheme.outlineVariant,
-                    ),
-                    // Destination
-                    SizedBox(
-                      height: 54,
-                      child: AirportSearchField(
-                        key: ValueKey(
-                          'home-arr-${_selectedArrival?.id ?? 'e'}',
-                        ),
-                        api: _api.getAirportsApi(),
-                        hintText: 'Destination',
-                        selectedAirport: _selectedArrival,
-                        decoration: fieldDecoration.copyWith(
-                          prefixIcon: const Icon(Icons.flight_land_rounded),
-                        ),
-                        onSelected: (a) => setState(() => _selectedArrival = a),
-                      ),
-                    ),
-                    Divider(
-                      height: 1,
-                      thickness: 1,
-                      indent: 16,
-                      endIndent: 16,
-                      color: colorScheme.outlineVariant,
-                    ),
-                    // Date
-                    InkWell(
-                      onTap: _pickDate,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 14,
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.calendar_today_rounded),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Text(
-                                _selectedDate == null
-                                    ? 'Date de départ'
-                                    : _formatDateForDisplay(_selectedDate!),
-                                style: _selectedDate == null
-                                    ? textTheme.bodyLarge?.copyWith(
-                                        color: colorScheme.onSurfaceVariant,
-                                      )
-                                    : textTheme.bodyLarge,
-                              ),
-                            ),
-                            if (_selectedDate != null)
-                              GestureDetector(
-                                onTap: () =>
-                                    setState(() => _selectedDate = null),
-                                child: const Icon(
-                                  Icons.close_rounded,
-                                  size: 20,
-                                ),
-                              )
-                            else
-                              Icon(
-                                Icons.chevron_right_rounded,
-                                color: colorScheme.onSurfaceVariant,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    // Search button
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: FilledButton.icon(
-                          onPressed: _onSearch,
-                          icon: const Icon(Icons.search),
-                          label: const Text('Rechercher'),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            child: FlightSearchPanel(
+              api: _api.getAirportsApi(),
+              departureAirport: _selectedDeparture,
+              arrivalAirport: _selectedArrival,
+              departureDate: _selectedDate,
+              onDepartureSelected: (airport) =>
+                  setState(() => _selectedDeparture = airport),
+              onArrivalSelected: (airport) =>
+                  setState(() => _selectedArrival = airport),
+              onPickDate: _pickDate,
+              onClearDate: () => setState(() => _selectedDate = null),
+              onSwapAirports: () {
+                setState(() {
+                  final departure = _selectedDeparture;
+                  _selectedDeparture = _selectedArrival;
+                  _selectedArrival = departure;
+                });
+              },
+              onSearch: _onSearch,
             ),
           ),
 
