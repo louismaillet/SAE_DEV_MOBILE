@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../viewmodel/bookmark_view_model.dart';
 import '../viewmodel/recent_search_view_model.dart';
 import 'widgets/flight_search_panel.dart';
+import 'widgets/itinerary_card.dart';
 
 class Dashboard extends StatefulWidget {
   final Airport? initialDeparture;
@@ -225,54 +226,13 @@ class _DashboardState extends State<Dashboard> {
             itemCount: _itineraries.length,
             itemBuilder: (context, index) {
               final itinerary = _itineraries[index];
-              final flights = itinerary.flights?.toList() ?? [];
-
-              return Card(
-                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: ListTile(
-                  onTap: () {
-                    context.push('/itinerary-detail', extra: itinerary);
-                  },
-                  leading: Icon(
-                    Icons.flight_takeoff,
-                    color: colorScheme.primary,
-                  ),
-                  title: Text("Itinéraire ${index + 1}"),
-                  subtitle: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: flights
-                        .map(
-                          (f) => Padding(
-                            padding: const EdgeInsets.only(top: 4),
-                            child: Text(
-                              "Vol ${f.number}: ${f.departureAirportId} → ${f.arrivalAirportId}",
-                            ),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                  trailing: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        "${flights.isEmpty ? 0 : flights.length - 1} escale(s)",
-                      ),
-                      IconButton(
-                        icon: Icon(
-                          bookmarkViewModel.isBookmarked(itinerary)
-                              ? Icons.bookmark
-                              : Icons.bookmark_border,
-                        ),
-                        tooltip: bookmarkViewModel.isBookmarked(itinerary)
-                            ? 'Retirer des favoris'
-                            : 'Ajouter aux favoris',
-                        onPressed: () =>
-                            bookmarkViewModel.toggleBookmark(itinerary),
-                      ),
-                    ],
-                  ),
-                ),
+              return ItineraryCard(
+                itinerary: itinerary,
+                isBookmarked: bookmarkViewModel.isBookmarked(itinerary),
+                onBookmarkToggle: () =>
+                    bookmarkViewModel.toggleBookmark(itinerary),
+                onTap: () =>
+                    context.push('/itinerary-detail', extra: itinerary),
               );
             },
           ),
