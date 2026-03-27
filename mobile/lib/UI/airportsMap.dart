@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:my_api_client/my_api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_map/flutter_map.dart';
+import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:provider/provider.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
+
+import '../viewmodel/bookmark_view_model.dart';
 import 'widgets/airport_search_field.dart';
+import 'widgets/itinerary_card.dart';
 
 const double _snapCollapsed = 0.32;
 const double _snapExpanded = 1;
@@ -349,7 +354,6 @@ class _AirportsMapState extends State<AirportsMap>
                         departureCount: depCount,
                         arrivalCount: arrCount,
                         relatedFlights: related,
-                        airports: _airports,
                         isExpanded: _isSheetExpanded,
                       );
                     },
@@ -371,7 +375,6 @@ class _AirportSheet extends StatelessWidget {
   final int departureCount;
   final int arrivalCount;
   final List<Flight> relatedFlights;
-  final List<Airport> airports;
   final bool isExpanded;
 
   const _AirportSheet({
@@ -380,7 +383,6 @@ class _AirportSheet extends StatelessWidget {
     required this.departureCount,
     required this.arrivalCount,
     required this.relatedFlights,
-    required this.airports,
     required this.isExpanded,
   });
 
@@ -488,113 +490,51 @@ class _AirportSheet extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
-                Text(
-                  'Vols programmés',
-                  style: textTheme.titleMedium?.copyWith(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                if (relatedFlights.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Center(
-                      child: Text(
-                        'Aucun vol trouvé',
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                  )
-                else
-                  ...relatedFlights.map(
-                    (f) => _FlightRow(
-                      flight: f,
-                      airports: airports,
-                      originId: airport.id,
-                    ),
-                  ),
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
+            child: Text(
+              'Vols programmés',
+              style: textTheme.titleMedium?.copyWith(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          if (relatedFlights.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Center(
+                child: Text(
+                  'Aucun vol trouvé',
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            )
+          else
+            ..._buildItineraryCards(context),
+          const SizedBox(height: 24),
         ],
       ),
     );
   }
-}
 
-class _FlightRow extends StatelessWidget {
-  final Flight flight;
-  final List<Airport> airports;
-  final int? originId;
+  List<Widget> _buildItineraryCards(BuildContext context) {
+    final bookmarkVM = context.watch<BookmarkViewModel>();
 
-  const _FlightRow({
-    required this.flight,
-    required this.airports,
-    required this.originId,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    final isDep = flight.departureAirportId == originId;
-    final otherAirport = airports.firstWhere(
-      (a) =>
-          a.id == (isDep ? flight.arrivalAirportId : flight.departureAirportId),
-    );
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Card.filled(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              Icon(
-                isDep ? Icons.flight_takeoff : Icons.flight_land,
-                color: colorScheme.primary,
-                size: 18,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Vol ${flight.number}',
-                      style: textTheme.labelLarge?.copyWith(
-                        fontSize: 13,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      '${isDep ? 'Vers' : 'Depuis'} ${otherAirport.city}',
-                      style: textTheme.bodySmall?.copyWith(
-                        fontSize: 11,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                '${flight.departureAt.hour}:${flight.departureAt.minute.toString().padLeft(2, '0')}',
-                style: textTheme.labelLarge?.copyWith(
-                  fontSize: 13,
-                  color: colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    return relatedFlights.map((flight) {
+      final itinerary = Itinerary((b) => b.flights.replace([flight]));
+      return ItineraryCard(
+        itinerary: itinerary,
+        isBookmarked: bookmarkVM.isBookmarked(itinerary),
+        onBookmarkToggle: () => bookmarkVM.toggleBookmark(itinerary),
+        onTap: () => context.push('/itinerary-detail', extra: itinerary),
+      );
+    }).toList();
   }
 }
 
