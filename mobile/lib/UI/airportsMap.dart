@@ -211,16 +211,18 @@ class _AirportsMapState extends State<AirportsMap>
 
   Future<void> _determinePosition() async {
     LocationPermission perm = await Geolocator.checkPermission();
-    if (perm == LocationPermission.denied)
+    if (perm == LocationPermission.denied) {
       perm = await Geolocator.requestPermission();
+    }
     if (perm == LocationPermission.whileInUse ||
         perm == LocationPermission.always) {
       try {
         final pos = await Geolocator.getCurrentPosition();
-        if (mounted)
-          setState(
-            () => _initialPosition = LatLng(pos.latitude, pos.longitude),
-          );
+        if (mounted) {
+          setState(() {
+            _initialPosition = LatLng(pos.latitude, pos.longitude);
+          });
+        }
       } catch (e) {
         debugPrint('Erreur de localisation : $e');
       }
