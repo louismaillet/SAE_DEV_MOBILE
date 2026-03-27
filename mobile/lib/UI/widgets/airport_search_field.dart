@@ -11,6 +11,7 @@ class AirportSearchField extends StatefulWidget {
   final bool clearOnSelect;
   final Airport? selectedAirport;
   final InputDecoration? decoration;
+  final int? excludeAirportId;
 
   const AirportSearchField({
     super.key,
@@ -21,6 +22,7 @@ class AirportSearchField extends StatefulWidget {
     this.clearOnSelect = false,
     this.selectedAirport,
     this.decoration,
+    this.excludeAirportId,
   });
 
   @override
@@ -33,6 +35,8 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
   late final SearchController _searchController;
   Timer? _debounceTimer;
   Completer<List<Airport>>? _pendingSearchCompleter;
+  final ValueNotifier<bool> _isSearchingNotifier = ValueNotifier(false);
+  int _searchGeneration = 0;
 
   @override
   void initState() {
@@ -55,6 +59,7 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
       _searchController.closeView(null);
     }
     _searchController.dispose();
+    _isSearchingNotifier.dispose();
     super.dispose();
   }
 
@@ -125,6 +130,19 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
       searchController: _searchController,
       isFullScreen: true,
       viewHintText: widget.hintText,
+      viewBuilder: (suggestions) {
+        return Column(
+          children: [
+            ValueListenableBuilder<bool>(
+              valueListenable: _isSearchingNotifier,
+              builder: (_, isSearching, __) => isSearching
+                  ? const LinearProgressIndicator()
+                  : const SizedBox.shrink(),
+            ),
+            Expanded(child: ListView(children: suggestions.toList())),
+          ],
+        );
+      },
       builder: (context, controller) {
         final value = widget.clearOnSelect
             ? ''
@@ -261,9 +279,9 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
         final colorScheme = Theme.of(context).colorScheme;
         final textTheme = Theme.of(context).textTheme;
         final query = controller.text.trim();
-        final airports = await _searchAirports(query);
 
         if (query.isEmpty) {
+          _isSearchingNotifier.value = false;
           return [
             Padding(
               padding: const EdgeInsets.all(24),
@@ -276,6 +294,22 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
             ),
           ];
         }
+
+        final generation = ++_searchGeneration;
+        _isSearchingNotifier.value = true;
+        var airports = await _searchAirports(query);
+
+        // A newer search was started — discard these stale results
+        if (generation != _searchGeneration) return const [];
+
+        // Exclude the airport already selected in the other field
+        if (widget.excludeAirportId != null) {
+          airports = airports
+              .where((a) => a.id != widget.excludeAirportId)
+              .toList();
+        }
+
+        _isSearchingNotifier.value = false;
 
         if (airports.isEmpty) {
           return [

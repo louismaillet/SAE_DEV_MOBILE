@@ -13,7 +13,7 @@ class FlightSearchPanel extends StatelessWidget {
     required this.onDepartureSelected,
     required this.onArrivalSelected,
     required this.onPickDate,
-    required this.onSearch,
+    this.onSearch,
     this.onClearDate,
     this.onSwapAirports,
     this.maxStops,
@@ -30,7 +30,7 @@ class FlightSearchPanel extends StatelessWidget {
   final ValueChanged<Airport> onDepartureSelected;
   final ValueChanged<Airport> onArrivalSelected;
   final VoidCallback onPickDate;
-  final VoidCallback onSearch;
+  final VoidCallback? onSearch;
   final VoidCallback? onClearDate;
   final VoidCallback? onSwapAirports;
   final int? maxStops;
@@ -82,6 +82,7 @@ class FlightSearchPanel extends StatelessWidget {
                   api: api,
                   hintText: 'Aéroport de départ',
                   selectedAirport: departureAirport,
+                  excludeAirportId: arrivalAirport?.id,
                   decoration: rowDecoration.copyWith(
                     labelText: 'Départ',
                     prefixIcon: const Icon(Icons.flight_takeoff_rounded),
@@ -97,6 +98,7 @@ class FlightSearchPanel extends StatelessWidget {
                   api: api,
                   hintText: 'Aéroport d\'arrivée',
                   selectedAirport: arrivalAirport,
+                  excludeAirportId: departureAirport?.id,
                   decoration: rowDecoration.copyWith(
                     labelText: 'Destination',
                     prefixIcon: const Icon(Icons.flight_land_rounded),
@@ -215,18 +217,20 @@ class FlightSearchPanel extends StatelessWidget {
             ),
           ),
         ],
-        SizedBox(height: showMaxStops ? 16 : 12),
-        FilledButton.icon(
-          onPressed: isSearching ? null : onSearch,
-          icon: isSearching
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : const Icon(Icons.search),
-          label: Text(searchButtonLabel),
-        ),
+        if (onSearch != null) ...[
+          SizedBox(height: showMaxStops ? 16 : 12),
+          FilledButton.icon(
+            onPressed: isSearching ? null : onSearch,
+            icon: isSearching
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.search),
+            label: Text(searchButtonLabel),
+          ),
+        ],
       ],
     );
   }
