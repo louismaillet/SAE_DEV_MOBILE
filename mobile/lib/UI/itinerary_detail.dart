@@ -1,5 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:my_api_client/my_api_client.dart';
 import 'package:provider/provider.dart';
 
@@ -30,6 +34,8 @@ class ItineraryDetailPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _SummaryCard(flights: flights),
+            const SizedBox(height: 16),
+            _RouteMap(flights: flights),
             const SizedBox(height: 24),
             Text(
               'Vols',
@@ -168,6 +174,227 @@ class _SummaryCard extends StatelessWidget {
               ],
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Route map – arcs between airports
+// ---------------------------------------------------------------------------
+
+class _RouteMap extends StatelessWidget {
+  final List<Flight> flights;
+  const _RouteMap({required this.flights});
+
+  /// Collect ordered [LatLng] waypoints from flights that carry airport coords.
+  List<_Waypoint> _waypoints() {
+    final waypoints = <_Waypoint>[];
+    for (final f in flights) {
+      final dep = f.departureAirport;
+      if (dep != null && dep.coordinateX != null && dep.coordinateY != null) {
+        final pos = LatLng(
+          dep.coordinateX!.toDouble(),
+          dep.coordinateY!.toDouble(),
+        );
+        if (waypoints.isEmpty || waypoints.last.position != pos) {
+          waypoints.add(_Waypoint(pos, dep.name));
+        }
+      }
+    }
+    // Append the last arrival
+    if (flights.isNotEmpty) {
+      final arr = flights.last.arrivalAirport;
+      if (arr != null && arr.coordinateX != null && arr.coordinateY != null) {
+        final pos = LatLng(
+          arr.coordinateX!.toDouble(),
+          arr.coordinateY!.toDouble(),
+        );
+        if (waypoints.isEmpty || waypoints.last.position != pos) {
+          waypoints.add(_Waypoint(pos, arr.name));
+        }
+      }
+    }
+    return waypoints;
+  }
+
+  /// Bézier arc whose curvature direction matches the great-circle path.
+  ///
+  /// 1. Compute the true great-circle midpoint (3-D normalised average).
+  /// 2. Measure how far it deviates from the straight (Mercator) midpoint.
+  /// 3. Amplify that offset so the arc is always visible, but never
+  ///    reduce natural curvature for long-haul routes.
+  static List<LatLng> _arc(LatLng a, LatLng b, {int segments = 50}) {
+    final chord = math.sqrt(
+      math.pow(b.latitude - a.latitude, 2) +
+          math.pow(b.longitude - a.longitude, 2),
+    );
+    if (chord < 1e-10) return [a, b];
+
+    // ── Straight midpoint ──────────────────────────────────────────
+    final sLat = (a.latitude + b.latitude) / 2;
+    final sLng = (a.longitude + b.longitude) / 2;
+
+    // ── Great-circle midpoint via 3-D cartesian average ────────────
+    final lat1 = a.latitude * math.pi / 180;
+    final lon1 = a.longitude * math.pi / 180;
+    final lat2 = b.latitude * math.pi / 180;
+    final lon2 = b.longitude * math.pi / 180;
+
+    final mx =
+        (math.cos(lat1) * math.cos(lon1) + math.cos(lat2) * math.cos(lon2)) / 2;
+    final my =
+        (math.cos(lat1) * math.sin(lon1) + math.cos(lat2) * math.sin(lon2)) / 2;
+    final mz = (math.sin(lat1) + math.sin(lat2)) / 2;
+    final norm = math.sqrt(mx * mx + my * my + mz * mz);
+    if (norm < 1e-10) return [a, b]; // near-antipodal
+
+    final gcLat = math.asin((mz / norm).clamp(-1.0, 1.0)) * 180 / math.pi;
+    final gcLng = math.atan2(my / norm, mx / norm) * 180 / math.pi;
+
+    // ── Offset direction (GC midpoint – straight midpoint) ─────────
+    final dLat = gcLat - sLat;
+    final dLng = gcLng - sLng;
+    final gcDev = math.sqrt(dLat * dLat + dLng * dLng);
+
+    // Target visible curvature: 15 % of chord length
+    final target = chord * 0.15;
+
+    double ctrlLat, ctrlLng;
+    if (gcDev > 1e-6) {
+      // Scale up so the arc is always visible, never reduce natural GC
+      final scale = math.max(1.0, target / gcDev);
+      ctrlLat = sLat + dLat * scale;
+      ctrlLng = sLng + dLng * scale;
+    } else {
+      // Degenerate (equatorial E-W or very short): nudge poleward
+      ctrlLat = sLat + (sLat >= 0 ? target : -target);
+      ctrlLng = sLng;
+    }
+
+    return List.generate(segments + 1, (i) {
+      final t = i / segments;
+      final u = 1 - t;
+      return LatLng(
+        u * u * a.latitude + 2 * u * t * ctrlLat + t * t * b.latitude,
+        u * u * a.longitude + 2 * u * t * ctrlLng + t * t * b.longitude,
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final waypoints = _waypoints();
+    if (waypoints.length < 2) return const SizedBox.shrink();
+
+    final colorScheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    // Build arcs
+    final polylines = <Polyline>[];
+    for (int i = 0; i < waypoints.length - 1; i++) {
+      polylines.add(
+        Polyline(
+          points: _arc(waypoints[i].position, waypoints[i + 1].position),
+          strokeWidth: 3,
+          color: colorScheme.primary,
+        ),
+      );
+    }
+
+    // Build markers
+    final markers = <Marker>[];
+    for (int i = 0; i < waypoints.length; i++) {
+      final wp = waypoints[i];
+      final isEndpoint = i == 0 || i == waypoints.length - 1;
+      markers.add(
+        Marker(
+          point: wp.position,
+          width: isEndpoint ? 36 : 28,
+          height: isEndpoint ? 36 : 28,
+          child: _AirportPin(
+            label: wp.label,
+            isPrimary: isEndpoint,
+            colorScheme: colorScheme,
+          ),
+        ),
+      );
+    }
+
+    // Compute bounds with padding
+    final bounds = LatLngBounds.fromPoints(
+      waypoints.map((w) => w.position).toList(),
+    );
+
+    return Card.outlined(
+      clipBehavior: Clip.antiAlias,
+      child: SizedBox(
+        height: 220,
+        child: FlutterMap(
+          options: MapOptions(
+            initialCameraFit: CameraFit.bounds(
+              bounds: bounds,
+              padding: const EdgeInsets.all(40),
+            ),
+            interactionOptions: const InteractionOptions(
+              flags: InteractiveFlag.none,
+            ),
+          ),
+          children: [
+            TileLayer(
+              urlTemplate: isDark
+                  ? 'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
+                  : 'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
+              userAgentPackageName: 'com.example.app',
+            ),
+            PolylineLayer(polylines: polylines),
+            MarkerLayer(markers: markers),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Waypoint {
+  final LatLng position;
+  final String label;
+  const _Waypoint(this.position, this.label);
+}
+
+class _AirportPin extends StatelessWidget {
+  const _AirportPin({
+    required this.label,
+    required this.isPrimary,
+    required this.colorScheme,
+  });
+
+  final String label;
+  final bool isPrimary;
+  final ColorScheme colorScheme;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: label,
+      child: Container(
+        decoration: BoxDecoration(
+          color: isPrimary ? colorScheme.primary : colorScheme.tertiary,
+          shape: BoxShape.circle,
+          border: Border.all(color: colorScheme.surface, width: 2),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.2),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Icon(
+          Icons.flight,
+          size: isPrimary ? 18 : 14,
+          color: isPrimary ? colorScheme.onPrimary : colorScheme.onTertiary,
         ),
       ),
     );
