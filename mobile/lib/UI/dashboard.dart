@@ -96,12 +96,8 @@ class _DashboardState extends State<Dashboard> {
 
     if (pickedDate == null) return;
 
-    setState(() {
-      _selectedDepartureDate = pickedDate;
-      _itineraries = [];
-      _errorMessage = null;
-      _hasSearched = false;
-    });
+    setState(() => _selectedDepartureDate = pickedDate);
+    _searchFlights();
   }
 
   void _swapAirports() {
@@ -109,10 +105,8 @@ class _DashboardState extends State<Dashboard> {
       final departure = _selectedDeparture;
       _selectedDeparture = _selectedArrival;
       _selectedArrival = departure;
-      _itineraries = [];
-      _errorMessage = null;
-      _hasSearched = false;
     });
+    _searchFlights();
   }
 
   Future<void> _searchFlights() async {
@@ -178,32 +172,27 @@ class _DashboardState extends State<Dashboard> {
                   departureAirport: _selectedDeparture,
                   arrivalAirport: _selectedArrival,
                   departureDate: _selectedDepartureDate,
-                  onDepartureSelected: (airport) =>
-                      setState(() => _selectedDeparture = airport),
-                  onArrivalSelected: (airport) =>
-                      setState(() => _selectedArrival = airport),
+                  onDepartureSelected: (airport) {
+                    setState(() => _selectedDeparture = airport);
+                    _searchFlights();
+                  },
+                  onArrivalSelected: (airport) {
+                    setState(() => _selectedArrival = airport);
+                    _searchFlights();
+                  },
                   onPickDate: _pickDepartureDate,
                   onClearDate: () {
-                    setState(() {
-                      _selectedDepartureDate = null;
-                      _itineraries = [];
-                      _errorMessage = null;
-                      _hasSearched = false;
-                    });
+                    setState(() => _selectedDepartureDate = null);
+                    _searchFlights();
                   },
                   onSwapAirports: _swapAirports,
                   maxStops: _maxStops,
                   onMaxStopsChanged: (value) {
-                    setState(() {
-                      _maxStops = value;
-                      _itineraries = [];
-                      _errorMessage = null;
-                      _hasSearched = false;
-                    });
+                    setState(() => _maxStops = value);
+                    _searchFlights();
                   },
                   showMaxStops: true,
                   isSearching: _isSearching,
-                  onSearch: _searchFlights,
                 ),
                 if (_errorMessage != null)
                   Padding(
@@ -217,25 +206,33 @@ class _DashboardState extends State<Dashboard> {
             ),
           ),
 
-          if (_hasSearched || _itineraries.isNotEmpty) const Divider(),
+          if (_isSearching || _hasSearched || _itineraries.isNotEmpty)
+            const Divider(),
+
+          if (_isSearching)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 32),
+              child: Center(child: CircularProgressIndicator()),
+            ),
 
           // ── Result List ───────────────────────────────────────────────
-          ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: _itineraries.length,
-            itemBuilder: (context, index) {
-              final itinerary = _itineraries[index];
-              return ItineraryCard(
-                itinerary: itinerary,
-                isBookmarked: bookmarkViewModel.isBookmarked(itinerary),
-                onBookmarkToggle: () =>
-                    bookmarkViewModel.toggleBookmark(itinerary),
-                onTap: () =>
-                    context.push('/itinerary-detail', extra: itinerary),
-              );
-            },
-          ),
+          if (!_isSearching)
+            ListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: _itineraries.length,
+              itemBuilder: (context, index) {
+                final itinerary = _itineraries[index];
+                return ItineraryCard(
+                  itinerary: itinerary,
+                  isBookmarked: bookmarkViewModel.isBookmarked(itinerary),
+                  onBookmarkToggle: () =>
+                      bookmarkViewModel.toggleBookmark(itinerary),
+                  onTap: () =>
+                      context.push('/itinerary-detail', extra: itinerary),
+                );
+              },
+            ),
 
           // ── Empty state ───────────────────────────────────────────────
           if (!_isSearching &&
