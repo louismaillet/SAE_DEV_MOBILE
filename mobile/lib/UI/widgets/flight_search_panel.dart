@@ -108,7 +108,7 @@ class FlightSearchPanel extends StatelessWidget {
             ),
             if (onSwapAirports != null)
               Positioned(
-                top: 38,
+                top: 60,
                 right: 12,
                 child: Material(
                   color: colorScheme.secondaryContainer,

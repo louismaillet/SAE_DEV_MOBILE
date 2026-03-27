@@ -121,12 +121,6 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          'FlightDeck',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-      ),
       body: widget.child,
       bottomNavigationBar: NavigationBar(
         selectedIndex: _calculateSelectedIndex(context),

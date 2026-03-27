@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:my_api_client/my_api_client.dart';
 
 class AirportSearchField extends StatefulWidget {
   final AirportsApi api;
   final ValueChanged<Airport> onSelected;
+  final VoidCallback? onClear;
   final String hintText;
   final bool clearOnSelect;
   final Airport? selectedAirport;
@@ -13,6 +16,7 @@ class AirportSearchField extends StatefulWidget {
     super.key,
     required this.api,
     required this.onSelected,
+    this.onClear,
     this.hintText = 'Rechercher un aéroport',
     this.clearOnSelect = false,
     this.selectedAirport,
@@ -24,193 +28,258 @@ class AirportSearchField extends StatefulWidget {
 }
 
 class _AirportSearchFieldState extends State<AirportSearchField> {
+  static const _searchDebounceDuration = Duration(milliseconds: 350);
+
+  late final SearchController _searchController;
+  Timer? _debounceTimer;
+  Completer<List<Airport>>? _pendingSearchCompleter;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = SearchController();
+    _syncControllerText();
+  }
+
+  @override
+  void didUpdateWidget(covariant AirportSearchField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _syncControllerText();
+  }
+
+  @override
+  void dispose() {
+    _debounceTimer?.cancel();
+    _pendingSearchCompleter?.complete(const []);
+    if (_searchController.isOpen) {
+      _searchController.closeView(null);
+    }
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _syncControllerText() {
+    final nextText = widget.clearOnSelect
+        ? ''
+        : _displayLabel(widget.selectedAirport);
+    if (_searchController.text != nextText) {
+      _searchController.text = nextText;
+    }
+  }
+
   String _displayLabel(Airport? airport) {
     if (airport?.id == null) return '';
     return '${airport!.name} (${airport.id})';
   }
 
-  Future<void> _openSearch() async {
-    final result = await showSearch<Airport?>(
-      context: context,
-      useRootNavigator: true,
-      delegate: _AirportSearchDelegate(
-        api: widget.api,
-        hintText: widget.hintText,
-        initialQuery: _displayLabel(widget.selectedAirport),
-      ),
-    );
+  Future<List<Airport>> _searchAirports(String query) async {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return const [];
 
-    if (!mounted || result == null) return;
-    widget.onSelected(result);
+    _debounceTimer?.cancel();
+    _pendingSearchCompleter?.complete(const []);
+    final completer = Completer<List<Airport>>();
+    _pendingSearchCompleter = completer;
+
+    _debounceTimer = Timer(_searchDebounceDuration, () async {
+      try {
+        final response = await widget.api.getAirportListResource(
+          search: trimmed,
+          perPage: 20,
+        );
+        if (!completer.isCompleted) {
+          completer.complete(response.data?.items?.toList() ?? const []);
+        }
+      } catch (e) {
+        debugPrint(e.toString());
+        if (!completer.isCompleted) {
+          completer.complete(const []);
+        }
+      } finally {
+        if (_pendingSearchCompleter == completer) {
+          _pendingSearchCompleter = null;
+        }
+      }
+    });
+
+    return completer.future;
+  }
+
+  void _handleSelection(SearchController controller, Airport airport) {
+    widget.onSelected(airport);
+    final nextText = widget.clearOnSelect ? '' : _displayLabel(airport);
+    controller.closeView(nextText);
+    _searchController.text = nextText;
+  }
+
+  void _handleClear() {
+    widget.onClear?.call();
+    _searchController.clear();
   }
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final effectiveDecoration = (widget.decoration ?? const InputDecoration())
-        .copyWith(
+    final hasDecoration = widget.decoration != null;
+
+    return SearchAnchor(
+      searchController: _searchController,
+      isFullScreen: true,
+      viewHintText: widget.hintText,
+      builder: (context, controller) {
+        final value = widget.clearOnSelect
+            ? ''
+            : _displayLabel(widget.selectedAirport);
+        final hasValue = value.trim().isNotEmpty;
+
+        if (!hasDecoration) {
+          return SearchBar(
+            controller: controller,
+            hintText: widget.hintText,
+            leading: const Icon(Icons.search),
+            trailing: [
+              if (widget.onClear != null && hasValue)
+                IconButton(
+                  onPressed: _handleClear,
+                  icon: const Icon(Icons.close),
+                  tooltip: 'Effacer',
+                ),
+            ],
+            onTap: controller.openView,
+            onChanged: (_) {
+              if (!controller.isOpen) controller.openView();
+            },
+          );
+        }
+
+        final colorScheme = Theme.of(context).colorScheme;
+        final textTheme = Theme.of(context).textTheme;
+        final effectiveDecoration = widget.decoration!.copyWith(
           hintText: widget.hintText,
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          suffixIcon: widget.onClear != null && hasValue
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: Tooltip(
+                    message: 'Effacer',
+                    child: InkWell(
+                      onTap: _handleClear,
+                      borderRadius: BorderRadius.circular(10),
+                      child: const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: Icon(Icons.close, size: 18),
+                      ),
+                    ),
+                  ),
+                )
+              : widget.decoration?.suffixIcon,
           prefixIcon:
               widget.decoration?.prefixIcon ??
               const Icon(Icons.search, size: 20),
         );
 
-    final value = widget.clearOnSelect
-        ? ''
-        : _displayLabel(widget.selectedAirport);
-    final hasValue = value.trim().isNotEmpty;
+        final border = effectiveDecoration.border;
+        final shape = border is OutlineInputBorder
+            ? RoundedRectangleBorder(borderRadius: border.borderRadius)
+            : RoundedRectangleBorder(borderRadius: BorderRadius.circular(20));
+        final contentPadding =
+            effectiveDecoration.contentPadding ??
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 18);
+        final labelText = effectiveDecoration.labelText;
+        final prefixIcon = effectiveDecoration.prefixIcon;
+        final suffixIcon = effectiveDecoration.suffixIcon;
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: _openSearch,
-        child: InputDecorator(
-          isEmpty: !hasValue,
-          decoration: effectiveDecoration,
-          child: Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: hasValue
-                ? textTheme.bodyLarge
-                : textTheme.bodyLarge?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
+        return Material(
+          color:
+              effectiveDecoration.fillColor ?? colorScheme.surfaceContainerLow,
+          shape: shape,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            customBorder: shape,
+            onTap: controller.openView,
+            child: Padding(
+              padding: contentPadding,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  if (prefixIcon != null) ...[
+                    prefixIcon,
+                    const SizedBox(width: 12),
+                  ],
+                  Expanded(
+                    child: labelText == null
+                        ? Text(
+                            hasValue ? value : widget.hintText,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: hasValue
+                                ? textTheme.bodyLarge
+                                : textTheme.bodyLarge?.copyWith(
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                          )
+                        : Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                labelText,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.labelMedium?.copyWith(
+                                  color: colorScheme.primary,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                hasValue ? value : widget.hintText,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: hasValue
+                                    ? textTheme.bodyLarge
+                                    : textTheme.bodyLarge?.copyWith(
+                                        color: colorScheme.onSurfaceVariant,
+                                      ),
+                              ),
+                            ],
+                          ),
                   ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _AirportSearchDelegate extends SearchDelegate<Airport?> {
-  _AirportSearchDelegate({
-    required this.api,
-    required this.hintText,
-    required String initialQuery,
-  }) {
-    query = initialQuery;
-  }
-
-  final AirportsApi api;
-  final String hintText;
-
-  Future<List<Airport>> _searchAirports(String value) async {
-    final trimmed = value.trim();
-    if (trimmed.isEmpty) return const [];
-
-    try {
-      final response = await api.getAirportListResource(
-        search: trimmed,
-        perPage: 20,
-      );
-      return response.data?.items?.toList() ?? const [];
-    } catch (e) {
-      debugPrint(e.toString());
-      return const [];
-    }
-  }
-
-  String _displayLabel(Airport airport) => '${airport.name} (${airport.id})';
-
-  @override
-  String? get searchFieldLabel => hintText;
-
-  @override
-  ThemeData appBarTheme(BuildContext context) {
-    final theme = Theme.of(context);
-    return theme.copyWith(
-      appBarTheme: theme.appBarTheme.copyWith(centerTitle: false),
-      inputDecorationTheme: const InputDecorationTheme(
-        border: InputBorder.none,
-      ),
-    );
-  }
-
-  @override
-  List<Widget>? buildActions(BuildContext context) {
-    return [
-      if (query.isNotEmpty)
-        IconButton(
-          onPressed: () => query = '',
-          icon: const Icon(Icons.close),
-          tooltip: 'Effacer',
-        ),
-    ];
-  }
-
-  @override
-  Widget? buildLeading(BuildContext context) {
-    return IconButton(
-      onPressed: () => close(context, null),
-      icon: const Icon(Icons.arrow_back),
-      tooltip: 'Retour',
-    );
-  }
-
-  @override
-  Widget buildResults(BuildContext context) => _AirportResultsList(
-    future: _searchAirports(query),
-    query: query,
-    onSelected: (airport) => close(context, airport),
-    displayLabel: _displayLabel,
-  );
-
-  @override
-  Widget buildSuggestions(BuildContext context) => _AirportResultsList(
-    future: _searchAirports(query),
-    query: query,
-    onSelected: (airport) => close(context, airport),
-    displayLabel: _displayLabel,
-  );
-}
-
-class _AirportResultsList extends StatelessWidget {
-  const _AirportResultsList({
-    required this.future,
-    required this.query,
-    required this.onSelected,
-    required this.displayLabel,
-  });
-
-  final Future<List<Airport>> future;
-  final String query;
-  final ValueChanged<Airport> onSelected;
-  final String Function(Airport airport) displayLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    if (query.trim().isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(
-            'Tapez pour rechercher un aéroport',
-            style: textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
+                  if (suffixIcon != null) ...[
+                    const SizedBox(width: 8),
+                    suffixIcon,
+                  ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
-    }
+        );
+      },
+      suggestionsBuilder: (context, controller) async {
+        final colorScheme = Theme.of(context).colorScheme;
+        final textTheme = Theme.of(context).textTheme;
+        final query = controller.text.trim();
+        final airports = await _searchAirports(query);
 
-    return FutureBuilder<List<Airport>>(
-      future: future,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
+        if (query.isEmpty) {
+          return [
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                'Tapez pour rechercher un aéroport',
+                style: textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ];
         }
 
-        final airports = snapshot.data ?? const <Airport>[];
-
         if (airports.isEmpty) {
-          return Center(
-            child: Padding(
+          return [
+            Padding(
               padding: const EdgeInsets.all(24),
               child: Text(
                 'Aucun résultat trouvé',
@@ -219,34 +288,30 @@ class _AirportResultsList extends StatelessWidget {
                 ),
               ),
             ),
-          );
+          ];
         }
 
-        return ListView.builder(
-          itemCount: airports.length,
-          itemBuilder: (context, index) {
-            final airport = airports[index];
-            return ListTile(
-              leading: const Icon(Icons.flight),
-              title: Text(airport.name, style: textTheme.titleMedium),
-              subtitle: Text(
-                '${airport.city}, ${airport.country}',
-                style: textTheme.bodyMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
+        return airports
+            .map(
+              (airport) => ListTile(
+                leading: const Icon(Icons.flight),
+                title: Text(airport.name, style: textTheme.titleMedium),
+                subtitle: Text(
+                  '${airport.city}, ${airport.country}',
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-              trailing: Text(
-                displayLabel(airport),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: textTheme.labelSmall?.copyWith(
-                  color: colorScheme.primary,
+                trailing: Text(
+                  '${airport.id}',
+                  style: textTheme.labelSmall?.copyWith(
+                    color: colorScheme.primary,
+                  ),
                 ),
+                onTap: () => _handleSelection(controller, airport),
               ),
-              onTap: () => onSelected(airport),
-            );
-          },
-        );
+            )
+            .toList();
       },
     );
   }

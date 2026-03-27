@@ -9,7 +9,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'widgets/airport_search_field.dart';
 
 const double _snapCollapsed = 0.32;
-const double _snapExpanded = 0.72;
+const double _snapExpanded = 1;
 
 class AirportsMap extends StatefulWidget {
   const AirportsMap({super.key});
@@ -18,7 +18,11 @@ class AirportsMap extends StatefulWidget {
   State<AirportsMap> createState() => _AirportsMapState();
 }
 
-class _AirportsMapState extends State<AirportsMap> {
+class _AirportsMapState extends State<AirportsMap>
+    with TickerProviderStateMixin {
+  static const _sheetAnimationDuration = Duration(milliseconds: 500);
+  static const _mapCenterAnimationDuration = Duration(milliseconds: 1200);
+
   String get _baseUrl {
     if (kIsWeb) return 'http://localhost:5000';
     if (Platform.isAndroid) return 'http://10.0.2.2:5000';
@@ -37,42 +41,153 @@ class _AirportsMapState extends State<AirportsMap> {
   List<Flight> _flights = [];
   bool _isLoading = true;
   Airport? _selectedAirport;
+  bool _hasShownSheetOnce = false;
+  bool _isSheetExpanded = false;
 
   final _mapController = MapController();
   final _sheetController = DraggableScrollableController();
+  late final AnimationController _sheetAnimationController;
+  late final Animation<Offset> _sheetSlideAnimation;
+  AnimationController? _mapCenterAnimationController;
+  Size _mapViewportSize = Size.zero;
 
   LatLng _initialPosition = const LatLng(46.2276, 2.2137);
 
   @override
   void initState() {
     super.initState();
+    _sheetAnimationController = AnimationController(
+      vsync: this,
+      duration: _sheetAnimationDuration,
+    );
+    _sheetSlideAnimation =
+        Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: _sheetAnimationController,
+            curve: Curves.easeOutCubic,
+          ),
+        );
     _initializeData();
   }
 
   @override
   void dispose() {
+    _mapCenterAnimationController?.dispose();
+    _sheetAnimationController.dispose();
     _sheetController.dispose();
     super.dispose();
   }
 
-  void _selectAirportFromSearch(Airport airport) {
-    setState(() {
-      _selectedAirport = airport;
+  void _animateMapCenter(LatLng targetCenter) {
+    _mapCenterAnimationController?.dispose();
+
+    final camera = _mapController.camera;
+    final startCenter = camera.center;
+    final currentZoom = camera.zoom;
+    if (startCenter.latitude == targetCenter.latitude &&
+        startCenter.longitude == targetCenter.longitude) {
+      _mapController.move(targetCenter, currentZoom);
+      return;
+    }
+
+    final screenCenter = Offset(
+      _mapViewportSize.width / 2,
+      _mapViewportSize.height / 2,
+    );
+    final desiredOffset = Offset(
+      screenCenter.dx,
+      (_mapViewportSize.height * (1 - _snapCollapsed)) / 2,
+    );
+    final delta = desiredOffset - screenCenter;
+    final targetProjected = camera.projectAtZoom(targetCenter, currentZoom);
+    final finalCenter = camera.unprojectAtZoom(
+      targetProjected - delta,
+      currentZoom,
+    );
+
+    final animationController = AnimationController(
+      vsync: this,
+      duration: _mapCenterAnimationDuration,
+    );
+    final animation = CurvedAnimation(
+      parent: animationController,
+      curve: Curves.easeInOutCubic,
+    );
+
+    _mapCenterAnimationController = animationController;
+
+    animationController.addListener(() {
+      final t = animation.value;
+      final lat =
+          startCenter.latitude +
+          ((finalCenter.latitude - startCenter.latitude) * t);
+      final lng =
+          startCenter.longitude +
+          ((finalCenter.longitude - startCenter.longitude) * t);
+      _mapController.move(LatLng(lat, lng), currentZoom);
     });
 
-    _mapController.move(
-      LatLng(
+    animationController.forward().whenCompleteOrCancel(() {
+      _mapController.move(finalCenter, currentZoom);
+      if (_mapCenterAnimationController == animationController) {
+        _mapCenterAnimationController = null;
+      }
+      animationController.dispose();
+    });
+  }
+
+  void _showAirportDetails(Airport airport, {bool moveMap = false}) {
+    final shouldAnimate = !_hasShownSheetOnce;
+
+    setState(() {
+      _selectedAirport = airport;
+      if (shouldAnimate) {
+        _hasShownSheetOnce = true;
+      }
+    });
+
+    if (shouldAnimate) {
+      _sheetAnimationController.value = 0;
+      _sheetAnimationController.forward();
+    } else {
+      _sheetAnimationController.value = 1;
+    }
+
+    if (moveMap) {
+      final targetCenter = LatLng(
         airport.coordinateX?.toDouble() ?? 0.0,
         airport.coordinateY?.toDouble() ?? 0.0,
-      ),
-      9.0,
-    );
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _animateMapCenter(targetCenter);
+      });
+    }
 
-    _sheetController.animateTo(
-      _snapCollapsed,
-      duration: const Duration(milliseconds: 350),
-      curve: Curves.easeOut,
-    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_sheetController.isAttached) return;
+      _sheetController.animateTo(
+        _snapCollapsed,
+        duration: _sheetAnimationDuration,
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  void _selectAirportFromSearch(Airport airport) {
+    _showAirportDetails(airport, moveMap: true);
+  }
+
+  void _clearSelectedAirport() {
+    if (_selectedAirport == null) return;
+
+    _sheetAnimationController.reverse().then((_) {
+      if (!mounted) return;
+      setState(() {
+        _selectedAirport = null;
+        _isSheetExpanded = false;
+      });
+    });
   }
 
   Future<void> _initializeData() async {
@@ -85,12 +200,11 @@ class _AirportsMapState extends State<AirportsMap> {
         setState(() {
           _airports = airportResponse.data?.items?.toList() ?? [];
           _flights = flightResponse.data?.items?.toList() ?? [];
-          if (_airports.isNotEmpty) _selectedAirport = _airports.first;
           _isLoading = false;
         });
       }
     } catch (e) {
-      debugPrint('API Error: $e');
+      debugPrint('Erreur API : $e');
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -108,19 +222,22 @@ class _AirportsMapState extends State<AirportsMap> {
             () => _initialPosition = LatLng(pos.latitude, pos.longitude),
           );
       } catch (e) {
-        debugPrint('Location Error: $e');
+        debugPrint('Erreur de localisation : $e');
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     if (_isLoading) {
       return const Center(child: CircularProgressIndicator());
     }
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        _mapViewportSize = constraints.biggest;
         return Stack(
           children: [
             FlutterMap(
@@ -128,10 +245,19 @@ class _AirportsMapState extends State<AirportsMap> {
               options: MapOptions(
                 initialCenter: _initialPosition,
                 initialZoom: 6.0,
+                interactionOptions: InteractionOptions(
+                  flags: InteractiveFlag.drag | InteractiveFlag.flingAnimation,
+                  keyboardOptions: const KeyboardOptions(
+                    enableArrowKeysPanning: true,
+                    enableRFZooming: false,
+                  ),
+                ),
               ),
               children: [
                 TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  urlTemplate: isDark
+                      ? 'https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
+                      : 'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
                   userAgentPackageName: 'com.example.app',
                 ),
                 MarkerLayer(
@@ -145,7 +271,8 @@ class _AirportsMapState extends State<AirportsMap> {
                       width: isSelected ? 80 : 50,
                       height: isSelected ? 80 : 50,
                       child: GestureDetector(
-                        onTap: () => setState(() => _selectedAirport = airport),
+                        onTap: () =>
+                            _showAirportDetails(airport, moveMap: true),
                         child: isSelected
                             ? _SelectedMarker(label: airport.city)
                             : _SimpleMarker(label: airport.city),
@@ -162,50 +289,70 @@ class _AirportsMapState extends State<AirportsMap> {
               right: 16,
               child: AirportSearchField(
                 api: _airportsApi,
-                hintText: 'Search airports...',
-                clearOnSelect: true,
+                hintText: 'Rechercher des aéroports...',
+                selectedAirport: _selectedAirport,
+                onClear: _clearSelectedAirport,
                 onSelected: _selectAirportFromSearch,
               ),
             ),
 
             if (_selectedAirport != null)
-              DraggableScrollableSheet(
-                controller: _sheetController,
-                initialChildSize: _snapCollapsed,
-                minChildSize: _snapCollapsed,
-                maxChildSize: _snapExpanded,
-                snap: true,
-                snapSizes: const [_snapCollapsed, _snapExpanded],
-                builder: (context, scrollController) {
-                  final depCount = _flights
-                      .where(
-                        (f) => f.departureAirportId == _selectedAirport!.id,
-                      )
-                      .length;
-                  final arrCount = _flights
-                      .where((f) => f.arrivalAirportId == _selectedAirport!.id)
-                      .length;
-                  final related =
-                      _flights
+              SlideTransition(
+                position: _sheetSlideAnimation,
+                child: NotificationListener<DraggableScrollableNotification>(
+                  onNotification: (notification) {
+                    final isExpanded =
+                        notification.extent >= (_snapExpanded - 0.01);
+                    if (isExpanded != _isSheetExpanded && mounted) {
+                      setState(() {
+                        _isSheetExpanded = isExpanded;
+                      });
+                    }
+                    return false;
+                  },
+                  child: DraggableScrollableSheet(
+                    controller: _sheetController,
+                    initialChildSize: _snapCollapsed,
+                    minChildSize: _snapCollapsed,
+                    maxChildSize: _snapExpanded,
+                    snap: true,
+                    snapSizes: const [_snapCollapsed, _snapExpanded],
+                    builder: (context, scrollController) {
+                      final depCount = _flights
                           .where(
-                            (f) =>
-                                f.departureAirportId == _selectedAirport!.id ||
-                                f.arrivalAirportId == _selectedAirport!.id,
+                            (f) => f.departureAirportId == _selectedAirport!.id,
                           )
-                          .toList()
-                        ..sort(
-                          (a, b) => a.departureAt.compareTo(b.departureAt),
-                        );
+                          .length;
+                      final arrCount = _flights
+                          .where(
+                            (f) => f.arrivalAirportId == _selectedAirport!.id,
+                          )
+                          .length;
+                      final related =
+                          _flights
+                              .where(
+                                (f) =>
+                                    f.departureAirportId ==
+                                        _selectedAirport!.id ||
+                                    f.arrivalAirportId == _selectedAirport!.id,
+                              )
+                              .toList()
+                            ..sort(
+                              (a, b) => a.departureAt.compareTo(b.departureAt),
+                            );
 
-                  return _AirportSheet(
-                    scrollController: scrollController,
-                    airport: _selectedAirport!,
-                    departureCount: depCount,
-                    arrivalCount: arrCount,
-                    relatedFlights: related,
-                    airports: _airports,
-                  );
-                },
+                      return _AirportSheet(
+                        scrollController: scrollController,
+                        airport: _selectedAirport!,
+                        departureCount: depCount,
+                        arrivalCount: arrCount,
+                        relatedFlights: related,
+                        airports: _airports,
+                        isExpanded: _isSheetExpanded,
+                      );
+                    },
+                  ),
+                ),
               ),
           ],
         );
@@ -214,7 +361,7 @@ class _AirportsMapState extends State<AirportsMap> {
   }
 }
 
-// ─── Sub-widgets ─────────────────────────────────────────────────────────────
+// ─── Sous-widgets ────────────────────────────────────────────────────────────
 
 class _AirportSheet extends StatelessWidget {
   final ScrollController scrollController;
@@ -223,6 +370,7 @@ class _AirportSheet extends StatelessWidget {
   final int arrivalCount;
   final List<Flight> relatedFlights;
   final List<Airport> airports;
+  final bool isExpanded;
 
   const _AirportSheet({
     required this.scrollController,
@@ -231,6 +379,7 @@ class _AirportSheet extends StatelessWidget {
     required this.arrivalCount,
     required this.relatedFlights,
     required this.airports,
+    required this.isExpanded,
   });
 
   @override
@@ -241,7 +390,9 @@ class _AirportSheet extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLow,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: isExpanded
+            ? BorderRadius.zero
+            : const BorderRadius.vertical(top: Radius.circular(24)),
         boxShadow: [
           BoxShadow(
             color: colorScheme.shadow.withValues(alpha: 0.15),
@@ -321,7 +472,7 @@ class _AirportSheet extends StatelessWidget {
                     Expanded(
                       child: _StatCard(
                         icon: Icons.flight_takeoff,
-                        label: 'DEPARTURES',
+                        label: 'DÉPARTS',
                         value: departureCount.toString(),
                       ),
                     ),
@@ -329,7 +480,7 @@ class _AirportSheet extends StatelessWidget {
                     Expanded(
                       child: _StatCard(
                         icon: Icons.flight_land,
-                        label: 'ARRIVALS',
+                        label: 'ARRIVÉES',
                         value: arrivalCount.toString(),
                       ),
                     ),
@@ -337,7 +488,7 @@ class _AirportSheet extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'Scheduled Flights',
+                  'Vols programmés',
                   style: textTheme.titleMedium?.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
@@ -349,7 +500,7 @@ class _AirportSheet extends StatelessWidget {
                     padding: const EdgeInsets.all(20),
                     child: Center(
                       child: Text(
-                        'No flights found',
+                        'Aucun vol trouvé',
                         style: textTheme.bodyMedium?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -413,14 +564,14 @@ class _FlightRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Flight ${flight.number}',
+                      'Vol ${flight.number}',
                       style: textTheme.labelLarge?.copyWith(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
-                      '${isDep ? 'To' : 'From'} ${otherAirport.city}',
+                      '${isDep ? 'Vers' : 'Depuis'} ${otherAirport.city}',
                       style: textTheme.bodySmall?.copyWith(
                         fontSize: 11,
                         color: colorScheme.onSurfaceVariant,
