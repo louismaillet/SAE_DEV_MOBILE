@@ -1,0 +1,1170 @@
+name,latitude_deg,longitude_deg,country,municipality,iata_code
+Honiara International Airport,-9.428,160.054993,Îles Salomon,Honiara,HIR
+Nadzab Tomodachi International Airport,-6.567995,146.726544,Papouasie-Nouvelle-Guinée,Lae,LAE
+Port Moresby Jacksons International Airport,-9.44338035583496,147.220001220703,Papouasie-Nouvelle-Guinée,Port Moresby,POM
+Nuuk International Airport,64.191066,-51.67914,Groenland,Nuuk,GOH
+Kangerlussuaq International Airport,67.010446,-50.715294,Groenland,Kangerlussuaq,SFJ
+Pituffik Space Base,76.53063,-68.700541,Groenland,Pituffik,THU
+Akureyri International Airport,65.656573,-18.072018,Islande,Akureyri,AEY
+Keflavik International Airport,63.985001,-22.6056,Islande,Reykjavík,KEF
+Priština Adem Jashari International Airport,42.5728,21.035801,Kosovo,Prishtina,PRN
+Edmonton International Airport,53.3097,-113.580002,Canada,Edmonton,YEG
+Halifax / Stanfield International Airport,44.8807983398,-63.5085983276,Canada,Halifax,YHZ
+Kelowna International Airport,49.9561,-119.377998,Canada,Kelowna,YLW
+Ottawa Macdonald-Cartier International Airport,45.322498,-75.669197,Canada,Ottawa,YOW
+Quebec Jean Lesage International Airport,46.7911,-71.393303,Canada,Quebec,YQB
+Montreal / Pierre Elliott Trudeau International Airport,45.467837,-73.742294,Canada,Montréal,YUL
+Vancouver International Airport,49.193901,-123.183998,Canada,Vancouver,YVR
+Winnipeg / James Armstrong Richardson International Airport,49.9099998474,-97.2398986816,Canada,Winnipeg,YWG
+Saskatoon John G. Diefenbaker International Airport,52.170723,-106.700793,Canada,Saskatoon,YXE
+Calgary International Airport,51.118822,-114.009933,Canada,Calgary,YYC
+Victoria International Airport,48.647201,-123.427792,Canada,Victoria,YYJ
+St. John's International Airport,47.618599,-52.7519,Canada,St. John's,YYT
+Toronto Pearson International Airport,43.675935,-79.629421,Canada,Toronto,YYZ
+Soummam–Abane Ramdane Airport,36.712547,5.069909,Algérie,Béjaïa,BJA
+Houari Boumediene Airport,36.693886,3.214531,Algérie,Algiers,ALG
+Tiska Djanet Airport,24.285448,9.463652,Algérie,Djanet,DJG
+Aguenar – Hadj Bey Akhamok Airport,22.810992,5.450832,Algérie,Tamanrasset,TMR
+Jijel Ferhat Abbas Airport,36.794125,5.873652,Algérie,Tahir,GJL
+Annaba Rabah Bitat Airport,36.826781,7.81334,Algérie,Annaba,AAE
+Mohamed Boudiaf International Airport,36.276001,6.62039,Algérie,Constantine,CZL
+Batna Mostefa Ben Boulaid Airport,35.752102,6.30859,Algérie,Batna,BLJ
+Chlef Aboubakr Belkaid International Airport,36.216614,1.341114,Algérie,Chlef,CFK
+Zenata – Messali El Hadj Airport,35.012732,-1.457117,Algérie,Zenata,TLM
+Oran Es-Sénia (Ahmed Ben Bella) International Airport,35.620648,-0.622486,Algérie,Es-Sénia,ORN
+Biskra - Mohamed Khider Airport,34.79318,5.738899,Algérie,Biskra,BSK
+Cotonou Cadjehoun International Airport,6.35723,2.38435,Bénin,Cotonou,COO
+Ouagadougou Thomas Sankara International Airport,12.3532,-1.51242,Burkina Faso,Ouagadougou,OUA
+Bobo Dioulasso Airport,11.1601,-4.33097,Burkina Faso,Bobo Dioulasso,BOY
+Kotoka International Airport,5.60518980026245,-0.166786000132561,Ghana,Accra,ACC
+Yakubu Tali International Airport,9.553909,-0.86606,Ghana,Tamale,TML
+Prempeh I International Airport,6.71456,-1.59082,Ghana,Kumasi,KMS
+Félix-Houphouët-Boigny International Airport,5.26139,-3.92629,Côte d’Ivoire,Abidjan,ABJ
+Nnamdi Azikiwe International Airport,9.00679,7.26317,Nigeria,Abuja,ABV
+Asaba International Airport,6.204167,6.665278,Nigeria,Asaba,ABB
+Sir Abubakar Tafawa Balewa Bauchi State International Airport,10.482833,9.744,Nigeria,Bauchi,BCU
+Akanu Ibiam International Airport,6.473718,7.560463,Nigeria,Enegu,ENU
+General Tunde Idiagbon International Airport,8.44021,4.49392,Nigeria,Ilorin/Ogbomosho,ILR
+Kaduna International Airport,10.696,7.32011,Nigeria,Kaduna,KAD
+Mallam Aminu Kano International Airport,12.045613,8.523566,Nigeria,Kano,KAN
+Maiduguri International Airport,11.854163,13.080702,Nigeria,Maiduguri,MIU
+Murtala Muhammed International Airport,6.57737,3.32116,Nigeria,Lagos,LOS
+Port Harcourt International Airport,5.01549,6.94959,Nigeria,Port Harcourt,PHC
+Sadiq Abubakar III International Airport,12.915729,5.207547,Nigeria,Sokoto,SKO
+Diori Hamani International Airport,13.4815,2.18361,Niger,Niamey,NIM
+Tunis Carthage International Airport,36.851002,10.2272,Tunisie,Tunis,TUN
+Djerba Zarzis International Airport,33.873719,10.7773,Tunisie,Mellita,DJE
+Sfax Thyna International Airport,34.717999,10.691,Tunisie,Sfax,SFA
+Lomé–Tokoin International Airport,6.16561,1.25451,Togo,Lomé,LFW
+Brussels Airport,50.901402,4.48444,Belgique,Zaventem,BRU
+Brussels South Charleroi Airport,50.461963,4.459562,Belgique,Charleroi,CRL
+Ostend-Bruges International Airport,51.1998,2.874673,Belgique,Oostende,OST
+Berlin Brandenburg Airport,52.361738,13.502341,Allemagne,Berlin,BER
+Dresden Airport,51.134123,13.767831,Allemagne,Dresden,DRS
+Erfurt-Weimar Airport,50.978281,10.960713,Allemagne,Erfurt,ERF
+Frankfurt Main Airport,50.026706,8.55835,Allemagne,Frankfurt am Main,FRA
+Münster Osnabrück Airport,52.133816,7.688482,Allemagne,Greven,FMO
+Hamburg Helmut Schmidt Airport,53.630402,9.98823,Allemagne,Hamburg,HAM
+Cologne Bonn Airport,50.865898,7.14274,Allemagne,Köln (Cologne),CGN
+Düsseldorf Airport,51.289501,6.76678,Allemagne,Düsseldorf,DUS
+Munich Airport,48.353802,11.7861,Allemagne,Munich,MUC
+Nuremberg Airport,49.498699,11.078056,Allemagne,Nuremberg,NUE
+Leipzig/Halle Airport,51.420657,12.232705,Allemagne,Schkeuditz,LEJ
+Stuttgart Airport,48.689899,9.22196,Allemagne,Stuttgart,STR
+Hannover Airport,52.461102,9.68508,Allemagne,Hannover,HAJ
+Bremen Airport,53.046786,8.78932,Allemagne,Bremen,BRE
+Frankfurt-Hahn Airport,49.946353,7.261734,Allemagne,Frankfurt am Main (Lautzenhausen),HHN
+Memmingen Allgau Airport,47.988092,10.238248,Allemagne,Memmingen,FMM
+Paderborn Lippstadt Airport,51.612527,8.617459,Allemagne,Büren,PAD
+Weeze (Niederrhein) Airport,51.601362,6.141228,Allemagne,Weeze,NRN
+Dortmund Airport,51.518299,7.61224,Allemagne,Dortmund,DTM
+Bodensee Airport Friedrichshafen,47.671299,9.51149,Allemagne,Friedrichshafen,FDH
+Karlsruhe Baden-Baden Airport,48.7794,8.0805,Allemagne,Rheinmünster,FKB
+Kassel Airport,51.418395,9.391638,Allemagne,Calden,KSF
+Lennart Meri Tallinn Airport,59.413246,24.83264,Estonie,Tallinn,TLL
+Helsinki Vantaa Airport,60.318363,24.963341,Finlande,Helsinki (Vantaa),HEL
+Ivalo Airport,68.6073,27.4053,Finlande,Ivalo,IVL
+Kittilä International Airport,67.700996,24.8468,Finlande,Kittilä,KTT
+Kuopio Airport,63.007099,27.7978,Finlande,Kuopio / Siilinjärvi,KUO
+Lappeenranta Airport,61.044601,28.144743,Finlande,Lappeenranta,LPP
+Mariehamn Airport,60.1222,19.898199,Finlande,Mariehamn,MHQ
+Oulu Airport,64.930099,25.354601,Finlande,Oulu / Oulunsalo,OUL
+Rovaniemi Airport,66.563327,25.829751,Finlande,Rovaniemi,RVN
+Tampere-Pirkkala Airport,61.414101,23.604401,Finlande,Tampere / Pirkkala,TMP
+Turku Airport,60.514099,22.2628,Finlande,Turku,TKU
+Vaasa Airport,63.05023,21.762543,Finlande,Vaasa,VAA
+Belfast International Airport,54.6575012207,-6.21582984924,Royaume-Uni,Belfast,BFS
+Birmingham Airport,52.453899,-1.74803,Royaume-Uni,"Birmingham, West Midlands",BHX
+Manchester Airport,53.349375,-2.279521,Royaume-Uni,"Manchester, Greater Manchester",MAN
+Cardiff International Airport,51.396702,-3.34333,Royaume-Uni,Cardiff,CWL
+Bristol Airport,51.382326,-2.716453,Royaume-Uni,Bristol,BRS
+Liverpool John Lennon Airport,53.334863,-2.849637,Royaume-Uni,Liverpool,LPL
+London Luton Airport,51.874699,-0.368333,Royaume-Uni,"Luton, Luton",LTN
+London Gatwick Airport,51.148744,-0.185739,Royaume-Uni,London,LGW
+London Heathrow Airport,51.470748,-0.459909,Royaume-Uni,London,LHR
+Leeds Bradford Airport,53.865898,-1.66057,Royaume-Uni,"Leeds, West Yorkshire",LBA
+Isle of Man Airport,54.083081,-4.623871,Île de Man,Castletown,IOM
+Newcastle International Airport,55.037958,-1.689577,Royaume-Uni,"Newcastle upon Tyne, Tyne and Wear",NCL
+East Midlands Airport,52.8311,-1.32806,Royaume-Uni,"Nottingham, Leicestershire",EMA
+Aberdeen International Airport,57.2019,-2.19778,Royaume-Uni,Aberdeen,ABZ
+Glasgow Airport,55.871899,-4.43306,Royaume-Uni,Glasgow,GLA
+Edinburgh Airport,55.950145,-3.372288,Royaume-Uni,Edinburgh,EDI
+Glasgow Prestwick Airport,55.501499,-4.577182,Royaume-Uni,"Prestwick, South Ayrshire",PIK
+London Stansted Airport,51.884998,0.235,Royaume-Uni,"London, Essex",STN
+Mount Pleasant Airport / RAF Mount Pleasant,-51.822642,-58.445777,Îles Malouines,Mount Pleasant,MPN
+Amsterdam Airport Schiphol,52.308601,4.76389,Pays-Bas,Amsterdam,AMS
+Maastricht Aachen Airport,50.911087,5.769401,Pays-Bas,Maastricht,MST
+Eindhoven Airport,51.4500999451,5.37452983856,Pays-Bas,Eindhoven,EIN
+Groningen Airport Eelde,53.119107,6.577652,Pays-Bas,Groningen,GRQ
+Rotterdam The Hague Airport,51.956902,4.43722,Pays-Bas,Rotterdam,RTM
+Cork International Airport,51.841301,-8.49111,Irlande,Cork,ORK
+Dublin Airport,53.428713,-6.262121,Irlande,Dublin,DUB
+Ireland West Airport Knock,53.910439,-8.817002,Irlande,Charlestown,NOC
+Shannon Airport,52.702,-8.92482,Irlande,Shannon,SNN
+Aarhus Airport,56.303331,10.618286,Danemark,Aarhus,AAR
+Billund Airport,55.740335,9.157019,Danemark,Billund,BLL
+Copenhagen Kastrup Airport,55.617900848389,12.656000137329,Danemark,Copenhagen,CPH
+Odense Hans Christian Andersen Airport,55.475307,10.327206,Danemark,Odense,ODE
+Vágar Airport,62.063256,-7.275782,Îles Féroé,Vágar,FAE
+Aalborg Airport,57.094763,9.84993,Danemark,Aalborg,AAL
+Luxembourg-Findel International Airport,49.626845,6.212134,Luxembourg,Luxembourg,LUX
+Ålesund Airport,62.560443,6.110845,Norvège,Ålesund,AES
+Bodø Airport,67.269203,14.3653,Norvège,Bodø,BOO
+"Bergen Airport, Flesland",60.2934,5.21814,Norvège,Bergen,BGO
+Kristiansand Airport,58.204201,8.08537,Norvège,Kristiansand(Kjevik),KRS
+Harstad/Narvik Airport,68.491302,16.678101,Norvège,Evenes,EVE
+Oslo-Gardermoen International Airport,60.193901,11.1004,Norvège,Oslo (Gardermoen),OSL
+Tromsø Airport,69.683296,18.9189,Norvège,Tromsø,TOS
+"Sandefjord Airport, Torp",59.186699,10.2586,Norvège,Sandefjord(Torp),TRF
+"Trondheim Airport, Værnes",63.457802,10.924,Norvège,Trondheim,TRD
+"Stavanger Airport, Sola",58.876701,5.63778,Norvège,Stavanger,SVG
+Gdańsk Lech Wałęsa Airport,54.377602,18.4662,Pologne,Gdańsk,GDN
+Kraków John Paul II International Airport,50.077702,19.7848,Pologne,Balice,KRK
+Katowice Wojciech Korfanty International Airport,50.476015,19.080705,Pologne,Katowice,KTW
+Lublin Airport,51.240157,22.713461,Pologne,Lublin,LUZ
+Łódź Władysław Reymont Airport,51.721901,19.3981,Pologne,Łódź,LCJ
+Warsaw Modlin Airport,52.451099,20.6518,Pologne,Nowy Dwór Mazowiecki,WMI
+Poznań-Ławica Airport,52.421598,16.823359,Pologne,Poznań,POZ
+Rzeszów-Jasionka Airport,50.109791,22.024155,Pologne,Jasionka,RZE
+Solidarity Szczecin–Goleniów Airport,53.584702,14.9022,Pologne,Szczecin(Glewice),SZZ
+Warsaw Chopin Airport,52.165699,20.9671,Pologne,Warsaw,WAW
+Copernicus Wrocław Airport,51.103719,16.882096,Pologne,Wrocław,WRO
+Göteborg Landvetter Airport,57.6628,12.2798,Suède,Göteborg,GOT
+Stockholm Skavsta Airport,58.789656,16.911479,Suède,Nyköping,NYO
+Scandinavian Mountains Airport,61.16508,12.83352,Suède,Malung-Sälen,SCR
+Malmö Sturup Airport,55.535564,13.376327,Suède,Malmö,MMX
+Kiruna Airport,67.821999,20.3368,Suède,Kiruna,KRN
+Umeå Airport,63.791801,20.282801,Suède,Umeå,UME
+Åre Östersund Airport,63.193546,14.504168,Suède,Östersund,OSD
+Stockholm Västerås Airport,59.589401,16.6336,Suède,Stockholm / Västerås,VST
+Luleå Airport,65.5438,22.122,Suède,Luleå,LLA
+Stockholm-Arlanda Airport,59.64849,17.928829,Suède,Stockholm,ARN
+Linköping City Airport,58.404909,15.684499,Suède,Linköping,LPI
+Visby Airport,57.6628,18.346201,Suède,Visby,VBY
+Riga International Airport,56.920752,23.970711,Lettonie,Riga,RIX
+Kaunas International Airport,54.963965,24.08582,Lituanie,Kaunas,KUN
+Palanga International Airport,55.973202,21.093901,Lituanie,Palanga,PLQ
+Vilnius International Airport,54.634102,25.285801,Lituanie,Vilnius,VNO
+Bram Fischer International Airport,-29.092699,26.302401,Afrique du Sud,Bloemfontein,BFN
+Cape Town International Airport,-33.97403,18.604333,Afrique du Sud,Cape Town,CPT
+King Phalo Airport,-33.035599,27.825899,Afrique du Sud,East London,ELS
+George Airport,-34.0056,22.378902,Afrique du Sud,George,GRJ
+Kimberley Airport,-28.805401,24.764872,Afrique du Sud,Kimberley,KIM
+Kruger Mpumalanga International Airport,-25.383327,31.105325,Afrique du Sud,Mbombela,MQP
+Lanseria International Airport,-25.938964,27.926642,Afrique du Sud,Johannesburg,HLA
+King Shaka International Airport,-29.6144444444,31.1197222222,Afrique du Sud,Durban,DUR
+O.R. Tambo International Airport,-26.140081,28.246801,Afrique du Sud,Johannesburg,JNB
+Chief Dawid Stuurman International Airport,-33.989715,25.617353,Afrique du Sud,Gqeberha (Port Elizabeth),PLZ
+Polokwane International Airport,-23.845269,29.458615,Afrique du Sud,Polokwane,PTG
+Phillip Gaonwe Matante International Airport,-21.159183,27.468826,Botswana,Francistown,FRW
+Kasane International Airport,-17.831653,25.166195,Botswana,Kasane,BBK
+Maun International Airport,-19.970491,23.431409,Botswana,Maun,MUB
+Sir Seretse Khama International Airport,-24.555201,25.9182,Botswana,Gaborone,GBE
+Maya-Maya International Airport,-4.2517,15.253,Congo-Brazzaville,Brazzaville,BZV
+Antonio Agostinho-Neto International Airport,-4.81603,11.8866,Congo-Brazzaville,Pointe Noire,PNR
+Matsapha International Airport,-26.528919,31.307577,Eswatini,Manzini,MTS
+King Mswati III International Airport,-26.358611,31.716944,Eswatini,Mpaka,SHO
+Bangui M'Poko International Airport,4.39848,18.518801,République centrafricaine,Bangui,BGF
+Bata International Airport,1.90547,9.80568,Guinée équatoriale,Bata,BSG
+Malabo International Airport,3.75527,8.70872,Guinée équatoriale,Malabo,SSG
+Sir Seewoosagur Ramgoolam International Airport,-20.430201,57.683601,Maurice,Plaine Magnien,MRU
+Douala International Airport,4.00608,9.71948,Cameroun,Douala,DLA
+Garoua International Airport,9.334785,13.372129,Cameroun,Garoua,GOU
+Yaoundé Nsimalen International Airport,3.72256,11.5533,Cameroun,Yaoundé,NSI
+Harry Mwanga Nkumbula International Airport,-17.821524,25.819642,Zambie,Livingstone,LVI
+Kenneth Kaunda International Airport,-15.330833,28.452722,Zambie,Lusaka,LUN
+Mfuwe International Airport,-13.2589,31.9366,Zambie,Mfuwe,MFU
+Simon Mwansa Kapwepwe International Airport,-12.96513,28.515624,Zambie,Ndola,NLA
+Prince Said Ibrahim International Airport,-11.5337,43.2719,Comores,Moroni,HAH
+Dzaoudzi Pamandzi International Airport,-12.809319,45.281815,Mayotte,Dzaoudzi,DZA
+Roland Garros Airport,-20.890087,55.518894,La Réunion,Sainte-Marie,RUN
+Saint-Pierre Pierrefonds Airport,-21.319362,55.422506,La Réunion,Saint-Pierre,ZSE
+Ivato International Airport,-18.7969,47.478802,Madagascar,Antananarivo,TNR
+Toamasina Ambalamanasy Airport,-18.113537,49.392262,Madagascar,Toamasina,TMM
+Amborovy Airport,-15.666842,46.351233,Madagascar,Mahajanga,MJN
+Dr. Antonio Agostinho Neto International Airport,-9.050734,13.499078,Angola,Luanda (Ícolo e Bengo),NBJ
+Quatro de Fevereiro International Airport,-8.85837,13.2312,Angola,Luanda,LAD
+Port Gentil International Airport,-0.711739,8.75438,Gabon,Port Gentil,POG
+Libreville Leon M'ba International Airport,0.458951,9.41214,Gabon,Libreville,LBV
+M'Vengue El Hadj Omar Bongo Ondimba International Airport,-1.65616,13.438,Gabon,Franceville,MVB
+São Tomé International Airport,0.378175,6.71215,Sao Tomé-et-Principe,São Tomé,TMS
+Beira International Airport,-19.7964,34.9076,Mozambique,Beira,BEW
+Maputo Airport,-25.920799,32.572601,Mozambique,Maputo,MPM
+Nampula Airport,-15.1056,39.281799,Mozambique,Nampula,APL
+Tete Airport,-16.104799,33.640202,Mozambique,Tete,TET
+Seychelles International Airport,-4.67434,55.521801,Seychelles,Victoria,SEZ
+N'Djamena International Airport,12.1337,15.034,Tchad,N'Djamena,NDJ
+Joshua Mqabuko Nkomo International Airport,-20.016284,28.622897,Zimbabwe,Bulawayo,BUQ
+Victoria Falls International Airport,-18.097437,25.836867,Zimbabwe,Victoria Falls,VFA
+Robert Gabriel Mugabe International Airport,-17.931801,31.0928,Zimbabwe,Harare,HRE
+Chileka International Airport,-15.677189,34.972319,Malawi,Blantyre,BLZ
+Kamuzu International Airport,-13.7894,33.780998,Malawi,Lumbadzi,LLW
+Moshoeshoe I International Airport,-29.456277,27.554456,Lesotho,Maseru(Mazenod),MSU
+Walvis Bay International Airport,-22.979332,14.647102,Namibie,Walvis Bay(Rooikop),WVB
+Hosea Kutako International Airport,-22.4799,17.4709,Namibie,Windhoek,WDH
+Ndjili International Airport,-4.38575,15.4446,Congo-Kinshasa,Kinshasa,FIH
+Bangoka International Airport,0.481639,25.337999,Congo-Kinshasa,Kisangani,FKI
+Goma International Airport,-1.666758,29.238037,Congo-Kinshasa,Goma,GOM
+Lubumbashi International Airport,-11.591494,27.530753,Congo-Kinshasa,Lubumbashi,FBM
+Modibo Keita International Airport,12.5335,-7.94994,Mali,Bamako,BKO
+Tombouktou Airport,16.730499,-3.00758,Mali,Timbuktu,TOM
+Banjul International Airport,13.338,-16.652201,Gambie,Yundum,BJL
+Fuerteventura Airport,28.4527,-13.8638,Espagne,El Matorral,FUE
+Gran Canaria Airport,27.9319,-15.3866,Espagne,Gran Canaria Island,LPA
+César Manrique-Lanzarote Airport,28.945499,-13.6052,Espagne,San Bartolomé,ACE
+Tenerife Sur Airport,28.0445,-16.5725,Espagne,Tenerife,TFS
+Tenerife Norte-Ciudad de La Laguna Airport,28.482752,-16.341707,Espagne,Tenerife,TFN
+Lungi International Airport,8.61644,-13.1955,Sierra Leone,Freetown (Lungi-Town),FNA
+Osvaldo Vieira International Airport,11.894262,-15.653596,Guinée-Bissau,Bissau,OXB
+Roberts International Airport,6.23379,-10.3623,Liberia,Monrovia,ROB
+Al Massira Airport,30.322478,-9.412003,Maroc,Agadir (Temsia),AGA
+Zagora Airport,30.265788,-5.860808,Maroc,Zagora,OZG
+Fes Saïss International Airport,33.927299,-4.97796,Maroc,Saïss,FEZ
+Oujda Angads Airport,34.789558,-1.926041,Maroc,Ahl Angad,OUD
+Beni Mellal Airport,32.401895,-6.315905,Maroc,Oulad Yaich,BEM
+Rabat-Salé Airport,34.051498,-6.75152,Maroc,Rabat,RBA
+Dakhla Airport,23.7183,-15.932,Sahara occidental,Dakhla,VIL
+Laayoune Hassan I International Airport,27.142467,-13.224947,Sahara occidental,El Aaiún,EUN
+Mohammed V International Airport,33.3675,-7.58997,Maroc,Casablanca,CMN
+Nador Al Aaroui International Airport,34.9888,-3.02821,Maroc,Al Aaroui,NDR
+Marrakesh Menara Airport,31.604807,-8.035788,Maroc,Marrakesh,RAK
+Ouarzazate International Airport,30.9391,-6.90943,Maroc,Ouarzazate,OZZ
+Sania Ramel Airport,35.594299,-5.32002,Maroc,Tétouan,TTU
+Tangier Ibn Battuta Airport,35.731741,-5.921459,Maroc,Tangier,TNG
+Blaise Diagne International Airport,14.670878,-17.072829,Sénégal,Dakar,DSS
+Léopold Sédar Senghor International Airport,14.742337,-17.479222,Sénégal,Dakar,DKR
+Nouakchott–Oumtounsy International Airport,18.31,-15.969722,Mauritanie,Nouakchott,NKC
+Atar International Airport,20.505823,-13.043744,Mauritanie,Atar,ATR
+Nouadhibou International Airport,20.932404,-17.030199,Mauritanie,Nouadhibou,NDB
+Ahmed Sékou Touré International Airport,9.57689,-13.612,Guinée,Conakry,CKY
+Amílcar Cabral International Airport,16.7414,-22.9494,Cap-Vert,Espargos,SID
+Aristides Pereira International Airport,16.136499,-22.888901,Cap-Vert,Rabil,BVC
+Nelson Mandela International Airport,14.941126,-23.484728,Cap-Vert,Praia,RAI
+Cesaria Evora International Airport,16.833363,-25.055308,Cap-Vert,São Pedro,VXE
+Addis Ababa Bole International Airport,8.97789,38.799301,Éthiopie,Addis Ababa,ADD
+Aba Tenna Dejazmach Yilma International Airport,9.623549,41.855027,Éthiopie,Dire Dawa,DIR
+Gerad Wilwal International Airport,9.331907,42.911811,Éthiopie,Jijiga,JIJ
+Hawassa International Airport,7.100611,38.396455,Éthiopie,Hawassa,AWA
+Bujumbura Melchior Ndadaye International Airport,-3.32402,29.318501,Burundi,Bujumbura,BJM
+Bender Qassim International Airport,11.275235,49.139231,Somalie,Bosaso,BSA
+Egal International Airport,9.514082,44.083469,Somalie,Hargeisa,HGA
+Aden Adde International Airport,2.01444,45.304699,Somalie,Mogadishu,MGQ
+Djibouti-Ambouli Airport,11.5473,43.1595,Djibouti,Djibouti City,JIB
+El Alamein International Airport,30.924324,28.46161,Égypte,El Alamein,DBB
+El Arish International Airport,31.055324,33.827964,Égypte,El Arish,AAC
+Asyut International Airport,27.045962,31.01276,Égypte,Asyut,ATZ
+Alexandria International Airport,30.93249,29.696437,Égypte,Alexandria,HBE
+Cairo International Airport,30.111534,31.396694,Égypte,Cairo,CAI
+Hurghada International Airport,27.176776,33.796692,Égypte,Hurghada,HRG
+Luxor International Airport,25.671018,32.706446,Égypte,Luxor,LXR
+Marsa Alam International Airport,25.555548,34.59245,Égypte,Marsa Alam,RMF
+Mersa Matruh International Airport,31.324313,27.22227,Égypte,Marsa Matruh,MUH
+Port Said International Airport,31.279285,32.240582,Égypte,Port Said,PSD
+Saint Catherine International Airport,28.684292,34.064409,Égypte,Saint Catherine,SKV
+Sohag International Airport,26.342515,31.743017,Égypte,Suhaj,HMB
+Sharm El Sheikh International Airport,27.977272,34.394717,Égypte,Sharm El Sheikh,SSH
+Aswan International Airport,23.961075,32.820382,Égypte,Aswan,ASW
+Sphinx International Airport,30.108179,30.895728,Égypte,Al Jiza,SPX
+Taba International Airport,29.594496,34.775752,Égypte,Taba,TCP
+Asmara International Airport,15.2919,38.910702,Érythrée,Asmara,ASM
+Juba International Airport,4.87201,31.601101,Soudan du Sud,Juba,JUB
+Eldoret International Airport,0.404458,35.238899,Kenya,Eldoret,EDL
+Jomo Kenyatta International Airport,-1.318886,36.928233,Kenya,Nairobi,NBO
+Kisumu International Airport,-0.086139,34.728901,Kenya,Kisumu,KIS
+Moi International Airport,-4.03483,39.5942,Kenya,Mombasa,MBA
+Benina International Airport,32.096802,20.269501,Libye,Benina,BEN
+Mitiga International Airport,32.89177,13.287878,Libye,Tripoli,MJI
+Al Abraq International Airport,32.789036,21.954864,Libye,Al Albraq,LAQ
+Kigali International Airport,-1.96863,30.1395,Rwanda,Kigali,KGL
+Port Sudan New International Airport,19.434558,37.234125,Soudan,Port Sudan,PZU
+Khartoum International Airport,15.5895,32.5532,Soudan,Khartoum,KRT
+Julius Nyerere International Airport,-6.873499,39.207288,Tanzanie,Dar es Salaam,DAR
+Kilimanjaro International Airport,-3.427049,37.07353,Tanzanie,Arusha,JRO
+Mwanza International Airport,-2.446563,32.936049,Tanzanie,Mwanza,MWZ
+Abeid Amani Karume International Airport,-6.22202,39.224899,Tanzanie,Zanzibar,ZNZ
+Entebbe International Airport,0.042386,32.443501,Ouganda,Entebbe,EBB
+Navi Mumbai International Airport,18.984597,73.065253,Inde,Navi Mumbai,NMI
+Albuquerque International Sunport,35.039976,-106.608925,États-Unis,Albuquerque,ABQ
+Albany International Airport,42.748299,-73.801697,États-Unis,Albany,ALB
+Hartsfield Jackson Atlanta International Airport,33.6367,-84.428101,États-Unis,Atlanta,ATL
+Austin Bergstrom International Airport,30.197535,-97.662015,États-Unis,Austin,AUS
+Bradley International Airport,41.938555,-72.688016,États-Unis,Hartford,BDL
+Birmingham-Shuttlesworth International Airport,33.562877,-86.750712,États-Unis,Birmingham,BHM
+Nashville International Airport,36.1245,-86.6782,États-Unis,Nashville,BNA
+Boise Air Terminal/Gowen Field,43.5644,-116.223,États-Unis,Boise,BOI
+Boston Logan International Airport,42.36197,-71.0079,États-Unis,Boston,BOS
+Buffalo Niagara International Airport,42.940498,-78.732201,États-Unis,Buffalo,BUF
+Hollywood Burbank Airport,34.202834,-118.35805,États-Unis,Burbank,BUR
+Baltimore/Washington International Thurgood Marshall Airport,39.1754,-76.668297,États-Unis,Baltimore,BWI
+Charleston International Airport,32.896159,-80.038151,États-Unis,Charleston,CHS
+Cleveland Hopkins International Airport,41.411701,-81.8498,États-Unis,Cleveland,CLE
+Charlotte Douglas International Airport,35.2140007019043,-80.9430999755859,États-Unis,Charlotte,CLT
+John Glenn Columbus International Airport,39.998001,-82.891899,États-Unis,Columbus,CMH
+City of Colorado Springs Municipal Airport,38.805801,-104.700996,États-Unis,Colorado Springs,COS
+Cincinnati Northern Kentucky International Airport,39.048801,-84.667801,États-Unis,Cincinnati / Covington,CVG
+Dallas Love Field,32.844776,-96.847653,États-Unis,Dallas,DAL
+Ronald Reagan Washington National Airport,38.8521,-77.037697,États-Unis,Washington,DCA
+Denver International Airport,39.860027,-104.673792,États-Unis,Denver,DEN
+Dallas Fort Worth International Airport,32.896801,-97.038002,États-Unis,Dallas-Fort Worth,DFW
+Des Moines International Airport,41.534027,-93.656719,États-Unis,Des Moines,DSM
+Detroit Metropolitan Wayne County Airport,42.21377,-83.353786,États-Unis,Detroit,DTW
+El Paso International Airport,31.809908,-106.375607,États-Unis,El Paso,ELP
+Newark Liberty International Airport,40.6894,-74.170545,États-Unis,Newark,EWR
+Fresno Yosemite International Airport,36.775767,-119.718018,États-Unis,Fresno,FAT
+Fort Lauderdale Hollywood International Airport,26.072599,-80.152702,États-Unis,Fort Lauderdale,FLL
+Spokane International Airport,47.6199,-117.533997,États-Unis,Spokane,GEG
+Gerald R. Ford International Airport,42.880798,-85.522797,États-Unis,Grand Rapids,GRR
+Piedmont Triad International Airport,36.09937,-79.937262,États-Unis,Greensboro,GSO
+Dara Sakor International Airport,10.914244,103.226652,Cambodge,Ta Noun,DSY
+Techo International Airport,11.359987,104.921272,Cambodge,Phnom Penh (Boeng Khyang),KTI
+William P. Hobby Airport,29.645336,-95.276812,États-Unis,Houston,HOU
+Washington Dulles International Airport,38.9445,-77.455803,États-Unis,Dulles,IAD
+George Bush Intercontinental Airport,29.9844,-95.3414,États-Unis,Houston,IAH
+Indianapolis International Airport,39.7173,-86.294403,États-Unis,Indianapolis,IND
+Jacksonville International Airport,30.492469,-81.687813,États-Unis,Jacksonville,JAX
+John F. Kennedy International Airport,40.639447,-73.779317,États-Unis,New York,JFK
+Harry Reid International Airport,36.083361,-115.151817,États-Unis,Las Vegas,LAS
+Los Angeles International Airport,33.942501,-118.407997,États-Unis,Los Angeles,LAX
+LaGuardia Airport,40.777199,-73.872597,États-Unis,New York,LGA
+Long Beach International Airport,33.816523,-118.149891,États-Unis,Long Beach,LGB
+Kansas City International Airport,39.301699,-94.713893,États-Unis,Kansas City,MCI
+Orlando International Airport,28.4293994903564,-81.3089981079102,États-Unis,Orlando,MCO
+Chicago Midway International Airport,41.785999,-87.752403,États-Unis,Chicago,MDW
+Memphis International Airport,35.043845,-89.97634,États-Unis,Memphis,MEM
+Miami International Airport,25.796011,-80.289751,États-Unis,Miami,MIA
+General Mitchell International Airport,42.947201,-87.896599,États-Unis,Milwaukee,MKE
+Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field,44.880081,-93.221741,États-Unis,Minneapolis,MSP
+Louis Armstrong New Orleans International Airport,29.993401,-90.264673,États-Unis,New Orleans,MSY
+Myrtle Beach International Airport,33.679699,-78.928299,États-Unis,Myrtle Beach,MYR
+San Francisco Bay Oakland International Airport,37.720085,-122.221184,États-Unis,Oakland,OAK
+OKC Will Rogers World Airport,35.393388,-97.598248,États-Unis,Oklahoma City,OKC
+Eppley Airfield,41.3032,-95.894096,États-Unis,Omaha,OMA
+Ontario International Airport,34.056,-117.600998,États-Unis,Ontario,ONT
+Chicago O'Hare International Airport,41.9786,-87.9048,États-Unis,Chicago,ORD
+Norfolk International Airport,36.895341,-76.201,États-Unis,Norfolk,ORF
+Palm Beach International Airport,26.683201,-80.095596,États-Unis,West Palm Beach,PBI
+Portland International Airport,45.588699,-122.598,États-Unis,Portland,PDX
+Philadelphia International Airport,39.871899,-75.241096,États-Unis,Philadelphia,PHL
+Phoenix Sky Harbor International Airport,33.435302,-112.005905,États-Unis,Phoenix,PHX
+St. Petersburg Clearwater International Airport,27.9102,-82.687401,États-Unis,Pinellas Park,PIE
+Pittsburgh International Airport,40.491501,-80.232903,États-Unis,Pittsburgh,PIT
+Pensacola International Airport,30.472718,-87.186639,États-Unis,Pensacola,PNS
+Palm Springs International Airport,33.8297,-116.507004,États-Unis,Palm Springs,PSP
+Rhode Island T. F. Green International Airport,41.725038,-71.425668,États-Unis,Providence/Warwick,PVD
+Portland International Jetport,43.646198,-70.309303,États-Unis,Portland,PWM
+Raleigh-Durham International Airport,35.878659,-78.7873,États-Unis,Raleigh/Durham,RDU
+Richmond International Airport,37.505199,-77.319702,États-Unis,Richmond,RIC
+Reno Tahoe International Airport,39.4991,-119.767998,États-Unis,Reno,RNO
+Frederick Douglass Greater Rochester International Airport,43.1189,-77.672401,États-Unis,Rochester,ROC
+Southwest Florida International Airport,26.534685,-81.752816,États-Unis,Fort Myers,RSW
+San Diego International Airport,32.733601,-117.190002,États-Unis,San Diego,SAN
+San Antonio International Airport,29.533701,-98.469803,États-Unis,San Antonio,SAT
+Savannah Hilton Head International Airport,32.126591,-81.19998,États-Unis,Savannah,SAV
+San Bernardino International Airport,34.096717,-117.236596,États-Unis,San Bernardino,SBD
+Louisville Muhammad Ali International Airport,38.1706,-85.735076,États-Unis,Louisville,SDF
+Seattle–Tacoma International Airport,47.447943,-122.310276,États-Unis,Seattle,SEA
+Orlando Sanford International Airport,28.774277,-81.234626,États-Unis,Orlando,SFB
+San Francisco International Airport,37.619806,-122.374821,États-Unis,San Francisco,SFO
+Norman Y. Mineta San Jose International Airport,37.362452,-121.929188,États-Unis,San Jose,SJC
+Salt Lake City International Airport,40.78886,-111.979866,États-Unis,Salt Lake City,SLC
+Sacramento International Airport,38.6954,-121.591003,États-Unis,Sacramento,SMF
+John Wayne Orange County International Airport,33.675063,-117.869281,États-Unis,Santa Ana,SNA
+Sarasota Bradenton International Airport,27.394631,-82.554359,États-Unis,Sarasota/Bradenton,SRQ
+St. Louis Lambert International Airport,38.748697,-90.370003,États-Unis,St Louis,STL
+Syracuse Hancock International Airport,43.111198425293,-76.1063003540039,États-Unis,Syracuse,SYR
+Tampa International Airport,27.9755,-82.533203,États-Unis,Tampa,TPA
+Tulsa International Airport,36.197084,-95.886225,États-Unis,Tulsa,TUL
+Tucson International Airport,32.115004,-110.938053,États-Unis,Tucson,TUS
+McGhee Tyson Airport,35.811001,-83.994003,États-Unis,Knoxville/Maryville,TYS
+Tirana International Airport Mother Teresa,41.4147,19.7206,Albanie,Rinas,TIA
+Burgas Airport,42.569917,27.515173,Bulgarie,Burgas,BOJ
+Plovdiv International Airport,42.067799,24.8508,Bulgarie,Plovdiv,PDV
+Sofia Airport,42.696357,23.417671,Bulgarie,Sofia,SOF
+Varna Airport,43.232101,27.8251,Bulgarie,Varna,VAR
+Ercan International Airport,35.153064,33.507352,Chypre,Tymbou (Kirklar),ECN
+Larnaca International Airport,34.875099,33.624901,Chypre,Larnaca,LCA
+Paphos International Airport,34.717999,32.485699,Chypre,Paphos,PFO
+Dubrovnik Ruđer Bošković Airport,42.562247,18.265543,Croatie,Dubrovnik,DBV
+Pula Airport,44.893501,13.9222,Croatie,Pula,PUY
+Rijeka Airport,45.216376,14.57085,Croatie,Rijeka(Omišalj),RJK
+Split Saint Jerome Airport,43.538898,16.298,Croatie,Split,SPU
+Zagreb Franjo Tuđman International Airport,45.742901,16.0688,Croatie,Velika Gorica,ZAG
+Zadar Airport,44.096986,15.353565,Croatie,Zadar,ZAD
+Alicante-Elche Miguel Hernández Airport,38.2822,-0.558156,Espagne,Alicante,ALC
+Asturias Airport,43.563599,-6.03462,Espagne,Ranón,OVD
+Bilbao Airport,43.301102,-2.91061,Espagne,Bilbao,BIO
+Josep Tarradellas Barcelona-El Prat Airport,41.2971,2.07846,Espagne,Barcelona,BCN
+Girona-Costa Brava Airport,41.904639,2.761774,Espagne,Girona,GRO
+Ibiza Airport,38.872898,1.37312,Espagne,Ibiza (Eivissa),IBZ
+León Int'l Airport,42.590709,-5.653406,Espagne,La Virgen Del Camino,LEN
+Adolfo Suárez Madrid–Barajas Airport,40.493407,-3.572249,Espagne,Madrid,MAD
+Málaga-Costa del Sol Airport,36.6749,-4.49911,Espagne,Málaga,AGP
+Menorca Airport,39.862598,4.21865,Espagne,Mahón (Maó),MAH
+Region of Murcia International Airport,37.802852,-1.124884,Espagne,Corvera,RMU
+Palma de Mallorca Airport,39.551701,2.73881,Espagne,Palma de Mallorca,PMI
+Reus Airport,41.147509,1.168354,Espagne,Reus,REU
+Santiago-Rosalía de Castro Airport,42.896301,-8.41514,Espagne,Santiago de Compostela,SCQ
+Valencia Airport,39.489162,-0.480961,Espagne,Valencia,VLC
+Zaragoza Airport,41.666199,-1.04155,Espagne,Zaragoza,ZAZ
+Seville Airport,37.417999,-5.89311,Espagne,Seville,SVQ
+Bordeaux–Mérignac Airport,44.82865,-0.715356,France,Bordeaux,BOD
+Toulouse-Blagnac Airport,43.629101,1.36382,France,Toulouse/Blagnac,TLS
+Bastia-Poretta International airport,42.5527,9.48373,France,Bastia,BIA
+Figari Sud-Corse Airport,41.50185,9.097092,France,Figari,FSC
+Clermont-Ferrand Auvergne airport,45.786701,3.16917,France,Clermont-Ferrand,CFE
+Lyon Saint-Exupéry Airport,45.725996,5.090139,France,"Colombier-Saugnieu, Rhône",LYS
+Marseille Provence Airport,43.438088,5.2125,France,"Marignane, Bouches-du-Rhône",MRS
+Nice-Côte d'Azur Airport,43.658401,7.21587,France,"Nice, Alpes-Maritimes",NCE
+Montpellier-Méditerranée Airport,43.576199,3.96301,France,Montpellier/Méditerranée,MPL
+Beauvais-Tillé airport,49.454399,2.11278,France,Beauvais,BVA
+Paris-Le Bourget International Airport,48.962276,2.436539,France,Paris,LBG
+Charles de Gaulle International Airport,49.00896,2.554117,France,"Paris (Roissy-en-France, Val-d'Oise)",CDG
+Paris-Orly Airport,48.729499,2.358963,France,"Paris (Orly, Val-de-Marne)",ORY
+Lille Airport,50.566564,3.102429,France,Lesquin,LIL
+Brest Bretagne airport,48.447899,-4.41854,France,Brest,BES
+EuroAirport Basel–Mulhouse–Freiburg,47.60068,7.521117,France,Bâle / Mulhouse,BSL
+Strasbourg Airport,48.5383,7.62823,France,Strasbourg,SXB
+Athens Eleftherios Venizelos International Airport,37.936401,23.9445,Grèce,Spata-Artemida,ATH
+Heraklion International Nikos Kazantzakis Airport,35.339699,25.1803,Grèce,Heraklion,HER
+"Kos International Airport ""Ippokratis""",36.794523,27.09115,Grèce,Kos Island,KGS
+Corfu Ioannis Kapodistrias International Airport,39.60145,19.912179,Grèce,Kerkyra (Corfu),CFU
+Kavala Alexander the Great International Airport,40.9133,24.6192,Grèce,Kavala,KVA
+"Rhodes International Airport ""Diagoras""",36.405399,28.086201,Grèce,Rhodes,RHO
+Chania International Airport,35.531207,24.150673,Grèce,Souda,CHQ
+Santorini International Airport,36.400045,25.478638,Grèce,Santorini Island,JTR
+Thessaloniki Macedonia International Airport,40.51928,22.970009,Grèce,Thessaloniki,SKG
+Budapest Liszt Ferenc International Airport,47.43018,19.262393,Hongrie,Budapest,BUD
+Debrecen International Airport,47.489469,21.616278,Hongrie,Debrecen,DEB
+Pécs-Pogány International Airport,45.988891,18.242044,Hongrie,Pécs,PEV
+Bari Karol Wojtyła International Airport,41.138901,16.760599,Italie,Bari,BRI
+Abruzzo Airport,42.431079,14.182981,Italie,Pescara,PSR
+Brindisi Airport,40.6576,17.947001,Italie,Brindisi,BDS
+Lamezia Terme Sant'Eufemia International Airport,38.906214,16.246007,Italie,Lamezia Terme (CZ),SUF
+Catania-Fontanarossa Airport,37.466801,15.0664,Italie,Catania,CTA
+Falcone–Borsellino Airport,38.175999,13.091,Italie,Palermo,PMO
+Cagliari Elmas Airport,39.251499,9.05428,Italie,Cagliari,CAG
+Olbia Costa Smeralda Airport,40.898953,9.518457,Italie,Olbia (SS),OLB
+Milan Malpensa International Airport,45.6306,8.72811,Italie,Ferno (VA),MXP
+Il Caravaggio International Airport,45.669362,9.708851,Italie,Orio al Serio (BG),BGY
+Turin Airport,45.200802,7.64963,Italie,Caselle Torinese (TO),TRN
+Genoa Cristoforo Colombo Airport,44.412039,8.840732,Italie,Genova (GE),GOA
+Milano Linate Airport,45.445099,9.27674,Italie,Segrate (MI),LIN
+Bologna Guglielmo Marconi Airport,44.5354,11.2887,Italie,Bologna,BLQ
+Treviso Airport,45.648399,12.1944,Italie,Treviso (TV),TSF
+Trieste Airport,45.827499,13.4722,Italie,Ronchi dei Legionari/Trieste,TRS
+Federico Fellini International Airport,44.020024,12.612198,Italie,Rimini (RN),RMI
+Verona Villafranca Valerio Catullo Airport,45.394955,10.887303,Italie,Caselle (VR),VRN
+Venice Marco Polo Airport,45.505299,12.3519,Italie,Venezia (VE),VCE
+Ciampino–G. B. Pastine International Airport,41.798769,12.595331,Italie,Rome,CIA
+Rome–Fiumicino Leonardo da Vinci International Airport,41.804532,12.251998,Italie,Rome,FCO
+Naples International Airport,40.886002,14.2908,Italie,Napoli,NAP
+Pisa International Airport,43.683899,10.3927,Italie,Pisa (PI),PSA
+"Florence Airport, Peretola",43.808558,11.202822,Italie,Firenze (FI),FLR
+Perugia San Francesco d'Assisi – Umbria International Airport,43.095901,12.5132,Italie,Perugia (PG),PEG
+Ljubljana Jože Pučnik Airport,46.223701,14.4576,Slovénie,Zgornji Brnik,LJU
+České Budějovice South Bohemian Airport,48.948171,14.42832,Tchéquie,České Budějovice,JCL
+Karlovy Vary Airport,50.202999,12.915,Tchéquie,Karlovy Vary,KLV
+Leoš Janáček Airport Ostrava,49.696301,18.111099,Tchéquie,Mošnov,OSR
+Pardubice Airport,50.015049,15.73981,Tchéquie,Pardubice,PED
+Václav Havel Airport Prague,50.100874,14.259911,Tchéquie,Prague,PRG
+Ben Gurion International Airport,32.011398,34.8867,Israël,Tel Aviv,TLV
+Ramon International Airport,29.727009,35.014116,Israël,Eilat,ETM
+Malta International Airport,35.845932,14.491546,Malte,Valletta,MLA
+Graz Airport,46.9911,15.4396,Autriche,Feldkirchen bei Graz,GRZ
+Innsbruck Airport,47.260201,11.344,Autriche,Innsbruck,INN
+Klagenfurt Airport,46.642502,14.3377,Autriche,Klagenfurt am Wörthersee,KLU
+Linz-Hörsching Airport,48.235362,14.188128,Autriche,Linz,LNZ
+Salzburg Airport,47.793301,13.0043,Autriche,Salzburg,SZG
+Vienna International Airport,48.110298,16.5697,Autriche,Vienna,VIE
+Faro - Gago Coutinho International Airport,37.015909,-7.970939,Portugal,Faro,FAO
+Cristiano Ronaldo International Airport,32.697812,-16.774613,Portugal,Funchal,FNC
+João Paulo II Airport,37.7411994934,-25.6979007721,Portugal,Ponta Delgada,PDL
+Francisco de Sá Carneiro Airport,41.2481002808,-8.68138980865,Portugal,Porto,OPO
+Lisbon Humberto Delgado Airport,38.7813,-9.13592,Portugal,Lisbon,LIS
+Banja Luka International Airport,44.941399,17.297501,Bosnie-Herzégovine,Mahovljani,BNX
+Mostar International Airport,43.282489,17.846101,Bosnie-Herzégovine,Mostar,OMO
+Sarajevo International Airport,43.8246,18.331499,Bosnie-Herzégovine,Sarajevo,SJJ
+Tuzla International Airport,44.459858,18.723627,Bosnie-Herzégovine,Dubrave Gornje,TZL
+Bacău George Enescu International  Airport,46.5219,26.910299,Roumanie,Bacău,BCM
+Bucharest Băneasa Aurel Vlaicu International Airport,44.503133,26.102944,Roumanie,Bucharest,BBU
+Brașov-Ghimbav International Airport,45.70558,25.522871,Roumanie,Brașov (Ghimbav),GHV
+Mihail Kogălniceanu International Airport,44.362202,28.4883,Roumanie,Constanța,CND
+Avram Iancu Cluj International Airport,46.786042,23.685733,Roumanie,Cluj-Napoca,CLJ
+Craiova International Airport,44.3181,23.888599,Roumanie,Craiova,CRA
+Iaşi International Airport,47.179633,27.621431,Roumanie,Iaşi,IAS
+Oradea International Airport,47.025299,21.9025,Roumanie,Oradea,OMR
+Bucharest Henri Coandă International Airport,44.571792,26.103285,Roumanie,Otopeni,OTP
+Sibiu International Airport,45.785841,24.086666,Roumanie,Sibiu,SBZ
+Suceava Ștefan cel Mare International Airport,47.6875,26.354099,Roumanie,Suceava,SCV
+Timișoara Traian Vuia International Airport,45.809898,21.3379,Roumanie,Timişoara,TSR
+Geneva International Airport,46.238098,6.10895,Suisse,Geneva,GVA
+Zürich Airport,47.458056,8.548056,Suisse,Zurich,ZRH
+Esenboğa International Airport,40.128101,32.995098,Turquie,Ankara,ESB
+Adana Şakirpaşa Airport,36.982201,35.280399,Turquie,Seyhan,ADA
+Antalya International Airport,36.898701,30.800501,Turquie,Antalya,AYT
+Gaziantep Oğuzeli International Airport,36.947201,37.478699,Turquie,Gaziantep,GZT
+Konya Airport,37.979,32.561901,Turquie,Konya,KYA
+Kayseri Erkilet International Airport,38.770401,35.495399,Turquie,Kayseri,ASR
+Nevşehir Kapadokya Airport,38.7719,34.5345,Turquie,Nevşehir,NAV
+Adnan Menderes International Airport,38.2924,27.157,Turquie,Gaziemir,ADB
+Dalaman International Airport,36.7131,28.7925,Turquie,Dalaman,DLM
+Hasan Polatkan Airport,39.811644,30.519268,Turquie,Eskişehir,AOE
+Şanlıurfa GAP Airport,37.445663,38.895592,Turquie,Şanlıurfa,GNY
+Çukurova International Airport,36.891478,35.071235,Turquie,Tarsus,COV
+Balıkesir Koca Seyit Airport,39.552533,27.010192,Turquie,Edremit,EDO
+Milas Bodrum International Airport,37.249314,27.66401,Turquie,Bodrum,BJV
+Istanbul Sabiha Gökçen International Airport,40.898602,29.3092,Turquie,"Pendik, Istanbul",SAW
+İstanbul Airport,41.274874,28.732136,Turquie,Istanbul,IST
+Rize–Artvin Airport,41.179766,40.848802,Turquie,Rize,RZV
+Chişinău International Airport,46.92774,28.931704,Moldavie,Chişinău,RMO
+Ohrid St. Paul the Apostle Airport,41.18,20.7423,Macédoine du Nord,Ohrid,OHD
+Skopje International Airport,41.958087,21.622581,Macédoine du Nord,Ilinden,SKP
+Gibraltar Airport,36.151679,-5.34978,Gibraltar,Gibraltar,GIB
+Belgrade Nikola Tesla Airport,44.818401,20.309099,Serbie,Belgrade,BEG
+Niš Constantine the Great Airport,43.336538,21.856242,Serbie,Niš,INI
+Podgorica Airport / Podgorica Golubovci Airbase,42.359402,19.2519,Monténégro,Podgorica,TGD
+M. R. Štefánik Airport,48.1702,17.2127,Slovaquie,Bratislava,BTS
+Providenciales International Airport,21.773697,-72.268321,Îles Turques-et-Caïques,Providenciales,PLS
+Casa De Campo International Airport,18.452222,-68.911111,République dominicaine,La Romana,LRM
+Punta Cana International Airport,18.567093,-68.364558,République dominicaine,Punta Cana,PUJ
+Las Américas International Airport,18.42970085144,-69.668899536133,République dominicaine,Santo Domingo,SDQ
+Cibao International Airport,19.40406,-70.604431,République dominicaine,Santiago,STI
+La Aurora International Airport,14.582896,-90.527515,Guatemala,Guatemala City,GUA
+Ramón Villeda Morales International Airport,15.4526,-87.923599,Honduras,San Pedro Sula,SAP
+Juan Manuel Gálvez International Airport,16.316799,-86.523003,Honduras,Coxen Hole,RTB
+Palmerola International Airport,14.3824,-87.621201,Honduras,Palmerola,XPL
+Norman Manley International Airport,17.9356994628906,-76.7874984741211,Jamaïque,Kingston,KIN
+Sangster International Airport,18.50342,-77.91323,Jamaïque,Montego Bay,MBJ
+General Juan N. Álvarez International Airport,16.757126,-99.753113,Mexique,Acapulco,ACA
+Aguascalientes International Airport,21.699589,-102.318372,Mexique,Aguascalientes,AGU
+Bahías de Huatulco International Airport,15.775437,-96.260456,Mexique,Huatulco,HUX
+Bachigualato Federal International Airport,24.76504,-107.475228,Mexique,Culiacán,CUL
+Abraham González International Airport,31.636673,-106.428533,Mexique,Ciudad Juárez,CJS
+General Roberto Fierro Villalobos International Airport,28.702649,-105.963764,Mexique,Chihuahua,CUU
+Cozumel International Airport,20.514922,-86.928538,Mexique,Cozumel,CZM
+Guadalajara International Airport,20.523342,-103.310108,Mexique,Guadalajara,GDL
+General Ignacio L. Pesqueira International Airport,29.092811,-111.053015,Mexique,Hermosillo,HMO
+Guanajuato International Airport,20.992695,-101.480284,Mexique,Silao,BJX
+Loreto International Airport,25.989549,-111.348408,Mexique,Loreto,LTO
+Manuel Crescencio Rejón International Airport,20.930485,-89.645462,Mexique,Mérida,MID
+General Francisco J. Mujica International Airport,19.849899,-101.025002,Mexique,Morelia,MLM
+Mexico City Benito Juárez International Airport,19.435822,-99.07033,Mexique,Mexico City,MEX
+Monterrey International Airport,25.778521,-100.106989,Mexique,Monterrey,MTY
+General Rafael Buelna International Airport,23.162823,-106.264517,Mexique,Mazatlàn,MZT
+Xoxocotlán International Airport,16.998773,-96.726092,Mexique,Oaxaca,OAX
+Hermanos Serdán International Airport,19.158465,-98.371582,Mexique,Puebla,PBC
+Puerto Vallarta International Airport,20.679913,-105.254391,Mexique,Puerto Vallarta,PVR
+Querétaro Intercontinental Airport,20.618779,-100.186449,Mexique,Querétaro,QRO
+Los Cabos International Airport,23.151919,-109.720731,Mexique,San José del Cabo,SJD
+Felipe Ángeles International Airport,19.743824,-99.01507,Mexique,Mexico City,NLU
+General Abelardo L. Rodriguez International Airport,32.541043,-116.969976,Mexique,Tijuana,TIJ
+Felipe Carrillo Puerto International Airport Tulum,20.172098,-87.660272,Mexique,Tulum,TQO
+Adolfo López Mateos International Airport,19.3369,-99.56583,Mexique,Toluca,TLC
+Cancún International Airport,21.040817,-86.87347,Mexique,Cancún,CUN
+Carlos Rovirosa Pérez International Airport,17.994283,-92.818199,Mexique,Villahermosa,VSA
+General Heriberto Jara International Airport,19.139589,-96.188602,Mexique,Veracruz,VER
+Ixtapa-Zihuatanejo International Airport,17.601771,-101.460629,Mexique,Ixtapa,ZIH
+Augusto C. Sandino (Managua) International Airport,12.1415,-86.168198,Nicaragua,Managua,MGA
+Tocumen International Airport,9.07136,-79.383499,Panama,Tocumen,PTY
+Daniel Oduber Quirós International Airport,10.5933,-85.544403,Costa Rica,Liberia,LIR
+Juan Santamaría International Airport,9.99386,-84.208801,Costa Rica,San José (Alajuela),SJO
+El Salvador International Airport Saint Óscar Arnulfo Romero y Galdámez,13.44447,-89.055784,Salvador,San Salvador (San Luis Talpa),SAL
+Cap Haitien International Airport,19.725547,-72.20071,Haïti,Cap Haitien,CAP
+Toussaint Louverture International Airport,18.580023,-72.292596,Haïti,Port-au-Prince,PAP
+Ignacio Agramonte International Airport,21.419909,-77.848039,Cuba,Camaguey,CMW
+Antonio Maceo International Airport,19.97474,-75.835504,Cuba,Santiago,SCU
+José Martí International Airport,22.989200592041,-82.4091033935547,Cuba,Havana,HAV
+Frank Pais International Airport,20.785148,-76.315526,Cuba,Holguin,HOG
+Abel Santamaria International Airport,22.492215,-79.943119,Cuba,Santa Clara,SNU
+Juan Gualberto Gomez International Airport,23.034401,-81.435303,Cuba,Matanzas,VRA
+Owen Roberts International Airport,19.292801,-81.357697,Îles Caïmans,George Town,GCM
+Grand Bahama International Airport,26.557996,-78.695583,Bahamas,Freeport,FPO
+Lynden Pindling International Airport,25.039,-77.466202,Bahamas,Nassau,NAS
+San Salvador International Airport,24.063041,-74.523233,Bahamas,San Salvador,ZSA
+Philip S. W. Goldson International Airport,17.539951,-88.303556,Belize,Belize City,BZE
+Rarotonga International Airport,-21.2027,-159.806,Îles Cook,Avarua,RAR
+Nadi International Airport,-17.761822,177.437843,Fidji,Nadi,NAN
+Nausori International Airport,-18.044226,178.561486,Fidji,Nausori,SUV
+Fua'amotu International Airport,-21.241438,-175.149164,Tonga,Nuku'alofa,TBU
+Vava'u International Airport,-18.5853,-173.962006,Tonga,Vava'u Island,VAV
+Bonriki International Airport,1.38164,173.147003,Kiribati,South Tarawa,TRW
+Hihifo Airport,-13.239445,-176.19865,Wallis-et-Futuna,Wallis Island,WLS
+Pokhara International Airport,28.1838,84.0147,Népal,Pokhara,PHH
+Faleolo International Airport,-13.83,-172.007996,Samoa,Apia,APW
+Pago Pago International Airport,-14.331,-170.710007,Samoa américaines,Pago Pago,PPG
+Fa'a'ā International Airport,-17.553472,-149.606936,Polynésie française,Papeete,PPT
+Bauerfield International Airport,-17.699301,168.320007,Vanuatu,Port Vila,VLI
+La Tontouta International Airport,-22.014601,166.212997,Nouvelle-Calédonie,Nouméa (La Tontouta),NOU
+Auckland International Airport,-37.01199,174.786331,Nouvelle-Zélande,Auckland,AKL
+Christchurch International Airport,-43.489029,172.532065,Nouvelle-Zélande,Christchurch,CHC
+Queenstown Airport,-45.019205,168.746379,Nouvelle-Zélande,Queenstown,ZQN
+Wellington International Airport,-41.326839,174.806862,Nouvelle-Zélande,Wellington,WLG
+Herat - Khwaja Abdullah Ansari International Airport,34.209999,62.228298,Afghanistan,Guzara,HEA
+Kabul International Airport,34.565899,69.212303,Afghanistan,Kabul,KBL
+Ahmad Shah Baba International Airport,31.505769,65.847963,Afghanistan,Kandahar,KDH
+Mazar-i-Sharif International Airport,36.70412,67.210459,Afghanistan,Mazar-i-Sharif,MZR
+Bahrain International Airport,26.267295,50.63764,Bahreïn,Manama,BAH
+Corisco International Airport,0.910937,9.33027,Guinée équatoriale,Corisco Island,OCS
+Abha International Airport,18.2404,42.656601,Arabie saoudite,Abha,AHB
+Al-Ahsa International Airport,25.285299,49.485199,Arabie saoudite,Hofuf,HOF
+King Fahd International Airport,26.4691,49.798209,Arabie saoudite,Ad Dammam,DMM
+Prince Naif bin Abdulaziz International Airport,26.302799,43.774399,Arabie saoudite,Qassim,ELQ
+King Abdulaziz International Airport,21.680241,39.157436,Arabie saoudite,Jeddah,JED
+Prince Mohammad Bin Abdulaziz Airport,24.5534,39.705101,Arabie saoudite,Medina,MED
+Neom Bay Airport,27.924261,35.29358,Arabie saoudite,Sharma,NUM
+King Khalid International Airport,24.9576,46.698799,Arabie saoudite,Riyadh,RUH
+Al-Jawf International Airport,29.783301,40.100905,Arabie saoudite,Al-Jawf,AJF
+Prince Sultan bin Abdulaziz International Airport,28.3711,36.624865,Arabie saoudite,Tabuk,TUU
+Taif International Airport,21.484739,40.544074,Arabie saoudite,Taif,TIF
+Prince Abdulmohsen Bin Abdulaziz International Airport,24.144199,38.0634,Arabie saoudite,Yanbu,YNB
+Abadan Ayatollah Jami International Airport,30.367887,48.230075,Iran,Abadan,ABD
+Qasem Soleimani International Airport,31.3364,48.763789,Iran,Ahvaz,AWZ
+Kish International Airport,26.525427,53.980462,Iran,Kish Island,KIH
+Isfahan Shahid Beheshti International Airport,32.755142,51.883877,Iran,Isfahan,IFN
+Imam Khomeini International Airport,35.4160995483398,51.1521987915039,Iran,Tehran,IKA
+Mehrabad International Airport,35.689175,51.314392,Iran,Tehran,THR
+Payam International Airport,35.7761,50.826698,Iran,Karaj,PYK
+Bandar Abbas International Airport,27.2183,56.3778,Iran,Bandar Abbas,BND
+Ayatollah Hashemi Rafsanjani International Airport,30.271276,56.949692,Iran,Kerman,KER
+Qeshm International Airport,26.754639,55.902353,Iran,Qeshm(Dayrestan),GSM
+Birjand International Airport,32.896525,59.281258,Iran,Birjand,XBJ
+Mashhad International Airport,36.234821,59.642949,Iran,Mashhad,MHD
+Shiraz Shahid Dastghaib International Airport,29.5392,52.589802,Iran,Shiraz,SYZ
+Tabriz International Airport,38.1339,46.235001,Iran,Tabriz,TBZ
+Zahedan International Airport,29.4757,60.9062,Iran,Zahedan,ZAH
+Queen Alia International Airport,31.7226009369,35.9931983948,Jordanie,Amman,AMM
+Marka International (Amman Civil) Airport,31.9727,35.9916,Jordanie,Amman,ADJ
+King Hussein International Airport,29.611601,35.018101,Jordanie,Aqaba,AQJ
+Kuwait International Airport,29.224487,47.969813,Koweït,Kuwait City,KWI
+Beirut Rafic Hariri International Airport,33.819833,35.487443,Liban,Beirut,BEY
+Duqm International Airport,19.501944,57.634167,Oman,Duqm,DQM
+Zayed International Airport,24.440966,54.649237,Émirats arabes unis,Abu Dhabi,AUH
+Al Ain International Airport,24.2617,55.6092,Émirats arabes unis,Al Ain,AAN
+Dubai International Airport,25.24979,55.370992,Émirats arabes unis,Dubai,DXB
+Al Maktoum International Airport,24.896171,55.16235,Émirats arabes unis,Dubai(Jebel Ali),DWC
+Fujairah International Airport,25.108411,56.328061,Émirats arabes unis,Fujairah,FJR
+Ras Al Khaimah International Airport,25.613501,55.938801,Émirats arabes unis,Ras Al Khaimah,RKT
+Sharjah International Airport,25.3286,55.5172,Émirats arabes unis,Sharjah,SHJ
+Muscat International Airport,23.600218,58.285268,Oman,Muscat/Seeb,MCT
+Salalah International Airport,17.0387,54.091301,Oman,Salalah,SLL
+Suhar International Airport,24.38604,56.62541,Oman,Suhar,OHS
+Faisalabad International Airport,31.364923,72.995319,Pakistan,Faisalabad,LYP
+New Gwadar International Airport,25.296733,62.498822,Pakistan,Gurandani,GWD
+Islamabad International Airport,33.549,72.82566,Pakistan,Attock,ISB
+Jinnah International Airport,24.9065,67.160797,Pakistan,Karachi,KHI
+Allama Iqbal International Airport,31.521601,74.403603,Pakistan,Lahore,LHE
+Multan International Airport,30.203199,71.419098,Pakistan,Multan,MUX
+Bacha Khan International Airport,33.9939,71.514603,Pakistan,Peshawar,PEW
+Quetta International Airport,30.2514,66.937798,Pakistan,Quetta,UET
+Skardu International Airport,35.33866,75.538648,Pakistan,Skardu,KDU
+Sialkot International Airport,32.535941,74.364623,Pakistan,Sialkot,SKT
+Turbat International Airport,25.984767,63.028856,Pakistan,Turbat,TUK
+Baghdad International Airport / New Al Muthana Air Base,33.262501,44.2346,Irak,Baghdad,BGW
+Erbil International Airport,36.236047,43.946615,Irak,Arbil,EBL
+Kirkuk International Airport,35.469501,44.3489,Irak,Kirkuk,KIK
+Basra International Airport,30.549101,47.662102,Irak,Basra,BSR
+Al Najaf International Airport,31.991116,44.405019,Irak,Najaf,NJF
+Aleppo International Airport,36.181262,37.226869,Syrie,Aleppo,ALP
+Damascus International Airport,33.4114990234375,36.5155982971191,Syrie,Damascus,DAM
+Doha International Airport,25.259431,51.565528,Qatar,Doha,DIA
+Hamad International Airport,25.273056,51.608056,Qatar,Doha,DOH
+Aden International Airport,12.829564,45.029976,Yémen,Aden,ADE
+Riyan International Airport,14.662241,49.375289,Yémen,Mukalla(Riyan),RIY
+Sanaa International Airport,15.4763,44.2197,Yémen,Sanaa,SAH
+Seiyun Hadhramaut International Airport,15.965887,48.788146,Yémen,Seiyun,GXF
+Ted Stevens Anchorage International Airport,61.179004,-149.992561,États-Unis,Anchorage,ANC
+Rota International Airport,14.173267,145.241103,Îles Mariannes du Nord,Rota Island,ROP
+Saipan International Airport,15.119384,145.728848,Îles Mariannes du Nord,"I Fadang, Saipan",SPN
+Antonio B. Won Pat International Airport,13.485,144.797282,Guam,Hagåtña,GUM
+Tinian International Airport,15.000453,145.618974,Îles Mariannes du Nord,Tinian Island,TIQ
+Ellison Onizuka Kona International Airport at Keāhole,19.738783,-156.045603,États-Unis,Kailua-Kona,KOA
+Lihue Airport,21.974393,-159.337146,États-Unis,"Lihue, Kauai",LIH
+Daniel K. Inouye International Airport,21.318387,-157.92567,États-Unis,"Honolulu, Oahu",HNL
+Kahului International Airport,20.896263,-156.431837,États-Unis,Kahului,OGG
+Marshall Islands International Airport,7.06511,171.271656,Îles Marshall,Majuro Atoll,MAJ
+Cassidy International Airport,1.986278,-157.350011,Kiribati,Kiritimati,CXI
+Chuuk International Airport,7.46187,151.843002,Micronésie,Weno Island,TKK
+Roman Tmetuchl International Airport,7.366965,134.544085,Palaos,Babelthuap Island,ROR
+Kosrae International Airport,5.35698,162.957993,Micronésie,Okat,KSA
+Yap International Airport,9.49891,138.082993,Micronésie,Yap Island,YAP
+Kaohsiung International Airport,22.577101,120.349998,Taïwan,Kaohsiung (Xiaogang),KHH
+Taichung International Airport / Ching Chuang Kang Air Base,24.2647,120.621002,Taïwan,Taichung (Qingshui),RMQ
+Tainan International Airport / Tainan Air Base,22.950399,120.206001,Taïwan,Tainan (Rende),TNN
+Penghu Magong Airport,23.568701,119.627998,Taïwan,Huxi,MZG
+Taipei Songshan International Airport,25.067244,121.552822,Taïwan,Taipei (Songshan),TSA
+Taiwan Taoyuan International Airport,25.0777,121.233002,Taïwan,Taoyuan,TPE
+Hualien Chiashan Airport,24.023163,121.617991,Taïwan,Hualien City,HUN
+Narita International Airport,35.76858,140.388714,Japon,Narita,NRT
+Ibaraki Airport,36.181456,140.414434,Japon,Omitama,IBR
+Kansai International Airport,34.427299,135.244003,Japon,Osaka,KIX
+Kobe Airport,34.632801,135.223999,Japon,Kobe,UKB
+New Chitose Airport,42.774753,141.690414,Japon,Sapporo,CTS
+Hakodate Airport,41.77,140.822006,Japon,Hakodate,HKD
+Fukuoka Airport,33.5858993530273,130.45100402832,Japon,Fukuoka,FUK
+Kagoshima Airport,31.8034,130.718994,Japon,Kagoshima,KOJ
+Miyazaki Airport,31.877199,131.449005,Japon,Miyazaki,KMI
+Kitakyushu Airport,33.845901,131.035004,Japon,Kitakyushu,KKJ
+Kyushu Saga International Airport,33.1497,130.302002,Japon,Saga,HSG
+Kumamoto Airport,32.837299,130.854996,Japon,Kumamoto,KMJ
+Nagasaki Airport,32.916901,129.914001,Japon,Nagasaki,NGS
+Chubu Centrair International Airport,34.858398,136.804993,Japon,Tokoname,NGO
+Komatsu Airport / JASDF Komatsu Air Base,36.393407,136.406895,Japon,Kanazawa,KMQ
+Mount Fuji Shizuoka Airport,34.795022,138.190976,Japon,Makinohara / Shimada,FSZ
+Hiroshima Airport,34.4361,132.919006,Japon,Hiroshima,HIJ
+Okayama Momotaro Airport,34.756901,133.854996,Japon,Okayama,OKJ
+Kochi Ryoma Airport,33.545217,133.670166,Japon,Nankoku,KCZ
+Matsuyama Airport,33.826893,132.700114,Japon,Matsuyama,MYJ
+Osaka Itami International Airport,34.780853,135.440829,Japon,Osaka,ITM
+Tokushima Awaodori Airport / JMSDF Tokushima Air Base,34.132559,134.607816,Japon,Tokushima,TKS
+Takamatsu Airport,34.214963,134.015454,Japon,Takamatsu,TAK
+Aomori Airport,40.733777,140.689477,Japon,Aomori,AOJ
+Niigata Airport,37.954166,139.112189,Japon,Niigata,KIJ
+Sendai Airport,38.139702,140.917007,Japon,Natori,SDJ
+Tokyo Haneda International Airport,35.549678,139.786958,Japon,Tokyo,HND
+Muan International Airport,34.991406,126.382814,Corée du Sud,Muan (Piseo-ri),MWX
+Yangyang International Airport,38.060481,128.669822,Corée du Sud,Gonghang-ro,YNY
+Jeju International Airport,33.512058,126.492548,Corée du Sud,Jeju City,CJU
+Gimhae International Airport,35.179501,128.938004,Corée du Sud,Busan,PUS
+Incheon International Airport,37.469101,126.450996,Corée du Sud,Seoul,ICN
+Gimpo International Airport,37.5583,126.791,Corée du Sud,Seoul,GMP
+Daegu International Airport,35.894394,128.656989,Corée du Sud,Daegu,TAE
+Cheongju International Airport/Cheongju Air Base (K-59/G-513),36.71556,127.500289,Corée du Sud,Cheongju,CJJ
+Naha International Airport,26.192437,127.639804,Japon,Naha,OKA
+Subic Bay International Airport / Naval Air Station Cubi Point,14.794833,120.271883,Philippines,Olongapo,SFS
+Clark International Airport / Clark Air Base,15.186,120.559998,Philippines,Mabalacat,CRK
+Laoag International Airport,18.175089,120.531006,Philippines,Laoag City,LAO
+Bicol International Airport,13.111915,123.676829,Philippines,Legazpi,DRP
+Ninoy Aquino International Airport,14.5086,121.019997,Philippines,Manila (Pasay),MNL
+Francisco Bangoy International Airport,7.12552,125.646004,Philippines,Davao,DVO
+General Santos International Airport,6.057208,125.096243,Philippines,General Santos,GES
+Laguindingan International Airport,8.612203,124.456496,Philippines,Laguindingan,CGY
+Zamboanga International Airport,6.92242,122.059998,Philippines,Zamboanga,ZAM
+Bacolod-Silay International Airport,10.776237,123.018879,Philippines,Bacolod City,BCD
+Iloilo International Airport,10.833017,122.493358,Philippines,Cabatuan,ILO
+Kalibo International Airport,11.6794,122.375999,Philippines,Kalibo,KLO
+Mactan Cebu International Airport,10.309261,123.97974,Philippines,Cebu City/Lapu-Lapu City,CEB
+Puerto Princesa International Airport / PAF Antonio Bautista Air Base,9.742044,118.75911,Philippines,Puerto Princesa,PPS
+Red Sea International Airport,25.627975,37.088914,Arabie saoudite,Hanak,RSI
+Rosario Islas Malvinas International Airport,-32.9036,-60.785,Argentine,Rosario,ROS
+Aeroparque Jorge Newbery,-34.559419,-58.415536,Argentine,Buenos Aires,AEP
+Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport,-31.312346,-64.208329,Argentine,Cordoba,COR
+Ezeiza International Airport - Ministro Pistarini,-34.8222,-58.5358,Argentine,Buenos Aires (Ezeiza),EZE
+Governor Francisco Gabrielli International Airport,-32.831699,-68.7929,Argentine,Mendoza,MDZ
+Teniente Benjamín Matienzo International Airport,-26.837397,-65.104195,Argentine,San Miguel de Tucumán,TUC
+Resistencia International Airport,-27.44991,-59.056125,Argentine,Resistencia,RES
+Martín Miguel de Güemes International Airport,-24.856001,-65.486198,Argentine,Salta,SLA
+Gobernador Horacio Guzman International Airport,-24.392799,-65.097801,Argentine,San Salvador de Jujuy,JUJ
+General Enrique Mosconi International Airport,-45.786941,-67.463355,Argentine,Comodoro Rivadavia,CRD
+El Calafate - Commander Armando Tola International Airport,-50.281997,-72.053949,Argentine,El Calafate,FTE
+Piloto Civil Norberto Fernández International Airport,-51.608791,-69.308948,Argentine,Rio Gallegos,RGL
+Presidente Perón International Airport,-38.949001,-68.155701,Argentine,Neuquén,NQN
+Teniente Luis Candelaria International Airport,-41.151199,-71.157501,Argentine,San Carlos de Bariloche,BRC
+Val de Cans/Júlio Cezar Ribeiro International Airport,-1.379279,-48.476207,Brésil,Belém,BEL
+Presidente Juscelino Kubitschek International Airport,-15.869167,-47.920834,Brésil,Brasília,BSB
+Atlas Brasil Cantanhede International Airport,2.84615,-60.690648,Brésil,Boa Vista,BVB
+Tancredo Neves International Airport,-19.63571,-43.966928,Brésil,Belo Horizonte,CNF
+Curitiba-Afonso Pena International Airport,-25.5285,-49.1758,Brésil,Curitiba,CWB
+Várzea Grande–Marechal Rondon International Airport,-15.6529,-56.116699,Brésil,Cuiabá,CGB
+Eduardo Gomes International Airport,-3.03861,-60.049702,Brésil,Manaus,MAO
+Cataratas International Airport,-25.594167,-54.489444,Brésil,Foz do Iguaçu,IGU
+Hercílio Luz International Airport,-27.670279,-48.552502,Brésil,Florianópolis,FLN
+Pinto Martins International Airport,-3.775833,-38.532222,Brésil,Fortaleza,FOR
+Rio Galeão – Tom Jobim International Airport,-22.809999,-43.250557,Brésil,Rio De Janeiro,GIG
+Santa Genoveva International Airport,-16.632,-49.220699,Brésil,Goiânia,GYN
+São Paulo/Guarulhos–Governor André Franco Montoro International Airport,-23.431274,-46.469954,Brésil,São Paulo,GRU
+Presidente Castro Pinto International Airport,-7.148691,-34.950554,Brésil,João Pessoa,JPA
+Viracopos International Airport,-23.007404,-47.134502,Brésil,Campinas,VCP
+Zumbi dos Palmares International Airport,-9.512559,-35.791839,Brésil,Maceió,MCZ
+Ministro Victor Konder International Airport,-26.879431,-48.650979,Brésil,Navegantes,NVT
+Porto Alegre-Salgado Filho International Airport,-29.993984,-51.167482,Brésil,Porto Alegre,POA
+Porto Seguro International Airport,-16.438426,-39.080584,Brésil,Porto Seguro,BPS
+Governador Jorge Teixeira de Oliveira International Airport,-8.708491,-63.902338,Brésil,Porto Velho,PVH
+Rio Branco-Plácido de Castro International Airport,-9.869031,-67.893984,Brésil,Rio Branco,RBR
+Recife/Guararapes - Gilberto Freyre International Airport,-8.12747,-34.922961,Brésil,Recife,REC
+Santos Dumont Airport,-22.910397,-43.16282,Brésil,Rio de Janeiro,SDU
+Rio Grande do Norte/São Gonçalo do Amarante–Governador Aluízio Alves International Airport,-5.769822,-35.36661,Brésil,Natal,NAT
+Marechal Cunha Machado International Airport,-2.586386,-44.235008,Brésil,São Luís,SLZ
+Congonhas–Deputado Freitas Nobre Airport,-23.627657,-46.654601,Brésil,São Paulo,CGH
+Deputado Luiz Eduardo Magalhães International Airport,-12.908611,-38.322498,Brésil,Salvador,SSA
+Eurico de Aguiar Salles International Airport,-20.258,-40.285,Brésil,Vitória,VIX
+President Carlos Ibáñez International Airport,-53.002602,-70.854599,Chili,Punta Arenas,PUQ
+Diego Aracena International Airport,-20.536273,-70.181373,Chili,Iquique,IQQ
+Comodoro Arturo Merino Benítez International Airport,-33.3930015563965,-70.7857971191406,Chili,Santiago,SCL
+Andrés Sabella Gálvez International Airport,-23.445274,-70.445232,Chili,Antofagasta,ANF
+Carriel Sur International Airport,-36.77235,-73.062828,Chili,Concepcion,CCP
+Mataveri International Airport,-27.165411,-109.421027,Chili,Isla De Pascua,IPC
+La Araucanía International Airport,-38.9259,-72.6515,Chili,Temuco,ZCO
+El Tepual International Airport,-41.443093,-73.094065,Chili,Puerto Montt,PMC
+José Joaquín de Olmedo International Airport,-2.15742,-79.883598,Équateur,Guayaquil,GYE
+Mariscal Sucre International Airport,-0.125399,-78.354306,Équateur,Quito,UIO
+General Ulpiano Paez International Airport,-2.210057,-80.985067,Équateur,Salinas/La Libertad,SNC
+Carlos Concha Torres International Airport,0.978519,-79.626602,Équateur,Tachina,ESM
+Silvio Pettirossi International Airport,-25.240156,-57.519227,Paraguay,Asunción,ASU
+Teniente Ramon A. Ayub Gonzalez International Airport,-27.227537,-55.837584,Paraguay,Encarnación,ENO
+Guaraní International Airport,-25.457186,-54.839544,Paraguay,Ciudad del Este,AGT
+El Dorado International Airport,4.70159,-74.1469,Colombie,Bogota,BOG
+Ernesto Cortissoz International Airport,10.8896,-74.7808,Colombie,Barranquilla,BAQ
+Rafael Nuñez International Airport,10.4424,-75.513,Colombie,Cartagena,CTG
+Alfonso Bonilla Aragon International Airport,3.542717,-76.381898,Colombie,Cali,CLO
+Jose Maria Córdova International Airport,6.16454,-75.4231,Colombie,Medellín,MDE
+Gustavo Rojas Pinilla International Airport,12.5836,-81.7112,Colombie,San Andrés,ADZ
+Alcantarí International Airport,-19.246835,-65.149611,Bolivie,Sucre,SRE
+Jorge Wilsterman International Airport,-17.421105,-66.177102,Bolivie,Cochabamba,CBB
+El Alto International Airport,-16.510272,-68.189416,Bolivie,La Paz / El Alto,LPB
+Juan Mendoza International Airport,-17.956151,-67.075829,Bolivie,Oruro,ORU
+Viru Viru International Airport,-17.6448,-63.135399,Bolivie,Santa Cruz,VVI
+Johan Adolf Pengel International Airport,5.45283,-55.187801,Suriname,Paramaribo,PBM
+Cayenne – Félix Eboué Airport,4.819964,-52.361326,Guyane française,Matoury,CAY
+Cap FAP David Abenzur Rengifo International Airport,-8.378064,-74.574495,Pérou,Pucallpa,PCL
+Capitán FAP José A. Quiñones González International Airport,-6.789223,-79.828254,Pérou,Chiclayo,CIX
+Jorge Chávez International Airport,-12.0219,-77.114305,Pérou,Lima,LIM
+Inca Manco Capac International Airport,-15.467689,-70.15653,Pérou,Juliaca,JUL
+Coronel FAP Francisco Secada Vignetta International Airport,-3.78474,-73.3088,Pérou,Iquitos,IQT
+Rodríguez Ballón International Airport,-16.340786,-71.569485,Pérou,Arequipa,AQP
+Capitán FAP Carlos Martínez de Pinillos International Airport,-8.082382,-79.108821,Pérou,Trujillo,TRU
+Alejandro Velasco Astete International Airport,-13.5356998444,-71.9387969971,Pérou,Cusco,CUZ
+Carrasco General Cesáreo L. Berisso International Airport,-34.835647,-56.026497,Uruguay,Ciudad de la Costa,MVD
+General José Antonio Anzoategui International Airport,10.111111,-64.692222,Venezuela,Barcelona,BLA
+Jacinto Lara International Airport,10.042747,-69.35862,Venezuela,Barquisimeto,BRM
+La Chinita International Airport,10.557542,-71.729307,Venezuela,Maracaibo,MAR
+Del Caribe Santiago Mariño International Airport,10.912603,-63.966599,Venezuela,Isla Margarita,PMV
+Maiquetía Simón Bolívar International Airport,10.602214,-66.991174,Venezuela,Maiquetía,CCS
+General Manuel Carlos Piar International Airport,8.28853,-62.760399,Venezuela,Guyana City,PZO
+Arturo Michelena International Airport,10.149733,-67.928398,Venezuela,Valencia,VLN
+Cheddi Jagan International Airport,6.49855,-58.254101,Guyana,Georgetown,GEO
+V. C. Bird International Airport,17.1367,-61.792702,Antigua-et-Barbuda,Osbourn,ANU
+Grantley Adams International Airport,13.074667,-59.491034,Barbade,Bridgetown,BGI
+Martinique Aimé Césaire International Airport,14.591,-61.003201,Martinique,Fort-de-France,FDF
+Maryse Condé International Airport,16.265443,-61.532754,Guadeloupe,Pointe-à-Pitre,PTP
+Maurice Bishop International Airport,12.003996,-61.785302,Grenade,Saint George's,GND
+Cyril E. King Airport,18.337091,-64.977251,Îles Vierges des États-Unis,Charlotte Amalie,STT
+Luis Munoz Marin International Airport,18.4394,-66.001801,Porto Rico,San Juan,SJU
+Robert L. Bradshaw International Airport,17.310845,-62.719117,Saint-Christophe-et-Niévès,Basseterre,SKB
+Hewanorra International Airport,13.7332,-60.952599,Sainte-Lucie,Vieux Fort,UVF
+Balkanabat International Airport,39.681052,54.206008,Turkménistan,Balkanabat,BKN
+Queen Beatrix International Airport,12.501056,-70.014281,Aruba,Oranjestad,AUA
+Flamingo International Airport,12.131,-68.268501,Pays-Bas caribéens,Kralendijk,BON
+Hato International Airport,12.1889,-68.959801,Curaçao,Willemstad,CUR
+Princess Juliana International Airport,18.041,-63.108898,Saint-Martin (partie néerlandaise),Sint Maarten,SXM
+John A. Osborne Airport,16.791835,-62.193204,Montserrat,Gerald's Park,MNI
+A.N.R. Robinson International Airport,11.149571,-60.831298,Trinité-et-Tobago,Scarborough,TAB
+Piarco International Airport,10.597811,-61.337463,Trinité-et-Tobago,Port of Spain,POS
+Terrance B. Lettsome International Airport,18.445492,-64.541707,Îles Vierges britanniques,Beef Island,EIS
+Argyle International Airport,13.159725,-61.148801,Saint-Vincent-et-les Grenadines,Kingstown,SVD
+L.F. Wade International Airport,32.363802,-64.67824,Bermudes,Hamilton,BDA
+Almaty International Airport,43.354267,77.042828,Kazakhstan,Almaty,ALA
+Nursultan Nazarbayev International Airport,51.027035,71.467094,Kazakhstan,Astana,NQZ
+Kokshetau International Airport,53.329102,69.594597,Kazakhstan,Kokshetau,KOV
+Petropavl International Airport,54.775622,69.187415,Kazakhstan,Petropavl,PPK
+Taraz International Airport,42.8536,71.303596,Kazakhstan,Taraz,DMB
+Manas International Airport,43.061298,74.4776,Kirghizstan,Bishkek,BSZ
+Osh International Airport,40.609001,72.793297,Kirghizstan,Osh,OSS
+Shymkent International Airport,42.365021,69.47564,Kazakhstan,Shymkent,CIT
+Hazrat Sultan International Airport,43.311742,68.550185,Kazakhstan,Turkıstan,HSA
+Zhezkazgan National Airport,47.708953,67.738094,Kazakhstan,Zhezkazgan,DZN
+Sary-Arka Airport,49.670799,73.334396,Kazakhstan,Karaganda,KGF
+Baikonur Krayniy International Airport,45.621994,63.210773,Kazakhstan,Baikonur,BXY
+Korkyt Ata International Airport,44.706902,65.592499,Kazakhstan,Kyzylorda,KZO
+Manshuk Mametova International Airport,51.151976,51.543652,Kazakhstan,Uralsk,URA
+Oskemen International Airport,50.035033,82.496057,Kazakhstan,Ust-Kamenogorsk (Oskemen),UKK
+Pavlodar International Airport,52.194982,77.073088,Kazakhstan,Pavlodar,PWQ
+Semei International Airport,50.351295,80.234398,Kazakhstan,Semey,PLX
+Aktau International Airport,43.860093,51.09086,Kazakhstan,Aktau,SCO
+Atyrau International Airport,47.121318,51.820343,Kazakhstan,Atyrau,GUW
+Aktobe International Airport,50.248116,57.204144,Kazakhstan,Aktobe,AKX
+Kostanay International Airport,53.206902,63.550301,Kazakhstan,Kostanay,KSN
+Heydar Aliyev International Airport,40.47278,50.050931,Azerbaïdjan,Baku,GYD
+Ganja International Airport,40.738692,46.320383,Azerbaïdjan,Ganja,GNJ
+Nakhchivan International Airport,39.188801,45.458401,Azerbaïdjan,Nakhchivan,NAJ
+Issyk-Kul International Airport,42.585584,76.701181,Kirghizstan,Tamchy,IKU
+Shirak International Airport,40.750401,43.859299,Arménie,Gyumri,LWN
+Zvartnots International Airport,40.148941,44.397887,Arménie,Yerevan,EVN
+Platon Oyunsky Yakutsk International Airport,62.0933,129.770996,Russie,Yakutsk,YKS
+David the Builder Kutaisi International Airport,42.177448,42.485353,Géorgie,Kopitnari,KUT
+Alexander Kartveli Batumi International Airport,41.60939,41.600315,Géorgie,Batumi,BUS
+Tbilisi International Airport,41.669201,44.9547,Géorgie,Tbilisi,TBS
+Yelizovo Airport,53.168716,158.451068,Russie,Petropavlovsk-Kamchatsky,PKC
+Yuzhno-Sakhalinsk International Airport,46.885461,142.717466,Russie,Yuzhno-Sakhalinsk,UUS
+Vladivostok International Airport,43.396256,132.148155,Russie,Artyom,VVO
+Chita-Kadala International Airport,52.024841,113.305839,Russie,Chita,HTA
+Irkutsk International Airport,52.266707,104.395563,Russie,Irkutsk,IKT
+Baikal International Airport,51.808614,107.439652,Russie,Ulan Ude,UUD
+Simferopol International Airport,45.0522,33.975101,Ukraine,Simferopol,SIP
+Lviv International Airport,49.8125,23.9561,Ukraine,Lviv,LWO
+Uzhhorod International Airport,48.6343,22.263399,Ukraine,Uzhhorod,UDJ
+Pulkovo Airport,59.800301,30.262501,Russie,St. Petersburg,LED
+Emperor Nicholas II Murmansk Airport,68.7817,32.750801,Russie,Murmansk,MMK
+Brest International Airport,52.108138,23.89676,Biélorussie,Brest,BQT
+Khrabrovo Airport,54.89161,20.598559,Russie,Kaliningrad,KGD
+Minsk National Airport,53.888071,28.039964,Biélorussie,Minsk,MSQ
+Abakan International Airport,53.740002,91.385002,Russie,Abakan,ABA
+Barnaul Gherman Titov International Airport,53.361285,83.539701,Russie,Barnaul,BAX
+Alexei Leonov Kemerovo International Airport,55.2701,86.107201,Russie,Kemerovo,KEJ
+Krasnoyarsk International Airport,56.175743,92.485788,Russie,Krasnoyarsk,KJA
+Novosibirsk Tolmachevo Airport,55.019756,82.618675,Russie,Novosibirsk,OVB
+Omsk Central Airport,54.963124,73.312418,Russie,Omsk,OMS
+Tomsk Kamov Airport,56.380299,85.208298,Russie,Tomsk,TOF
+Alykel International Airport,69.307951,87.325906,Russie,Norilsk,NSK
+Krasnodar Pashkovsky International Airport,45.034465,39.174215,Russie,Krasnodar,KRR
+Akhmat Kadyrov Grozny International Airport,43.388106,45.699772,Russie,Grozny,GRV
+Makhachkala Uytash International Airport,42.816799,47.652302,Russie,Makhachkala,MCX
+Mineralnye Vody Airport,44.225101,43.081902,Russie,Mineralnyye Vody,MRV
+Platov International Airport,47.493888,39.924722,Russie,Rostov-on-Don,ROV
+Sochi International Airport,43.449902,39.9566,Russie,Sochi,AER
+Astrakhan Narimanovo Boris M. Kustodiev International Airport,46.282843,48.010511,Russie,Astrakhan,ASF
+Volgograd International Airport,48.78134,44.339194,Russie,Volgograd,VOG
+Kurchatov Chelyabinsk International Airport,55.303141,61.504927,Russie,Chelyabinsk,CEK
+Magnitogorsk International Airport,53.391991,58.755235,Russie,Magnitogorsk,MQF
+Nizhnevartovsk Airport,60.949299,76.483597,Russie,Nizhnevartovsk,NJC
+Perm International Airport,57.914501,56.021198,Russie,Perm,PEE
+Surgut International Airport,61.340501,73.405782,Russie,Surgut,SGC
+Koltsovo Airport,56.743099212646,60.802700042725,Russie,Yekaterinburg,SVX
+Roshchino International Airport,57.178984,65.327696,Russie,Tyumen,TJM
+Ashgabat International Airport,37.986801,58.361,Turkménistan,Ashgabat,ASB
+Turkmenbaşy International Airport,40.062833,53.005085,Turkménistan,Turkmenbaşy,KRW
+Mary International Airport,37.62353,61.895668,Turkménistan,Mary,MYP
+Dashoguz International Airport,41.759853,59.836149,Turkménistan,Daşoguz,TAZ
+Türkmenabat International Airport,38.930662,63.563982,Turkménistan,Türkmenabat,CRZ
+Dushanbe International Airport,38.543746,68.822977,Tadjikistan,Dushanbe,DYU
+Kulob International Airport,37.988098,69.805,Tadjikistan,Kulob,TJU
+Khujand International Airport,40.215401,69.694702,Tadjikistan,Khujand,LBD
+Bokhtar International Airport,37.866315,68.864475,Tadjikistan,Bokhtar,KQT
+Namangan International Airport,40.984622,71.5578,Ouzbékistan,Namangan,NMA
+Andijan International Airport,40.727699,72.293999,Ouzbékistan,Andijan,AZN
+Nukus International Airport,42.4884,59.623299,Ouzbékistan,Nukus,NCU
+Urgench International Airport,41.58274,60.64338,Ouzbékistan,Urgench,UGC
+Bukhara International Airport,39.775319,64.482279,Ouzbékistan,Bukhara,BHK
+Samarkand International Airport,39.701842,66.981467,Ouzbékistan,Samarkand,SKD
+Tashkent International Airport,41.2579,69.281197,Ouzbékistan,Tashkent,TAS
+Zhukovsky International Airport,55.553299,38.150002,Russie,Moscow,ZIA
+Domodedovo International Airport,55.408798,37.9063,Russie,Moscow,DME
+Golden Ring Yaroslavl International Airport,57.560699,40.157398,Russie,Tunoshna,IAR
+Sheremetyevo International Airport,55.976858,37.41121,Russie,Moscow,SVO
+Voronezh International Airport,51.813683,39.231711,Russie,Voronezh,VOZ
+Vnukovo International Airport,55.591499,37.261501,Russie,Moscow,VKO
+Nizhny Novgorod / Strigino International Airport,56.227351,43.785152,Russie,Nizhny Novgorod,GOJ
+Kazan International Airport,55.606201,49.278702,Russie,Kazan,KZN
+Ulyanovsk Baratayevka Airport,54.268299,48.2267,Russie,Ulyanovsk,ULV
+Saransk International Airport,54.12513,45.212257,Russie,Saransk,SKX
+Gagarin International Airport,51.712778,46.171111,Russie,Saratov,GSV
+Ufa International Airport,54.557498931885,55.874401092529,Russie,Ufa,UFA
+Kurumoch International Airport,53.504902,50.164299,Russie,Samara,KUF
+Sardar Vallabh Patel International Airport,23.0772,72.634697,Inde,Ahmedabad,AMD
+Chhatrapati Shivaji Maharaj International Airport,19.088699,72.867897,Inde,Mumbai,BOM
+Vadodara International Airport,22.336201,73.226303,Inde,Vadodara,BDQ
+Raja Bhoj International Airport,23.2875,77.337402,Inde,Bhopal,BHO
+Rajkot International Airport,22.378824,71.039391,Inde,Rajkot,HSR
+Devi Ahilya Bai Holkar International Airport,22.721404,75.80051,Inde,Indore,IDR
+Dr. Babasaheb Ambedkar International Airport,21.092199,79.047203,Inde,Nagpur,NAG
+Nashik International Airport,20.119101,73.912903,Inde,Nashik,ISK
+Pune International Airport,18.5821,73.919701,Inde,Pune,PNQ
+Shirdi International Airport,19.689211,74.373655,Inde,Kakadi,SAG
+Surat International Airport,21.115531,72.743251,Inde,Surat,STV
+Bandaranaike International Colombo Airport,7.1807599067688,79.8841018676758,Sri Lanka,Colombo,CMB
+Colombo Ratmalana International Airport,6.821638,79.885859,Sri Lanka,Colombo,RML
+Jaffna International Airport,9.79233,80.070099,Sri Lanka,Jaffna,JAF
+Mattala Rajapaksa International Airport,6.283878,81.124163,Sri Lanka,Mattala,HRI
+Siem Reap-Angkor International Airport,13.36974,104.223831,Cambodge,Siem Reap,SAI
+Sihanouk International Airport,10.570557,103.632067,Cambodge,Preah Sihanouk,KOS
+Bagdogra Airport,26.6812,88.328598,Inde,Siliguri,IXB
+Lal Bahadur Shastri International Airport,25.452171,82.862549,Inde,Varanasi,VNS
+Biju Patnaik International Airport,20.251021,85.814747,Inde,Bhubaneswar,BBI
+Netaji Subhash Chandra Bose International Airport,22.654012,88.44765,Inde,Kolkata,CCU
+Lokpriya Gopinath Bordoloi International Airport,26.106654,91.585226,Inde,Guwahati,GAU
+Bir Tikendrajit International Airport,24.76,93.896698,Inde,Imphal,IMF
+Visakhapatnam International Airport,17.723506,83.227729,Inde,Visakhapatnam,VTZ
+Shah Amanat International Airport,22.249599,91.813301,Bangladesh,Chattogram (Chittagong),CGP
+Hazrat Shahjalal International Airport,23.843347,90.397783,Bangladesh,Dhaka,DAC
+Osmany International Airport,24.963071,91.866903,Bangladesh,Sylhet,ZYL
+Hong Kong International Airport,22.31184,113.914862,R.A.S. chinoise de Hong Kong,Hong Kong,HKG
+Sri Guru Ram Das Ji International Airport,31.7096,74.797302,Inde,Amritsar,ATQ
+Shaheed Bhagat Singh International Airport,30.6735,76.788498,Inde,Chandigarh,IXC
+Indira Gandhi International Airport,28.55563,77.09519,Inde,New Delhi,DEL
+Maharaja Agrasen International Airport,29.186065,75.74142,Inde,Hisar,HSS
+Halwara International Airport,30.748501,75.629799,Inde,Halwara,HWR
+Jaipur International Airport,26.8242,75.812202,Inde,Jaipur,JAI
+Chaudhary Charan Singh International Airport,26.760599,80.889297,Inde,Lucknow,LKO
+Sheikh ul Alam International Airport,33.987099,74.7742,Inde,Srinagar,SXR
+Luang Phabang International Airport,19.904273,102.167191,Laos,Luang Phabang,LPQ
+Pakse International Airport,15.133973,105.779871,Laos,Pakse,PKZ
+Wattay International Airport,17.985052,102.566692,Laos,Vientiane,VTE
+Macau International Airport,22.149599,113.592003,R.A.S. chinoise de Macao,Nossa Senhora do Carmo,MFM
+Gautam Buddha International Airport,27.504591,83.414618,Népal,Siddharthanagar (Bhairahawa),BWA
+Tribhuvan International Airport,27.6966,85.3591,Népal,Kathmandu,KTM
+Kempegowda International Airport Bengaluru,13.1979,77.706299,Inde,Bengaluru,BLR
+Vijayawada International Airport,16.530011,80.804888,Inde,Vijayawada,VGA
+Coimbatore International Airport,11.03,77.043404,Inde,Coimbatore,CJB
+Cochin International Airport,10.151047,76.400838,Inde,Kochi,COK
+Calicut International Airport,11.135996,75.955152,Inde,Calicut,CCJ
+Manohar International Airport,15.744257,73.860625,Inde,Mopa,GOX
+Goa Dabolim International Airport,15.380062,73.833328,Inde,Vasco da Gama,GOI
+Rajiv Gandhi International Airport,17.231318,78.429855,Inde,Hyderabad,HYD
+Kannur International Airport,11.916343,75.544979,Inde,Kannur,CNN
+Mangaluru International Airport,12.95471,74.886812,Inde,Mangaluru,IXE
+Chennai International Airport,12.990005,80.169296,Inde,Chennai,MAA
+Veer Savarkar International Airport / INS Utkrosh,11.640194,92.72902,Inde,Port Blair,IXZ
+Tirupati International Airport,13.631988,79.539869,Inde,Tirupati,TIR
+Tiruchirappalli International Airport,10.762915,78.717741,Inde,Tiruchirappalli,TRZ
+Thiruvananthapuram International Airport,8.481889,76.920029,Inde,Thiruvananthapuram,TRV
+Paro International Airport,27.4032,89.424599,Bhoutan,Paro,PBH
+Maafaru International Airport,5.817407,73.468404,Maldives,Noonu Atoll,NMF
+Gan International Airport,-0.692975,73.152627,Maldives,Gan,GAN
+Hanimaadhoo International Airport,6.743235,73.167072,Maldives,Haa Dhaalu Atoll,HAQ
+Velana International Airport,4.19183,73.529099,Maldives,Malé,MLE
+Don Mueang International Airport,13.9126,100.607002,Thaïlande,Bangkok,DMK
+Suvarnabhumi Airport,13.6811,100.747002,Thaïlande,Bangkok,BKK
+U-Tapao–Rayong–Pattaya International Airport,12.6799,101.004997,Thaïlande,Rayong,UTP
+Chiang Mai International Airport,18.7667999268,98.962600708,Thaïlande,Chiang Mai,CNX
+Mae Fah Luang - Chiang Rai International Airport,19.952299,99.882896,Thaïlande,Chiang Rai,CEI
+Krabi International Airport,8.095591,98.988955,Thaïlande,Krabi,KBV
+Samui International Airport,9.54779,100.061996,Thaïlande,Na Thon (Ko Samui Island),USM
+Phuket International Airport,8.113257,98.3174,Thaïlande,Phuket,HKT
+Hat Yai International Airport,6.93321,100.392998,Thaïlande,Hat Yai,HDY
+Udon Thani International Airport,17.386186,102.788577,Thaïlande,Udon Thani,UTH
+Cat Bi International Airport,20.817428,106.724315,Viêt Nam,Haiphong (Hai An),HPH
+Cam Ranh International Airport / Cam Ranh Air Base,11.9982,109.219002,Viêt Nam,Nha Trang/nha Trang aiurportCam Ranh,CXR
+Can Tho International Airport,10.083397,105.709371,Viêt Nam,Can Tho,VCA
+Da Nang International Airport,16.0439,108.198997,Viêt Nam,Da Nang,DAD
+Noi Bai International Airport,21.221201,105.806999,Viêt Nam,Hanoi (Soc Son),HAN
+Phú Quốc International Airport,10.169783,103.99353,Viêt Nam,Phu Quoc Island,PQC
+Tan Son Nhat International Airport,10.8188,106.652,Viêt Nam,Ho Chi Minh City,SGN
+Mandalay International Airport,21.7021999359131,95.977897644043,Myanmar (Birmanie),Mandalay,MDL
+Nay Pyi Taw International Airport,19.623501,96.200996,Myanmar (Birmanie),Naypyitaw,NYT
+Yangon International Airport,16.9073009491,96.1332015991,Myanmar (Birmanie),Yangon,RGN
+Sultan Hasanuddin International Airport,-5.075539,119.553702,Indonésie,Makassar,UPG
+Denpasar I Gusti Ngurah Rai International Airport,-8.748409,115.167123,Indonésie,"Kuta, Badung",DPS
+Lombok International Airport,-8.759962,116.278169,Indonésie,"Mataram (Pujut, Lombok Tengah)",LOP
+Dortheys Hiyo Eluay International Airport,-2.579627,140.519857,Indonésie,Sentani,DJJ
+Sultan Aji Muhammad Sulaiman Sepinggan International Airport,-1.268342,116.89452,Indonésie,Balikpapan,BPN
+Sam Ratulangi International Airport,1.548591,124.92625,Indonésie,Manado,MDC
+Syamsudin Noor International Airport,-3.440112,114.761209,Indonésie,Banjarbaru,BDJ
+Pattimura International Airport,-3.71026,128.089005,Indonésie,Ambon,AMQ
+Adisutjipto International Airport,-7.78818,110.431999,Indonésie,Yogyakarta,JOG
+Juanda International Airport,-7.37983,112.787003,Indonésie,Surabaya,SUB
+Jenderal Ahmad Yani Airport,-6.970732,110.373244,Indonésie,Semarang,SRG
+Kuching International Airport,1.487364,110.352859,Malaisie,Kuching,KCH
+Kota Kinabalu International Airport,5.932743,116.049324,Malaisie,Kota Kinabalu,BKI
+Brunei International Airport,4.9442,114.928001,Brunei,Bandar Seri Begawan,BWN
+Hang Nadim International Airport,1.12103,104.119003,Indonésie,Batam,BTH
+Halim Perdanakusuma International Airport,-6.267221,106.891733,Indonésie,Jakarta,HLP
+Soekarno-Hatta International Airport,-6.12557,106.655998,Indonésie,Jakarta,CGK
+Kualanamu International Airport,3.637847,98.870566,Indonésie,Beringin,KNO
+Supadio International Airport,-0.152258,109.404493,Indonésie,Pontianak,PNK
+Sultan Iskandar Muda International Airport,5.525087,95.41997,Indonésie,Banda Aceh,BTJ
+Sultan Azlan Shah Airport,4.56733,101.091643,Malaisie,Ipoh,IPH
+Senai International Airport,1.64131,103.669998,Malaisie,Johor Bahru,JHB
+Kuala Lumpur International Airport,2.74558,101.709999,Malaisie,Sepang,KUL
+Langkawi International Airport,6.32973,99.728699,Malaisie,Langkawi,LGK
+Penang International Airport,5.296303,100.276185,Malaisie,Penang,PEN
+Sultan Abdul Aziz Shah International Airport,3.13058,101.549004,Malaisie,Subang,SZB
+Presidente Nicolau Lobato International Airport,-8.546562,125.524507,Timor oriental,Dili,DIL
+Oecusse Route of the Sandalwood International Airport,-9.198419,124.337873,Timor oriental,Oecussi-Ambeno,OEC
+Singapore Changi Airport,1.35019,103.994003,Singapour,Singapore,SIN
+Brisbane International Airport,-27.3841991424561,153.117004394531,Australie,Brisbane,BNE
+Gold Coast Airport,-28.165962,153.506641,Australie,Gold Coast,OOL
+Cairns International Airport,-16.878921,145.74948,Australie,Cairns,CNS
+Broome International Airport,-17.949194,122.2283,Australie,Broome,BME
+Sunshine Coast Airport,-26.593324,153.08319,Australie,Maroochydore,MCY
+Toowoomba Wellcamp Airport,-27.558332,151.793335,Australie,Toowoomba,WTB
+Melbourne Avalon International Airport,-38.040269,144.467196,Australie,Geelong/Melbourne,AVV
+Hobart International Airport,-42.837032,147.513022,Australie,Hobart (Cambridge),HBA
+Melbourne Airport,-37.670732,144.837898,Australie,Melbourne,MEL
+Adelaide International Airport,-34.947512,138.533393,Australie,Adelaide,ADL
+Cocos (Keeling) Islands Airport,-12.192218,96.834103,Îles Cocos,West Island,CCK
+Darwin International Airport / RAAF Darwin,-12.41497,130.88185,Australie,Darwin,DRW
+Port Hedland International Airport,-20.382787,118.629789,Australie,Port Hedland,PHE
+Perth International Airport,-31.940299987793,115.967002868652,Australie,Perth,PER
+Christmas Island International Airport,-10.450387,105.6911,Île Christmas,Flying Fish Cove,XCH
+Sydney Kingsford Smith International Airport,-33.946098,151.177002,Australie,Sydney (Mascot),SYD
+Newcastle Airport,-32.796114,151.835025,Australie,Williamtown,NTL
+Beijing Capital International Airport,40.077349,116.596702,Chine,Beijing,PEK
+Beijing Daxing International Airport,39.501289,116.413967,Chine,Beijing,PKX
+Ordos Ejin Horo International Airport,39.493514,109.8599,Chine,Ordos,DSN
+Datong Yungang International Airport,40.06139,113.480509,Chine,Datong,DAT
+Hohhot Baita International Airport,40.849658,111.824598,Chine,Hohhot,HET
+Hulunbuir Hailar Airport,49.208616,119.822301,Chine,Hailar,HLD
+Baotou Donghe International Airport,40.560001,109.997002,Chine,Baotou,BAV
+Shijiazhuang Zhengding International Airport,38.280701,114.696999,Chine,Shijiazhuang,SJW
+Tianjin Binhai International Airport,39.1244010925,117.346000671,Chine,Tianjin,TSN
+Yuncheng Yanhu International Airport,35.117823,111.034023,Chine,Yuncheng (Yanhu),YCU
+Taiyuan Wusu International Airport,37.746899,112.627998,Chine,Taiyuan,TYN
+Zhangjiajie Hehua International Airport,29.104749,110.442786,Chine,Zhangjiajie (Yongding),DYG
+Guangzhou Baiyun International Airport,23.392401,113.299004,Chine,Guangzhou (Huadu),CAN
+Changsha Huanghua International Airport,28.189199,113.220001,Chine,Changsha (Changsha),CSX
+Guilin Liangjiang International Airport,25.219828,110.039553,Chine,Guilin (Lingui),KWL
+Nanning Wuxu International Airport,22.598071,108.181922,Chine,Nanning (Jiangnan),NNG
+Jieyang Chaoshan International Airport,23.552,116.5033,Chine,Jieyang (Rongcheng),SWA
+Zhuhai Jinwan Airport,22.006399,113.375999,Chine,Zhuhai (Jinwan),ZUH
+Shenzhen Bao'an International Airport,22.639474,113.803262,Chine,Shenzhen,SZX
+Zhanjiang Wuchuan International Airport,21.481667,110.590278,Chine,Zhanjiang,ZHA
+Zhengzhou Xinzheng International Airport,34.526497,113.849165,Chine,Zhengzhou,CGO
+Ezhou Huahu International Airport,30.341178,115.03926,Chine,Ezhou,EHU
+Wuhan Tianhe International Airport,30.774798,114.213723,Chine,Wuhan (Huangpi),WUH
+Luoyang Beijiao Airport,34.7411,112.388,Chine,Luoyang (Laocheng),LYA
+Haikou Meilan International Airport,19.9349,110.459,Chine,Haikou (Meilan),HAK
+Sanya Phoenix International Airport,18.3029,109.412003,Chine,Sanya (Tianya),SYX
+Pyongyang Sunan International Airport,39.224098,125.669998,Corée du Nord,Pyongyang,FNJ
+Dunhuang Mogao International Airport,40.161953,94.812827,Chine,Dunhuang,DNH
+Yinchuan Hedong International Airport,38.322758,106.393214,Chine,Yinchuan,INC
+Jiayuguan International Airport,39.859052,98.339344,Chine,Jiayuguan,JGN
+Lanzhou Zhongchuan International Airport,36.515202,103.620003,Chine,Lanzhou (Yongdeng),LHW
+Xining Caojiabao International Airport,36.52775,102.040215,Chine,Haidong (Huzhu Tu Autonomous County),XNN
+Xi'an Xianyang International Airport,34.447102,108.751999,Chine,Xianyang (Weicheng),XIY
+Ulaanbaatar Chinggis Khaan International Airport,47.646916,106.819833,Mongolie,Ulaanbaatar (Sergelen),UBN
+Xishuangbanna Gasa International Airport,21.974648,100.762224,Chine,Jinghong (Gasa),JHG
+Lijiang Sanyi International Airport,26.677483,100.244944,Chine,Lijiang,LJG
+Kunming Changshui International Airport,25.110313,102.936743,Chine,Kunming,KMG
+Xiamen Gaoqi International Airport,24.543889,118.127454,Chine,Xiamen,XMN
+Nanchang Changbei International Airport,28.864815,115.90271,Chine,Nanchang,KHN
+Fuzhou Changle International Airport,25.929254,119.672524,Chine,Fuzhou (Changle),FOC
+Hangzhou Xiaoshan International Airport,30.23609,120.428865,Chine,Hangzhou,HGH
+Jinan Yaoqiang International Airport,36.857201,117.216003,Chine,Jinan (Licheng),TNA
+Lianyungang Huaguoshan International Airport,34.41406,119.17899,Chine,Lianyungang,LYG
+Ningbo Lishe International Airport,29.8267002105713,121.46199798584,Chine,Ningbo,NGB
+Nanjing Lukou International Airport,31.735032,118.865949,Chine,Nanjing,NKG
+Hefei Xinqiao International Airport,31.98779,116.9769,Chine,Hefei,HFE
+Shanghai Pudong International Airport,31.1434,121.805,Chine,Shanghai (Pudong),PVG
+Qingdao Jiaodong International Airport,36.361953,120.088171,Chine,Qingdao (Jiaozhou),TAO
+Quanzhou Jinjiang International Airport,24.795855,118.588599,Chine,Quanzhou,JJN
+Huai'an Lianshui Airport,33.792712,119.126657,Chine,Huai'an,HIA
+Shanghai Hongqiao International Airport,31.198104,121.33426,Chine,Shanghai (Minhang),SHA
+Huangshan Tunxi International Airport,29.733299,118.255997,Chine,Huangshan,TXN
+Sunan Shuofang International Airport,31.496952,120.43038,Chine,Wuxi,WUX
+Wenzhou Longwan International Airport,27.910572,120.853465,Chine,Wenzhou (Longwan),WNZ
+Yancheng Nanyang International Airport,33.428317,120.20545,Chine,Yancheng (Tinghu),YNZ
+Yantai Penglai International Airport,37.659724,120.978124,Chine,Yantai,YNT
+Yiwu Airport,29.342095,120.03116,Chine,Yiwu/Jinhua,YIW
+Zhoushan Putuoshan International Airport,29.933874,122.362307,Chine,Zhoushan,HSN
+Chongqing Jiangbei International Airport,29.712254,106.651895,Chine,Chongqing,CKG
+Guiyang Longdongbao International Airport,26.541805,106.80402,Chine,Guiyang (Nanming),KWE
+Lhasa Gonggar International Airport,29.298001,90.911951,Chine,Shannan (Gonggar),LXA
+Xigaze Peace Airport / Shigatse Air Base,29.350876,89.299157,Chine,Xigazê (Samzhubzê),RKZ
+Chengdu Tianfu International Airport,30.31252,104.441284,Chine,Chengdu (Jianyang),TFU
+Chengdu Shuangliu International Airport,30.558257,103.945966,Chine,Chengdu (Shuangliu),CTU
+Kashgar Laining International Airport,39.542273,76.02023,Chine,Kashgar,KHG
+Ürümqi Tianshan International Airport,43.913584,87.479372,Chine,Ürümqi,URC
+Changchun Longjia International Airport,43.996201,125.684998,Chine,Changchun,CGQ
+Harbin Taiping International Airport,45.623402,126.25,Chine,Harbin,HRB
+Qiqihar Sanjiazi Airport,47.229969,123.914179,Chine,Qiqihar,NDG
+Dalian Zhoushuizi International Airport,38.965719,121.538477,Chine,Dalian (Ganjingzi),DLC
+Shenyang Taoxian International Airport,41.6398,123.483668,Chine,Shenyang,SHE

@@ -43,6 +43,6 @@ def create_app() -> Flask:
         with db.engine.connect() as connection:
             connection.exec_driver_sql("PRAGMA foreign_keys=ON")
         Base.metadata.create_all(db.engine)
-        seed_database(reset=True, flights_count=30, seed=None)
+        seed_database(flights_count=30, seed=None)
 
     return app
