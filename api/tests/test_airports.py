@@ -4,7 +4,7 @@ from app.seed import seed_database
 
 def test_aeroport_creation(client, flask_app):
     with flask_app.app_context():
-        seed_database(reset=True, flights_count=0)
+        seed_database(flights_count=0)
     payload = {
         "name": "Fresh Airport",
         "city": "FreshCity",

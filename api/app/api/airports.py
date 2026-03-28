@@ -23,6 +23,7 @@ airport_model = ns.model(
         "country": NonEmptyString(required=True, description="Airport country"),
         "longitude": fields.Float(required=True, description="Airport longitude"),
         "latitude": fields.Float(required=True, description="Airport latitude"),
+        "iata": NonEmptyString(required=True, description="Airport iata code"),
     },
 )
 
@@ -89,6 +90,7 @@ class AirportResource(Resource):
         airport.country = payload["country"]
         airport.longitude = payload.get("longitude")
         airport.latitude = payload.get("latitude")
+        airport.iata = payload.get("iata")
 
         db.session.commit()
         return airport

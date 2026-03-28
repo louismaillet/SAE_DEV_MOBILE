@@ -19,6 +19,7 @@ airline_model = ns.model(
     {
         "id": fields.Integer(readonly=True, description="Airline identifier"),
         "name": NonEmptyString(required=True, description="Airline name"),
+        "icao": NonEmptyString(required=True, description="Airline icao"),
     },
 )
 
@@ -86,6 +87,7 @@ class AirlineResource(Resource):
         airline = db.get_or_abort(AirlineModel, airline_id)
         payload = request.json or {}
         airline.name = payload.get("name")
+        airline.icao = payload.get("icao")
         db.session.commit()
         return airline
 
