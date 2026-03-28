@@ -67,8 +67,8 @@ def setup_aeroport(client):
         "name": "Test Airport",
         "city": "TestCity",
         "country": "TestLand",
-        "coordinate_x": 1.23,
-        "coordinate_y": 4.56,
+        "longitude": 1.23,
+        "latitude": 4.56,
     }
     resp = client.post("/airports/", json=payload)
     return resp.get_json()

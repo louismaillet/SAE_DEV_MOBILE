@@ -9,8 +9,8 @@ def test_aeroport_creation(client, flask_app):
         "name": "Fresh Airport",
         "city": "FreshCity",
         "country": "FreshLand",
-        "coordinate_x": 0.0,
-        "coordinate_y": 0.0,
+        "longitude": 0.0,
+        "altitude": 0.0,
     }
     resp = client.post("/airports/", json=payload)
     assert resp.status_code == 201
