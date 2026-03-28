@@ -21,8 +21,9 @@ airport_model = ns.model(
         "name": NonEmptyString(required=True, description="Unique airport name"),
         "city": NonEmptyString(required=True, description="Airport city"),
         "country": NonEmptyString(required=True, description="Airport country"),
-        "coordinate_x": fields.Float(description="Airport coordinate X"),
-        "coordinate_y": fields.Float(description="Airport coordinate Y"),
+        "longitude": fields.Float(required=True, description="Airport longitude"),
+        "latitude": fields.Float(required=True, description="Airport latitude"),
+        "iata": NonEmptyString(required=True, description="Airport iata code"),
     },
 )
 
@@ -87,8 +88,9 @@ class AirportResource(Resource):
         airport.name = payload["name"]
         airport.city = payload["city"]
         airport.country = payload["country"]
-        airport.coordinate_x = payload.get("coordinate_x")
-        airport.coordinate_y = payload.get("coordinate_y")
+        airport.longitude = payload.get("longitude")
+        airport.latitude = payload.get("latitude")
+        airport.iata = payload.get("iata")
 
         db.session.commit()
         return airport
