@@ -55,8 +55,11 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
   void dispose() {
     _debounceTimer?.cancel();
     _pendingSearchCompleter?.complete(const []);
-    if (_searchController.isOpen) {
-      _searchController.closeView(null);
+    try {
+      if (_searchController.isOpen) {
+        _searchController.closeView(null);
+      }
+    } catch (_) {
     }
     _searchController.dispose();
     _isSearchingNotifier.dispose();
@@ -296,7 +299,7 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
         }
 
         final generation = ++_searchGeneration;
-        _isSearchingNotifier.value = true;
+        if (mounted) _isSearchingNotifier.value = true;
         var airports = await _searchAirports(query);
 
         // A newer search was started — discard these stale results
@@ -309,7 +312,7 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
               .toList();
         }
 
-        _isSearchingNotifier.value = false;
+        if (mounted) _isSearchingNotifier.value = false;
 
         if (airports.isEmpty) {
           return [
