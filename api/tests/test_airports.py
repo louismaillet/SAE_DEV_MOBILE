@@ -1,51 +1,120 @@
 import pytest
 from app.seed import seed_database
+from .factories import create_airport_payload
+from .assertions import (
+    assert_created_response,
+    assert_paginated_response,
+    assert_not_found,
+    assert_bad_request,
+    assert_conflict,
+    assert_no_content,
+)
 
 
 def test_aeroport_creation(client, flask_app):
     with flask_app.app_context():
         seed_database(flights_per_route=0)
-    payload = {
-        "name": "Fresh Airport",
-        "city": "FreshCity",
-        "country": "FreshLand",
-        "longitude": 0.0,
-        "altitude": 0.0,
-    }
+    
+    payload = create_airport_payload(
+        name="Fresh Airport",
+        city="FreshCity",
+        country="FreshLand",
+        longitude=0.0,
+        latitude=0.0,
+        iata="FRA",
+    )
     resp = client.post("/airports/", json=payload)
-    assert resp.status_code == 201
-    assert resp.get_json()["name"] == "Fresh Airport"
+    
+    data = assert_created_response(resp)
+    assert data["name"] == "Fresh Airport"
 
 
 def test_aeroport_liste(client, setup_aeroport):
     aid = setup_aeroport["id"]
     resp = client.get("/airports/")
-    assert resp.status_code == 200
-    assert any(item.get("id") == aid for item in resp.get_json()["items"])
+    
+    data = assert_paginated_response(resp)
+    assert any(item.get("id") == aid for item in data["items"])
 
 
 def test_aeroport_detail(client, setup_aeroport):
     aid = setup_aeroport["id"]
     resp = client.get(f"/airports/{aid}")
+    
     assert resp.status_code == 200
+    assert resp.get_json()["id"] == aid
 
 
 def test_aeroport_mise_a_jour(client, setup_aeroport):
     aid = setup_aeroport["id"]
-    payload = setup_aeroport.copy()
+    payload = create_airport_payload(
+        name=setup_aeroport["name"],
+        city=setup_aeroport["city"],
+        country=setup_aeroport["country"],
+        longitude=setup_aeroport["longitude"],
+        latitude=setup_aeroport["latitude"],
+        iata=setup_aeroport["iata"]
+    )
     payload["city"] = "UpdatedCity"
-
+    
     resp = client.put(f"/airports/{aid}", json=payload)
+    data = resp.get_json()
+    
     assert resp.status_code == 200
-    assert resp.get_json()["city"] == "UpdatedCity"
+    assert data["city"] == "UpdatedCity"
 
 
 def test_aeroport_suppression(client, setup_aeroport):
     aid = setup_aeroport["id"]
-    assert client.delete(f"/airports/{aid}").status_code == 204
-    assert client.get(f"/airports/{aid}").status_code == 404
+    
+    resp_del = client.delete(f"/airports/{aid}")
+    assert_no_content(resp_del)
+    
+    resp_get = client.get(f"/airports/{aid}")
+    assert_not_found(resp_get)
 
 
 def test_aeroport_validation_manquante(client):
     resp = client.post("/airports/", json={"name": "Incomplete Airport"})
-    assert resp.status_code == 400
+    assert_bad_request(resp)
+
+
+def test_aeroport_detail_inexistant(client):
+    resp = client.get("/airports/99999")
+    assert_not_found(resp)
+
+
+def test_aeroport_update_nom_unique(client, setup_aeroport):
+    aid = setup_aeroport["id"]
+    
+    payload2 = create_airport_payload(
+        name="Another",
+        city="City2",
+        country="Country2",
+        iata="ANA",
+    )
+    resp = client.post("/airports/", json=payload2)
+    aid2 = resp.get_json()["id"]
+    
+    payload_update = create_airport_payload(
+        name=setup_aeroport["name"],
+        city=setup_aeroport["city"],
+        country=setup_aeroport["country"],
+        longitude=setup_aeroport["longitude"],
+        latitude=setup_aeroport["latitude"],
+        iata="ANA"
+    )
+    
+    resp = client.put(f"/airports/{aid2}", json=payload_update)
+    assert resp.status_code in [400, 409]
+
+
+def test_recherche_aeroport_par_nom(client, setup_aeroport):
+    resp = client.get(f"/airports/?search={setup_aeroport['name'][:3]}")
+    data = assert_paginated_response(resp)
+    assert any(item["name"] == setup_aeroport["name"] for item in data["items"])
+
+
+def test_recherche_aeroport_vide(client):
+    resp = client.get("/airports/?search=")
+    assert_paginated_response(resp)

@@ -1,40 +1,94 @@
 import pytest
 from app.seed import seed_database
+from .factories import create_airline_payload
+from .assertions import (
+    assert_created_response,
+    assert_paginated_response,
+    assert_not_found,
+    assert_bad_request,
+    assert_conflict,
+    assert_no_content,
+)
 
 
 def test_compagnie_creation(client, flask_app):
     with flask_app.app_context():
         seed_database(flights_per_route=0)
-    resp = client.post("/airlines/", json={"name": "NewAir", "icao": "NAI"})
-    assert resp.status_code == 201
-    assert resp.get_json()["name"] == "NewAir"
+    
+    payload = create_airline_payload(name="NewAir", icao="NAI")
+    resp = client.post("/airlines/", json=payload)
+    
+    data = assert_created_response(resp)
+    assert data["name"] == "NewAir"
+    assert data["icao"] == "NAI"
 
 
 def test_compagnie_liste(client, setup_compagnie):
     resp = client.get("/airlines/")
-    assert resp.status_code == 200
-    assert any(item.get("name") == "MyAir" for item in resp.get_json()["items"])
+    data = assert_paginated_response(resp)
+    assert any(item.get("name") == "MyAir" for item in data["items"])
 
 
 def test_compagnie_detail(client, setup_compagnie):
     aid = setup_compagnie["id"]
     resp = client.get(f"/airlines/{aid}")
+    
+    data = resp.get_json()
     assert resp.status_code == 200
+    assert data["id"] == aid
 
 
 def test_compagnie_mise_a_jour(client, setup_compagnie):
     aid = setup_compagnie["id"]
-    resp = client.put(f"/airlines/{aid}", json={"name": "MyAir_Updated", "icao": "NAI"})
+    payload = create_airline_payload(name="MyAir_Updated", icao="MUA")
+    
+    resp = client.put(f"/airlines/{aid}", json=payload)
+    data = resp.get_json()
+    
     assert resp.status_code == 200
-    assert resp.get_json()["name"] == "MyAir_Updated"
+    assert data["name"] == "MyAir_Updated"
 
 
 def test_compagnie_suppression(client, setup_compagnie):
     aid = setup_compagnie["id"]
-    assert client.delete(f"/airlines/{aid}").status_code == 204
-    assert client.get(f"/airlines/{aid}").status_code == 404
+    
+    resp_del = client.delete(f"/airlines/{aid}")
+    assert_no_content(resp_del)
+    
+    resp_get = client.get(f"/airlines/{aid}")
+    assert_not_found(resp_get)
 
 
 def test_compagnie_validation_manquante(client):
     resp = client.post("/airlines/", json={})
-    assert resp.status_code == 400
+    assert_bad_request(resp)
+
+
+def test_compagnie_detail_inexistant(client):
+    resp = client.get("/airlines/99999")
+    assert_not_found(resp)
+
+
+def test_compagnie_update_icao_unique(client, setup_compagnie):
+    aid = setup_compagnie["id"]
+    
+    resp2 = client.post("/airlines/", json=create_airline_payload("Another", "AAA"))
+    aid2 = resp2.get_json()["id"]
+    
+    resp = client.put(f"/airlines/{aid2}", json={
+        "name": "Another",
+        "icao": setup_compagnie["icao"]
+    })
+    assert resp.status_code in [400, 409]
+
+
+def test_recherche_compagnie_par_nom(client, setup_compagnie):
+    resp = client.get(f"/airlines/?search={setup_compagnie['name'][:2]}")
+    data = assert_paginated_response(resp)
+    assert any(item["name"] == setup_compagnie["name"] for item in data["items"])
+
+
+def test_recherche_compagnie_par_icao(client, setup_compagnie):
+    resp = client.get(f"/airlines/?search={setup_compagnie['icao']}")
+    data = assert_paginated_response(resp)
+    assert any(item["icao"] == setup_compagnie["icao"] for item in data["items"])

@@ -251,6 +251,7 @@ class FlightSearchResource(Resource):
         departure_airport_id = request.args.get("departure_airport_id", type=int)
         arrival_airport_id = request.args.get("arrival_airport_id", type=int)
         max_stops = request.args.get("max_stops", default=3, type=int)
+        departure_date_raw = request.args.get("departure_date")
         airline_id = request.args.get("airline_id", type=int)
 
         if departure_airport_id is None:
@@ -258,7 +259,9 @@ class FlightSearchResource(Resource):
         if arrival_airport_id is None:
             raise BadRequest("'arrival_airport_id' query parameter is required")
         if departure_airport_id == arrival_airport_id:
-            raise BadRequest("'departure_airport_id' and 'arrival_airport_id' must be different")
+            raise BadRequest(
+                "'departure_airport_id' and 'arrival_airport_id' must be different"
+            )
 
         if db.session.get(AirportModel, departure_airport_id) is None:
             raise BadRequest("Unknown 'departure_airport_id'")
@@ -308,7 +311,6 @@ class FlightResource(Resource):
 
         for field in ["airline_id", "number", "departure_at", "departure_airport_id", "departure_terminal", "arrival_airport_id", "arrival_terminal", "scheduled_arrival_at"]:
             setattr(flight, field, payload[field])
-
         db.session.commit()
         db.session.refresh(flight)
         return flight
