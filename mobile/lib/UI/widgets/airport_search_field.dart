@@ -55,12 +55,6 @@ class _AirportSearchFieldState extends State<AirportSearchField> {
   void dispose() {
     _debounceTimer?.cancel();
     _pendingSearchCompleter?.complete(const []);
-    try {
-      if (_searchController.isOpen) {
-        _searchController.closeView(null);
-      }
-    } catch (_) {
-    }
     _searchController.dispose();
     _isSearchingNotifier.dispose();
     super.dispose();
