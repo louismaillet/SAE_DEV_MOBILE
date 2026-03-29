@@ -27,7 +27,7 @@ def client():
 @pytest.fixture
 def setup_db():
     with app.app_context():
-        seed_database(flights_count=0, seed=42)
+        seed_database(flights_per_route=0, seed=42)
         airline = db.session.query(AirlineModel).first()
         airports = db.session.query(AirportModel).limit(2).all()
     return airline, airports
@@ -36,7 +36,9 @@ def setup_db():
 @pytest.fixture
 def setup_vol(client, setup_db):
     airline, airports = setup_db
-    departure_dt = (datetime.now(timezone.utc) + timedelta(days=1)).replace(microsecond=0)
+    departure_dt = (datetime.now(timezone.utc) + timedelta(days=1)).replace(
+        microsecond=0
+    )
     payload = {
         "airline_id": airline.id,
         "number": "TST100",
@@ -54,7 +56,7 @@ def setup_vol(client, setup_db):
 @pytest.fixture
 def setup_compagnie(client):
     with app.app_context():
-        seed_database(flights_count=0, seed=20)
+        seed_database(flights_per_route=0, seed=20)
     resp = client.post("/airlines/", json={"name": "MyAir"})
     return resp.get_json()
 
@@ -62,7 +64,7 @@ def setup_compagnie(client):
 @pytest.fixture
 def setup_aeroport(client):
     with app.app_context():
-        seed_database(flights_count=0, seed=21)
+        seed_database(flights_per_route=0, seed=21)
     payload = {
         "name": "Test Airport",
         "city": "TestCity",

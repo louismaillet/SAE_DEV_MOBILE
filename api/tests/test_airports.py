@@ -4,7 +4,7 @@ from app.seed import seed_database
 
 def test_aeroport_creation(client, flask_app):
     with flask_app.app_context():
-        seed_database(flights_count=0)
+        seed_database(flights_per_route=0)
     payload = {
         "name": "Fresh Airport",
         "city": "FreshCity",
@@ -34,7 +34,7 @@ def test_aeroport_mise_a_jour(client, setup_aeroport):
     aid = setup_aeroport["id"]
     payload = setup_aeroport.copy()
     payload["city"] = "UpdatedCity"
-    
+
     resp = client.put(f"/airports/{aid}", json=payload)
     assert resp.status_code == 200
     assert resp.get_json()["city"] == "UpdatedCity"

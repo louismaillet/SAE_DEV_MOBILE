@@ -4,7 +4,7 @@ from app.seed import seed_database
 
 def test_compagnie_creation(client, flask_app):
     with flask_app.app_context():
-        seed_database(flights_count=0)
+        seed_database(flights_per_route=0)
     resp = client.post("/airlines/", json={"name": "NewAir", "icao": "NAI"})
     assert resp.status_code == 201
     assert resp.get_json()["name"] == "NewAir"
