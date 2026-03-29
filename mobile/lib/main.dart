@@ -6,7 +6,7 @@ import 'package:sae_dev_mobile/UI/bookmarks.dart';
 import 'package:sae_dev_mobile/UI/home_page.dart';
 import 'package:sae_dev_mobile/UI/mytheme.dart';
 import 'package:sae_dev_mobile/UI/dashboard.dart';
-import 'package:sae_dev_mobile/UI/airportsMap.dart';
+import 'package:sae_dev_mobile/UI/airports_map.dart';
 import 'package:sae_dev_mobile/UI/itinerary_detail.dart';
 import 'package:sae_dev_mobile/UI/settings.dart';
 import 'package:sae_dev_mobile/viewmodel/bookmark_view_model.dart';
