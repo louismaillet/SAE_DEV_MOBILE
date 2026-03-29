@@ -31,15 +31,21 @@ void main() {
       // TODO
     });
 
-    // Airport coordinate X
-    // num coordinateX
-    test('to test the property `coordinateX`', () async {
+    // Airport longitude
+    // num longitude
+    test('to test the property `longitude`', () async {
       // TODO
     });
 
-    // Airport coordinate Y
-    // num coordinateY
-    test('to test the property `coordinateY`', () async {
+    // Airport latitude
+    // num latitude
+    test('to test the property `latitude`', () async {
+      // TODO
+    });
+
+    // Airport iata code
+    // String iata
+    test('to test the property `iata`', () async {
       // TODO
     });
 

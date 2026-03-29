@@ -19,5 +19,11 @@ void main() {
       // TODO
     });
 
+    // Airline icao
+    // String icao
+    test('to test the property `icao`', () async {
+      // TODO
+    });
+
   });
 }

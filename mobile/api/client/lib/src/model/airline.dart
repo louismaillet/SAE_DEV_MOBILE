@@ -13,6 +13,7 @@ part 'airline.g.dart';
 /// Properties:
 /// * [id] - Airline identifier
 /// * [name] - Airline name
+/// * [icao] - Airline icao
 @BuiltValue()
 abstract class Airline implements Built<Airline, AirlineBuilder> {
   /// Airline identifier
@@ -22,6 +23,10 @@ abstract class Airline implements Built<Airline, AirlineBuilder> {
   /// Airline name
   @BuiltValueField(wireName: r'name')
   String get name;
+
+  /// Airline icao
+  @BuiltValueField(wireName: r'icao')
+  String get icao;
 
   Airline._();
 
@@ -56,6 +61,11 @@ class _$AirlineSerializer implements PrimitiveSerializer<Airline> {
     yield r'name';
     yield serializers.serialize(
       object.name,
+      specifiedType: const FullType(String),
+    );
+    yield r'icao';
+    yield serializers.serialize(
+      object.icao,
       specifiedType: const FullType(String),
     );
   }
@@ -94,6 +104,13 @@ class _$AirlineSerializer implements PrimitiveSerializer<Airline> {
             specifiedType: const FullType(String),
           ) as String;
           result.name = valueDes;
+          break;
+        case r'icao':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.icao = valueDes;
           break;
         default:
           unhandled.add(key);

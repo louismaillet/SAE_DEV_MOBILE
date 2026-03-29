@@ -15,8 +15,9 @@ part 'airport.g.dart';
 /// * [name] - Unique airport name
 /// * [city] - Airport city
 /// * [country] - Airport country
-/// * [coordinateX] - Airport coordinate X
-/// * [coordinateY] - Airport coordinate Y
+/// * [longitude] - Airport longitude
+/// * [latitude] - Airport latitude
+/// * [iata] - Airport iata code
 @BuiltValue()
 abstract class Airport implements Built<Airport, AirportBuilder> {
   /// Airport identifier
@@ -35,13 +36,17 @@ abstract class Airport implements Built<Airport, AirportBuilder> {
   @BuiltValueField(wireName: r'country')
   String get country;
 
-  /// Airport coordinate X
-  @BuiltValueField(wireName: r'coordinate_x')
-  num? get coordinateX;
+  /// Airport longitude
+  @BuiltValueField(wireName: r'longitude')
+  num get longitude;
 
-  /// Airport coordinate Y
-  @BuiltValueField(wireName: r'coordinate_y')
-  num? get coordinateY;
+  /// Airport latitude
+  @BuiltValueField(wireName: r'latitude')
+  num get latitude;
+
+  /// Airport iata code
+  @BuiltValueField(wireName: r'iata')
+  String get iata;
 
   Airport._();
 
@@ -88,20 +93,21 @@ class _$AirportSerializer implements PrimitiveSerializer<Airport> {
       object.country,
       specifiedType: const FullType(String),
     );
-    if (object.coordinateX != null) {
-      yield r'coordinate_x';
-      yield serializers.serialize(
-        object.coordinateX,
-        specifiedType: const FullType(num),
-      );
-    }
-    if (object.coordinateY != null) {
-      yield r'coordinate_y';
-      yield serializers.serialize(
-        object.coordinateY,
-        specifiedType: const FullType(num),
-      );
-    }
+    yield r'longitude';
+    yield serializers.serialize(
+      object.longitude,
+      specifiedType: const FullType(num),
+    );
+    yield r'latitude';
+    yield serializers.serialize(
+      object.latitude,
+      specifiedType: const FullType(num),
+    );
+    yield r'iata';
+    yield serializers.serialize(
+      object.iata,
+      specifiedType: const FullType(String),
+    );
   }
 
   @override
@@ -153,19 +159,26 @@ class _$AirportSerializer implements PrimitiveSerializer<Airport> {
           ) as String;
           result.country = valueDes;
           break;
-        case r'coordinate_x':
+        case r'longitude':
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(num),
           ) as num;
-          result.coordinateX = valueDes;
+          result.longitude = valueDes;
           break;
-        case r'coordinate_y':
+        case r'latitude':
           final valueDes = serializers.deserialize(
             value,
             specifiedType: const FullType(num),
           ) as num;
-          result.coordinateY = valueDes;
+          result.latitude = valueDes;
+          break;
+        case r'iata':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.iata = valueDes;
           break;
         default:
           unhandled.add(key);

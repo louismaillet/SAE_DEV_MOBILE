@@ -12,8 +12,9 @@ Name | Type | Description | Notes
 **name** | **String** | Unique airport name | 
 **city** | **String** | Airport city | 
 **country** | **String** | Airport country | 
-**coordinateX** | **num** | Airport coordinate X | [optional] 
-**coordinateY** | **num** | Airport coordinate Y | [optional] 
+**longitude** | **num** | Airport longitude | 
+**latitude** | **num** | Airport latitude | 
+**iata** | **String** | Airport iata code | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
