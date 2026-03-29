@@ -160,8 +160,8 @@ class _AirportsMapState extends State<AirportsMap>
 
     if (moveMap) {
       final targetCenter = LatLng(
-        airport.coordinateX?.toDouble() ?? 0.0,
-        airport.coordinateY?.toDouble() ?? 0.0,
+        airport.latitude.toDouble(),
+        airport.longitude.toDouble(),
       );
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -272,8 +272,8 @@ class _AirportsMapState extends State<AirportsMap>
                     final isSelected = airport.id == _selectedAirport?.id;
                     return Marker(
                       point: LatLng(
-                        airport.coordinateX?.toDouble() ?? 0.0,
-                        airport.coordinateY?.toDouble() ?? 0.0,
+                        airport.latitude.toDouble(),
+                        airport.longitude.toDouble(),
                       ),
                       width: isSelected ? 80 : 50,
                       height: isSelected ? 80 : 50,

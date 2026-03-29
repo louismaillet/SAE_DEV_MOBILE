@@ -1,6 +1,9 @@
 import 'dart:math' as math;
+import 'dart:io' show Platform;
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
@@ -184,33 +187,83 @@ class _SummaryCard extends StatelessWidget {
 // Route map – arcs between airports
 // ---------------------------------------------------------------------------
 
-class _RouteMap extends StatelessWidget {
+class _RouteMap extends StatefulWidget {
   final List<Flight> flights;
   const _RouteMap({required this.flights});
 
+  @override
+  State<_RouteMap> createState() => _RouteMapState();
+}
+
+class _RouteMapState extends State<_RouteMap> {
+  List<_Waypoint>? _waypoints;
+
+  String get _baseUrl {
+    if (kIsWeb) return 'http://localhost:5000';
+    if (Platform.isAndroid) return 'http://10.0.2.2:5000';
+    return 'http://localhost:5000';
+  }
+
+  late final AirportsApi _airportsApi = MyApiClient(
+    dio: Dio(BaseOptions(baseUrl: _baseUrl)),
+  ).getAirportsApi();
+
+  @override
+  void initState() {
+    super.initState();
+    _loadWaypoints();
+  }
+
+  @override
+  void didUpdateWidget(covariant _RouteMap oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.flights != widget.flights) {
+      _loadWaypoints();
+    }
+  }
+
+  Future<void> _loadWaypoints() async {
+    final waypoints = await _resolveWaypoints();
+    if (!mounted) return;
+    setState(() => _waypoints = waypoints);
+  }
+
   /// Collect ordered [LatLng] waypoints from flights that carry airport coords.
-  List<_Waypoint> _waypoints() {
+  Future<List<_Waypoint>> _resolveWaypoints() async {
+    final airportById = <int, Airport>{};
+
+    Future<Airport?> getAirport(int id) async {
+      if (airportById.containsKey(id)) return airportById[id];
+      try {
+        final response = await _airportsApi.getAirportResource(airportId: id);
+        final airport = response.data;
+        if (airport != null) {
+          airportById[id] = airport;
+        }
+        return airport;
+      } catch (_) {
+        return null;
+      }
+    }
+
     final waypoints = <_Waypoint>[];
-    for (final f in flights) {
-      final dep = f.departureAirport;
-      if (dep != null && dep.coordinateX != null && dep.coordinateY != null) {
-        final pos = LatLng(
-          dep.coordinateX!.toDouble(),
-          dep.coordinateY!.toDouble(),
-        );
+    for (final f in widget.flights) {
+      final dep = f.departureAirport ?? await getAirport(f.departureAirportId);
+      if (dep != null) {
+        final pos = LatLng(dep.latitude.toDouble(), dep.longitude.toDouble());
         if (waypoints.isEmpty || waypoints.last.position != pos) {
           waypoints.add(_Waypoint(pos, dep.name));
         }
       }
     }
     // Append the last arrival
-    if (flights.isNotEmpty) {
-      final arr = flights.last.arrivalAirport;
-      if (arr != null && arr.coordinateX != null && arr.coordinateY != null) {
-        final pos = LatLng(
-          arr.coordinateX!.toDouble(),
-          arr.coordinateY!.toDouble(),
-        );
+    if (widget.flights.isNotEmpty) {
+      final lastFlight = widget.flights.last;
+      final arr =
+          lastFlight.arrivalAirport ??
+          await getAirport(lastFlight.arrivalAirportId);
+      if (arr != null) {
+        final pos = LatLng(arr.latitude.toDouble(), arr.longitude.toDouble());
         if (waypoints.isEmpty || waypoints.last.position != pos) {
           waypoints.add(_Waypoint(pos, arr.name));
         }
@@ -285,7 +338,15 @@ class _RouteMap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final waypoints = _waypoints();
+    final waypoints = _waypoints;
+    if (waypoints == null) {
+      return const Card.outlined(
+        child: SizedBox(
+          height: 220,
+          child: Center(child: CircularProgressIndicator()),
+        ),
+      );
+    }
     if (waypoints.length < 2) return const SizedBox.shrink();
 
     final colorScheme = Theme.of(context).colorScheme;
