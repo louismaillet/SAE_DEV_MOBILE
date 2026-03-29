@@ -57,7 +57,7 @@ def setup_vol(client, setup_db):
 def setup_compagnie(client):
     with app.app_context():
         seed_database(flights_per_route=0, seed=20)
-    resp = client.post("/airlines/", json={"name": "MyAir"})
+    resp = client.post("/airlines/", json={"name": "MyAir", "icao": "MYA"})
     return resp.get_json()
 
 
