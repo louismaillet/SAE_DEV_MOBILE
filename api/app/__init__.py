@@ -39,9 +39,6 @@ def create_app() -> Flask:
 
     with app.app_context():
         event.listen(db.engine, "connect", _enable_sqlite_foreign_keys)
-        with db.engine.connect() as connection:
-            connection.exec_driver_sql("PRAGMA foreign_keys=ON")
         Base.metadata.create_all(db.engine)
-        seed_database(reset=True, flights_count=30, seed=None)
 
     return app

@@ -29,16 +29,18 @@ class AirportModel(Base):
     name: Mapped[str] = mapped_column(String(180), nullable=False, unique=True)
     city: Mapped[str] = mapped_column(String(120), nullable=False)
     country: Mapped[str] = mapped_column(String(120), nullable=False)
-    coordinate_x: Mapped[float]
-    coordinate_y: Mapped[float]
+    coordinate_x: Mapped[float] = mapped_column(Float)
+    coordinate_y: Mapped[float] = mapped_column(Float)
 
     departing_flights: Mapped[list[FlightModel]] = relationship(
         foreign_keys="FlightModel.departure_airport_id",
         back_populates="departure_airport",
+        passive_deletes=True,
     )
     arriving_flights: Mapped[list[FlightModel]] = relationship(
         foreign_keys="FlightModel.arrival_airport_id",
         back_populates="arrival_airport",
+        passive_deletes=True,
     )
 
 
@@ -53,13 +55,13 @@ class FlightModel(Base):
     departure_at: Mapped[datetime] = mapped_column(DateTime, primary_key=True)
 
     departure_airport_id: Mapped[int] = mapped_column(
-        ForeignKey("airport.id"),
+        ForeignKey("airport.id", ondelete="CASCADE"),
         nullable=False,
     )
     departure_terminal: Mapped[str] = mapped_column(String(20), nullable=False)
 
     arrival_airport_id: Mapped[int] = mapped_column(
-        ForeignKey("airport.id"),
+        ForeignKey("airport.id", ondelete="CASCADE"),
         nullable=False,
     )
     arrival_terminal: Mapped[str] = mapped_column(String(20), nullable=False)

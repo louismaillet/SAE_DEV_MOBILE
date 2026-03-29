@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 from random import Random
 import click
+
 from app.extensions import db
 from app.models import AirlineModel, AirportModel, FlightModel
 
@@ -8,7 +9,7 @@ AIRLINE_CANDIDATES = [
     "Air France", "Lufthansa", "Ryanair", "EasyJet", 
     "KLM", "Iberia", "British Airways", "ITA Airways"
 ]
-
+print("SEED START")
 AIRPORT_CANDIDATES = [
     {"name": "Paris Charles de Gaulle", "city": "Paris", "country": "France", "coordinate_x": 49.0097, "coordinate_y": 2.5479},
     {"name": "Lyon Saint-Exupery", "city": "Lyon", "country": "France", "coordinate_x": 45.7256, "coordinate_y": 5.0811},
@@ -62,19 +63,27 @@ def seed_database(*, reset=False, flights_count=30, seed=None):
         # Création des compagnies
         airline_objs = {}
         for name in selected_airlines:
-            airline = AirlineModel(name=name)
-            session.add(airline)
-            session.flush()
+            existing = session.query(AirlineModel).filter_by(name=name).one_or_none()
+            if existing is not None:
+                airline = existing
+            else:
+                airline = AirlineModel(name=name)
+                session.add(airline)
+                session.flush()
             airline_objs[name] = airline
 
         # Création des aéroports
         airport_objs = {}
         for p in selected_airports:
-            airport = AirportModel(
-                name=p["name"], city=p["city"], country=p["country"], coordinate_x=p["coordinate_x"], coordinate_y=p["coordinate_y"]
-            )
-            session.add(airport)
-            session.flush()
+            existing = session.query(AirportModel).filter_by(name=p["name"]).one_or_none()
+            if existing is not None:
+                airport = existing
+            else:
+                airport = AirportModel(
+                    name=p["name"], city=p["city"], country=p["country"], coordinate_x=p["coordinate_x"], coordinate_y=p["coordinate_y"]
+                )
+                session.add(airport)
+                session.flush()
             airport_objs[p["name"]] = airport
 
         # Création des vols
