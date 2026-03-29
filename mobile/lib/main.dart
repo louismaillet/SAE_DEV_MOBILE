@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sae_dev_mobile/UI/bookmarks.dart';
 import 'package:sae_dev_mobile/UI/home_page.dart';
 import 'package:sae_dev_mobile/UI/mytheme.dart';
-import 'package:sae_dev_mobile/UI/dashboard.dart';
+import 'package:sae_dev_mobile/UI/search_page.dart';
 import 'package:sae_dev_mobile/UI/airports_map.dart';
 import 'package:sae_dev_mobile/UI/itinerary_detail.dart';
 import 'package:sae_dev_mobile/UI/settings.dart';
@@ -27,7 +27,7 @@ final GoRouter _router = GoRouter(
           builder: (context, state) {
             final extra = state.extra;
             if (extra is Map<String, dynamic>) {
-              return Dashboard(
+              return SearchPage(
                 initialDeparture: extra['departure'] as Airport?,
                 initialArrival: extra['arrival'] as Airport?,
                 initialDate: extra['date'] as DateTime?,
@@ -35,7 +35,7 @@ final GoRouter _router = GoRouter(
                 initialMaxStops: extra['maxStops'] as int?,
               );
             }
-            return const Dashboard();
+            return const SearchPage();
           },
         ),
         GoRoute(path: '/map', builder: (context, state) => const AirportsMap()),

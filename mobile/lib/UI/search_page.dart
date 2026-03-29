@@ -9,14 +9,14 @@ import '../viewmodel/recent_search_view_model.dart';
 import 'widgets/flight_search_panel.dart';
 import 'widgets/itinerary_card.dart';
 
-class Dashboard extends StatefulWidget {
+class SearchPage extends StatefulWidget {
   final Airport? initialDeparture;
   final Airport? initialArrival;
   final DateTime? initialDate;
   final String? initialArrivalCity;
   final int? initialMaxStops;
 
-  const Dashboard({
+  const SearchPage({
     super.key,
     this.initialDeparture,
     this.initialArrival,
@@ -26,10 +26,10 @@ class Dashboard extends StatefulWidget {
   });
 
   @override
-  State<Dashboard> createState() => _DashboardState();
+  State<SearchPage> createState() => _SearchPageState();
 }
 
-class _DashboardState extends State<Dashboard> {
+class _SearchPageState extends State<SearchPage> {
   final _api = MyApiClient(
     dio: Dio(BaseOptions(baseUrl: 'http://localhost:5000')),
   );
