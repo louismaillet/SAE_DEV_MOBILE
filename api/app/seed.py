@@ -45,14 +45,29 @@ def _load_airports():
     return airports
 
 
+def _load_routes():
+    """Load routes from CSV."""
+    routes = []
+    with open(os.path.join(DATA_DIR, "routes.csv"), newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            routes.append(
+                {
+                    "airline_icao": row["airline_icao"].strip(),
+                    "src_iata": row["src_airport_iata"].strip(),
+                    "dst_iata": row["dst_airport_iata"].strip(),
+                }
+            )
+    return routes
+
+
 def _generate_terminals(iata, rng):
     """Generate 2-4 terminal names for an airport based on its IATA code."""
     count = rng.randint(2, 4)
     return [f"{iata}{i}" for i in range(1, count + 1)]
 
 
-def seed_database(*, flights_count=30, seed=None):
-    rng = Random(seed)
+def seed_database(*, flights_per_route=3, days=3, seed=None):
+    rng = Random(42 if seed is None else seed)
     session = db.session
 
     try:
@@ -62,18 +77,19 @@ def seed_database(*, flights_count=30, seed=None):
 
         all_airlines = _load_airlines()
         all_airports = _load_airports()
+        all_routes = _load_routes()
 
         # Création des compagnies
-        airline_objs = {}
+        airline_objs_by_icao = {}
         for a in all_airlines:
             airline = AirlineModel(name=a["name"], icao=a["icao"])
             session.add(airline)
             session.flush()
-            airline_objs[a["name"]] = airline
+            airline_objs_by_icao[a["icao"]] = airline
 
         # Création des aéroports
-        airport_objs = {}
-        terminals_by_airport = {}
+        airport_objs_by_iata = {}
+        terminals_by_iata = {}
         for p in all_airports:
             airport = AirportModel(
                 name=p["name"],
@@ -85,36 +101,56 @@ def seed_database(*, flights_count=30, seed=None):
             )
             session.add(airport)
             session.flush()
-            airport_objs[p["name"]] = airport
-            terminals_by_airport[p["name"]] = _generate_terminals(p["iata"], rng)
+            airport_objs_by_iata[p["iata"]] = airport
+            terminals_by_iata[p["iata"]] = _generate_terminals(p["iata"], rng)
 
-        # Création des vols
-        airport_names = list(airport_objs.keys())
-        airline_names = list(airline_objs.keys())
+        # Filter routes to those whose airline and airports exist in DB
+        valid_routes = [
+            r
+            for r in all_routes
+            if r["airline_icao"] in airline_objs_by_icao
+            and r["src_iata"] in airport_objs_by_iata
+            and r["dst_iata"] in airport_objs_by_iata
+        ]
+
+        if not valid_routes:
+            session.commit()
+            return
+
+        # Création des vols: N flights per route, spread over the given number of days
+        airline_flight_counters = {}
         base_time = datetime.now().replace(
             minute=0, second=0, microsecond=0
         ) + timedelta(days=1)
+        total_hours = days * 24
 
-        for i in range(flights_count):
-            airline_name = rng.choice(airline_names)
-            dep_name, arr_name = rng.sample(airport_names, k=2)
+        for route in valid_routes:
+            airline = airline_objs_by_icao[route["airline_icao"]]
+            src_iata = route["src_iata"]
+            dst_iata = route["dst_iata"]
 
-            dep_time = base_time + timedelta(
-                hours=rng.randint(0, 72), minutes=rng.choice([0, 15, 30, 45])
-            )
+            for _ in range(flights_per_route):
+                dep_time = base_time + timedelta(
+                    hours=rng.randint(0, total_hours),
+                    minutes=rng.choice([0, 15, 30, 45]),
+                )
 
-            airline = airline_objs[airline_name]
-            flight = FlightModel(
-                airline_id=airline.id,
-                number=f"{airline.icao}{rng.randint(100, 9999)}",
-                departure_at=dep_time,
-                departure_airport_id=airport_objs[dep_name].id,
-                departure_terminal=rng.choice(terminals_by_airport[dep_name]),
-                arrival_airport_id=airport_objs[arr_name].id,
-                arrival_terminal=rng.choice(terminals_by_airport[arr_name]),
-                scheduled_arrival_at=dep_time + timedelta(minutes=rng.randint(60, 240)),
-            )
-            session.add(flight)
+                counter = airline_flight_counters.get(airline.icao, 0) + 1
+                airline_flight_counters[airline.icao] = counter
+                number = f"{airline.icao}{counter:07d}"
+
+                flight = FlightModel(
+                    airline_id=airline.id,
+                    number=number,
+                    departure_at=dep_time,
+                    departure_airport_id=airport_objs_by_iata[src_iata].id,
+                    departure_terminal=rng.choice(terminals_by_iata[src_iata]),
+                    arrival_airport_id=airport_objs_by_iata[dst_iata].id,
+                    arrival_terminal=rng.choice(terminals_by_iata[dst_iata]),
+                    scheduled_arrival_at=dep_time
+                    + timedelta(minutes=rng.randint(60, 240)),
+                )
+                session.add(flight)
 
         session.commit()
     except Exception:
@@ -124,7 +160,15 @@ def seed_database(*, flights_count=30, seed=None):
 
 def register_seed_command(app):
     @app.cli.command("seed")
-    @click.option("--flights", default=200, type=int)
-    def seed_command(flights):
-        seed_database(flights_count=flights)
+    @click.option(
+        "--flights-per-route",
+        default=3,
+        type=int,
+        help="Number of flights to generate per route.",
+    )
+    @click.option(
+        "--days", default=3, type=int, help="Number of days to spread flights over."
+    )
+    def seed_command(flights_per_route, days):
+        seed_database(flights_per_route=flights_per_route, days=days)
         click.echo("Database seeded.")
