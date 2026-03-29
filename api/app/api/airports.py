@@ -83,15 +83,9 @@ class AirportResource(Resource):
     @ns.expect(airport_model, validate=True)
     @ns.marshal_with(airport_model)
     def put(self, airport_id: int):
-        payload = request.json
         airport = db.get_or_abort(AirportModel, airport_id)
-        airport.name = payload["name"]
-        airport.city = payload["city"]
-        airport.country = payload["country"]
-        airport.longitude = payload.get("longitude")
-        airport.latitude = payload.get("latitude")
-        airport.iata = payload.get("iata")
-
+        for field in ["name", "city", "country", "longitude", "latitude", "iata"]: # https://www.programiz.com/python-programming/methods/built-in/setattr
+            setattr(airport, field, request.json[field])
         db.session.commit()
         return airport
 
