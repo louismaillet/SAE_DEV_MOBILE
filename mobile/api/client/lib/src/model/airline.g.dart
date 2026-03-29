@@ -11,11 +11,13 @@ class _$Airline extends Airline {
   final int? id;
   @override
   final String name;
+  @override
+  final String icao;
 
   factory _$Airline([void Function(AirlineBuilder)? updates]) =>
       (AirlineBuilder()..update(updates))._build();
 
-  _$Airline._({this.id, required this.name}) : super._();
+  _$Airline._({this.id, required this.name, required this.icao}) : super._();
   @override
   Airline rebuild(void Function(AirlineBuilder) updates) =>
       (toBuilder()..update(updates)).build();
@@ -26,7 +28,10 @@ class _$Airline extends Airline {
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
-    return other is Airline && id == other.id && name == other.name;
+    return other is Airline &&
+        id == other.id &&
+        name == other.name &&
+        icao == other.icao;
   }
 
   @override
@@ -34,6 +39,7 @@ class _$Airline extends Airline {
     var _$hash = 0;
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
+    _$hash = $jc(_$hash, icao.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -42,7 +48,8 @@ class _$Airline extends Airline {
   String toString() {
     return (newBuiltValueToStringHelper(r'Airline')
           ..add('id', id)
-          ..add('name', name))
+          ..add('name', name)
+          ..add('icao', icao))
         .toString();
   }
 }
@@ -58,6 +65,10 @@ class AirlineBuilder implements Builder<Airline, AirlineBuilder> {
   String? get name => _$this._name;
   set name(String? name) => _$this._name = name;
 
+  String? _icao;
+  String? get icao => _$this._icao;
+  set icao(String? icao) => _$this._icao = icao;
+
   AirlineBuilder() {
     Airline._defaults(this);
   }
@@ -67,6 +78,7 @@ class AirlineBuilder implements Builder<Airline, AirlineBuilder> {
     if ($v != null) {
       _id = $v.id;
       _name = $v.name;
+      _icao = $v.icao;
       _$v = null;
     }
     return this;
@@ -90,6 +102,7 @@ class AirlineBuilder implements Builder<Airline, AirlineBuilder> {
         _$Airline._(
           id: id,
           name: BuiltValueNullFieldError.checkNotNull(name, r'Airline', 'name'),
+          icao: BuiltValueNullFieldError.checkNotNull(icao, r'Airline', 'icao'),
         );
     replace(_$result);
     return _$result;

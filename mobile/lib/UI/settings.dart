@@ -3,39 +3,43 @@ import 'package:provider/provider.dart';
 import 'package:settings_ui/settings_ui.dart';
 
 import '../viewmodel/settingsVewModel.dart';
-import 'mytheme.dart';
 
-class Settings extends StatefulWidget{
+class Settings extends StatefulWidget {
+  const Settings({super.key});
+
   @override
   State<Settings> createState() => _SettingsState();
 }
+
 class _SettingsState extends State<Settings> {
   @override
   Widget build(BuildContext context) {
+    final surface = Theme.of(context).colorScheme.surface;
+
     return Center(
       child: SettingsList(
         darkTheme: SettingsThemeData(
-            settingsListBackground: MyTheme.dark().scaffoldBackgroundColor,
-            settingsSectionBackground:
-            MyTheme.dark().scaffoldBackgroundColor
+          settingsListBackground: surface,
+          settingsSectionBackground: surface,
         ),
         lightTheme: SettingsThemeData(
-            settingsListBackground: MyTheme.light().scaffoldBackgroundColor,
-            settingsSectionBackground:
-            MyTheme.light().scaffoldBackgroundColor
+          settingsListBackground: surface,
+          settingsSectionBackground: surface,
         ),
         sections: [
           SettingsSection(
-              title: const Text('Theme'),
-              tiles: [
-                SettingsTile.switchTile(
-                  initialValue: context.watch<SettingViewModel>().isDark,
-                  onToggle: (bool value){
-                    context.read<SettingViewModel>().isDark = value;
-                  },
-                  title: const Text('Dark mode'),
-                  leading: const Icon(Icons.invert_colors),)
-              ])
+            title: const Text('Theme'),
+            tiles: [
+              SettingsTile.switchTile(
+                initialValue: context.watch<SettingViewModel>().isDark,
+                onToggle: (bool value) {
+                  context.read<SettingViewModel>().isDark = value;
+                },
+                title: const Text('Dark mode'),
+                leading: const Icon(Icons.invert_colors),
+              ),
+            ],
+          ),
         ],
       ),
     );
