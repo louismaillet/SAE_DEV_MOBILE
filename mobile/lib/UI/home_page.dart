@@ -71,6 +71,11 @@ class _HomePageState extends State<HomePage> {
   Airport? _selectedArrival;
   DateTime? _selectedDate;
 
+  bool get _canSearch =>
+      _selectedDeparture != null &&
+      _selectedArrival != null &&
+      _selectedDate != null;
+
   Future<void> _pickDate() async {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -143,6 +148,7 @@ class _HomePageState extends State<HomePage> {
                 });
               },
               onSearch: _onSearch,
+              isSearchEnabled: _canSearch,
             ),
           ),
 

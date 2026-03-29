@@ -45,6 +45,16 @@ class _SearchPageState extends State<SearchPage> {
   DateTime? _selectedDepartureDate;
   int? _maxStops;
 
+  bool get _canSearch =>
+      _selectedDeparture != null &&
+      _selectedArrival != null &&
+      _selectedDepartureDate != null;
+
+  bool get _isDepartureDateMissing =>
+      _selectedDeparture != null &&
+      _selectedArrival != null &&
+      _selectedDepartureDate == null;
+
   @override
   void initState() {
     super.initState();
@@ -55,8 +65,8 @@ class _SearchPageState extends State<SearchPage> {
 
     if (widget.initialArrivalCity != null && _selectedArrival == null) {
       _lookupArrivalCity(widget.initialArrivalCity!);
-    } else if (_selectedDeparture != null && _selectedArrival != null) {
-      // Auto-search when both airports are provided
+    } else if (_canSearch) {
+      // Auto-search when all required criteria are provided
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _searchFlights();
       });
@@ -97,7 +107,26 @@ class _SearchPageState extends State<SearchPage> {
     if (pickedDate == null) return;
 
     setState(() => _selectedDepartureDate = pickedDate);
-    _searchFlights();
+    if (_selectedDeparture != null && _selectedArrival != null) {
+      _searchFlights();
+    }
+  }
+
+  void _resetSearchState() {
+    setState(() {
+      _itineraries = [];
+      _hasSearched = false;
+      _errorMessage = null;
+    });
+  }
+
+  void _refreshSearchResults() {
+    if (_canSearch) {
+      _searchFlights();
+      return;
+    }
+
+    _resetSearchState();
   }
 
   void _swapAirports() {
@@ -106,11 +135,11 @@ class _SearchPageState extends State<SearchPage> {
       _selectedDeparture = _selectedArrival;
       _selectedArrival = departure;
     });
-    _searchFlights();
+    _refreshSearchResults();
   }
 
   Future<void> _searchFlights() async {
-    if (_selectedDeparture == null || _selectedArrival == null) return;
+    if (!_canSearch) return;
 
     setState(() {
       _isSearching = true;
@@ -174,26 +203,34 @@ class _SearchPageState extends State<SearchPage> {
                   departureDate: _selectedDepartureDate,
                   onDepartureSelected: (airport) {
                     setState(() => _selectedDeparture = airport);
-                    _searchFlights();
+                    _refreshSearchResults();
                   },
                   onArrivalSelected: (airport) {
                     setState(() => _selectedArrival = airport);
-                    _searchFlights();
+                    _refreshSearchResults();
                   },
                   onPickDate: _pickDepartureDate,
                   onClearDate: () {
                     setState(() => _selectedDepartureDate = null);
-                    _searchFlights();
+                    _refreshSearchResults();
                   },
                   onSwapAirports: _swapAirports,
                   maxStops: _maxStops,
                   onMaxStopsChanged: (value) {
                     setState(() => _maxStops = value);
-                    _searchFlights();
+                    _refreshSearchResults();
                   },
                   showMaxStops: true,
                   isSearching: _isSearching,
                 ),
+                if (_isDepartureDateMissing)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: Text(
+                      'Sélectionnez une date de départ pour lancer la recherche.',
+                      style: TextStyle(color: colorScheme.onSurfaceVariant),
+                    ),
+                  ),
                 if (_errorMessage != null)
                   Padding(
                     padding: const EdgeInsets.only(top: 16),

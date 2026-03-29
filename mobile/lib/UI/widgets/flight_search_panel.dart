@@ -20,6 +20,7 @@ class FlightSearchPanel extends StatelessWidget {
     this.onMaxStopsChanged,
     this.showMaxStops = false,
     this.isSearching = false,
+    this.isSearchEnabled = true,
     this.searchButtonLabel = 'Rechercher',
   });
 
@@ -37,6 +38,7 @@ class FlightSearchPanel extends StatelessWidget {
   final ValueChanged<int?>? onMaxStopsChanged;
   final bool showMaxStops;
   final bool isSearching;
+  final bool isSearchEnabled;
   final String searchButtonLabel;
 
   String _formatDateForDisplay(DateTime date) {
@@ -76,9 +78,6 @@ class FlightSearchPanel extends StatelessWidget {
             Column(
               children: [
                 AirportSearchField(
-                  key: ValueKey(
-                    'panel-departure-${departureAirport?.id ?? 'empty'}',
-                  ),
                   api: api,
                   hintText: 'Aéroport de départ',
                   selectedAirport: departureAirport,
@@ -92,9 +91,6 @@ class FlightSearchPanel extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 AirportSearchField(
-                  key: ValueKey(
-                    'panel-arrival-${arrivalAirport?.id ?? 'empty'}',
-                  ),
                   api: api,
                   hintText: 'Aéroport d\'arrivée',
                   selectedAirport: arrivalAirport,
@@ -151,7 +147,7 @@ class FlightSearchPanel extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'Date de départ',
+                          'Date de départ *',
                           style: textTheme.labelMedium?.copyWith(
                             color: colorScheme.primary,
                           ),
@@ -159,7 +155,7 @@ class FlightSearchPanel extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           departureDate == null
-                              ? 'Choisir une date'
+                              ? 'Choisir une date obligatoire'
                               : _formatDateForDisplay(departureDate!),
                           style: departureDate == null
                               ? textTheme.bodyLarge?.copyWith(
@@ -220,7 +216,7 @@ class FlightSearchPanel extends StatelessWidget {
         if (onSearch != null) ...[
           SizedBox(height: showMaxStops ? 16 : 12),
           FilledButton.icon(
-            onPressed: isSearching ? null : onSearch,
+            onPressed: isSearching || !isSearchEnabled ? null : onSearch,
             icon: isSearching
                 ? const SizedBox(
                     width: 18,

@@ -242,7 +242,7 @@ class FlightSearchResource(Resource):
             "departure_airport_id": "Departure airport ID (required)",
             "arrival_airport_id": "Arrival airport ID (required)",
             "max_stops": "Maximum number of stops (default: 3)",
-            "departure_date": "Departure date for the first flight (ISO 8601, optional)",
+            "departure_date": "Departure date for the first flight (ISO 8601, required)",
             "airline_id": "Restrict results to a specific airline ID (optional)",
         },
     )
@@ -252,11 +252,14 @@ class FlightSearchResource(Resource):
         arrival_airport_id = request.args.get("arrival_airport_id", type=int)
         max_stops = request.args.get("max_stops", default=3, type=int)
         airline_id = request.args.get("airline_id", type=int)
+        departure_date_raw = request.args.get("departure_date")
 
         if departure_airport_id is None:
             raise BadRequest("'departure_airport_id' query parameter is required")
         if arrival_airport_id is None:
             raise BadRequest("'arrival_airport_id' query parameter is required")
+        if departure_date_raw is None:
+            raise BadRequest("'departure_date' query parameter is required")
         if departure_airport_id == arrival_airport_id:
             raise BadRequest("'departure_airport_id' and 'arrival_airport_id' must be different")
 
@@ -267,9 +270,7 @@ class FlightSearchResource(Resource):
         if airline_id is not None and db.session.get(AirlineModel, airline_id) is None:
             raise BadRequest("Unknown 'airline_id'")
 
-        departure_date = None
-        if departure_date_raw is not None:
-            departure_date = _parse_date(departure_date_raw, "departure_date")
+        departure_date = _parse_date(departure_date_raw, "departure_date")
 
         itineraries = _find_itineraries(
             departure_airport_id,
