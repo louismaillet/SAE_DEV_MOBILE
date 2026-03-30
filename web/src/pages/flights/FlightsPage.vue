@@ -318,7 +318,7 @@ watch(sorting, () => {
 </script>
 
 <template>
-  <div class="w-full flex-col justify-start gap-6">
+  <div class="flex w-full flex-col justify-start gap-6">
     <div class="flex items-center justify-between px-4 lg:px-6">
       <div />
       <div class="flex items-center gap-2">
