@@ -1,17 +1,85 @@
-# sae_dev_mobile
+# Application Mobile Flutter - SAE Flight Management
 
-Flutter project for the SAE dev mobile
+Application mobile pour la recherche de vols.
 
-## Getting Started
+## Démarrage
 
-This project is a starting point for a Flutter application.
+### Installation
+```bash
+cd mobile
 
-A few resources to get you started if this is your first Flutter project:
+# Télécharger les dépendances
+flutter pub get
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+# Lancer l'app
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Par plateforme
+```bash
+# Android
+flutter run -d android
+
+# Web
+flutter run -d chrome
+```
+
+---
+
+## Fonctionnalités
+
+### Recherche & Découverte
+- Recherche avancée de vols (origine, destination, dates)
+- Historique de recherches sauvegardé localement
+- Résultats avec pagination
+- Carte interactive des aéroports
+
+### Gestion des favories
+- Marquer les itinéraires préférés
+- Accès rapide aux vols sauvegardés
+- Synchronisation avec le backend
+
+### Préférences utilisateur
+- Personnalisation de l'interface
+- Mémorisation des préférences (local storage)
+- Thème sombre/clair
+
+### Carte Interactive
+- Visualisation des aéroports
+- Localisation en temps réel
+- Détails aéroport au clic
+
+---
+
+## Architecture & Structure
+
+```
+lib/
+├── main.dart                      # Point d'entrée
+├── model/                         # Modèles de données
+│   ├── bookmarked_itinerary.dart
+│   └── recent_search.dart
+├── repository/                    # Accès aux données
+│   ├── bookmark_repository.dart
+│   ├── recent_search_repository.dart
+│   └── settingsRepository.dart
+├── viewmodel/                     # State management
+│   ├── bookmark_view_model.dart
+│   ├── recent_search_view_model.dart
+│   └── settingsVewModel.dart
+└── UI/                            # Interface utilisateur
+    ├── home_page.dart
+    ├── search_page.dart
+    ├── airports_map.dart
+    ├── itinerary_detail.dart
+    ├── bookmarks.dart
+    ├── settings.dart
+    ├── mytheme.dart
+    └── widgets/
+```
+
+## Ressources
+
+- [Documentation Flutter](https://flutter.dev)
+- [Dart Language](https://dart.dev)
+- [Flutter Widgets](https://api.flutter.dev)

@@ -21,9 +21,11 @@ import 'package:my_api_client/src/model/airport_pagination.dart';
 import 'package:my_api_client/src/model/flight.dart';
 import 'package:my_api_client/src/model/flight_pagination.dart';
 import 'package:my_api_client/src/model/itinerary.dart';
+import 'package:my_api_client/src/model/itinerary_search_pagination.dart';
 import 'package:my_api_client/src/model/paginated_airline.dart';
 import 'package:my_api_client/src/model/paginated_airport.dart';
 import 'package:my_api_client/src/model/paginated_flight.dart';
+import 'package:my_api_client/src/model/paginated_itinerary_search.dart';
 
 part 'serializers.g.dart';
 
@@ -35,15 +37,13 @@ part 'serializers.g.dart';
   Flight,
   FlightPagination,
   Itinerary,
+  ItinerarySearchPagination,
   PaginatedAirline,
   PaginatedAirport,
   PaginatedFlight,
+  PaginatedItinerarySearch,
 ])
 Serializers serializers = (_$serializers.toBuilder()
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Itinerary)]),
-        () => ListBuilder<Itinerary>(),
-      )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())
       ..add(const DateSerializer())

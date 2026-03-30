@@ -20,6 +20,7 @@ class AirlineModel(Base):
     flights: Mapped[list[FlightModel]] = relationship(
         back_populates="airline",
         cascade="all, delete-orphan",
+        passive_deletes=True,
     )
 
 
@@ -37,10 +38,12 @@ class AirportModel(Base):
     departing_flights: Mapped[list[FlightModel]] = relationship(
         foreign_keys="FlightModel.departure_airport_id",
         back_populates="departure_airport",
+        passive_deletes=True,
     )
     arriving_flights: Mapped[list[FlightModel]] = relationship(
         foreign_keys="FlightModel.arrival_airport_id",
         back_populates="arrival_airport",
+        passive_deletes=True,
     )
 
 
@@ -55,13 +58,13 @@ class FlightModel(Base):
     departure_at: Mapped[datetime] = mapped_column(DateTime, primary_key=True)
 
     departure_airport_id: Mapped[int] = mapped_column(
-        ForeignKey("airport.id"),
+        ForeignKey("airport.id", ondelete="CASCADE"),
         nullable=False,
     )
     departure_terminal: Mapped[str] = mapped_column(String(20))
 
     arrival_airport_id: Mapped[int] = mapped_column(
-        ForeignKey("airport.id"),
+        ForeignKey("airport.id", ondelete="CASCADE"),
         nullable=False,
     )
     arrival_terminal: Mapped[str] = mapped_column(String(20))

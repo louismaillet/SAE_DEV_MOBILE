@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:my_api_client/my_api_client.dart';
-
 import '../model/bookmarked_itinerary.dart';
 import '../repository/bookmark_repository.dart';
+import '../service/notification_service.dart';
 
 class BookmarkViewModel extends ChangeNotifier {
   BookmarkViewModel({BookmarkRepository? repository})
@@ -11,7 +11,6 @@ class BookmarkViewModel extends ChangeNotifier {
   }
 
   final BookmarkRepository _repository;
-
   List<BookmarkedItinerary> _bookmarks = [];
   bool _isLoaded = false;
 
@@ -27,7 +26,6 @@ class BookmarkViewModel extends ChangeNotifier {
   bool isBookmarked(Itinerary itinerary) {
     final flights = itinerary.flights?.toList() ?? <Flight>[];
     if (flights.isEmpty) return false;
-
     final id = BookmarkedItinerary.buildIdFromFlights(flights);
     return _bookmarks.any((bookmark) => bookmark.id == id);
   }
@@ -51,12 +49,14 @@ class BookmarkViewModel extends ChangeNotifier {
     }
 
     await _repository.saveBookmarks(_bookmarks);
+    await NotificationService().checkAndScheduleNotifications();
     notifyListeners();
   }
 
   Future<void> removeBookmark(String id) async {
     _bookmarks.removeWhere((bookmark) => bookmark.id == id);
     await _repository.saveBookmarks(_bookmarks);
+    await NotificationService().checkAndScheduleNotifications();
     notifyListeners();
   }
 }
