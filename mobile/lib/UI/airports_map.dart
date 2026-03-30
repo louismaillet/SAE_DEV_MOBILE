@@ -4,7 +4,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:provider/provider.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -196,7 +195,6 @@ class _AirportsMapState extends State<AirportsMap>
   }
 
   Future<void> _initializeData() async {
-    await _determinePosition();
     try {
       final airportResponse = await _airportsApi.getAirportListResource();
       final flightResponse = await _flightsApi.getFlightListResource();
@@ -211,26 +209,6 @@ class _AirportsMapState extends State<AirportsMap>
     } catch (e) {
       debugPrint('Erreur API : $e');
       if (mounted) setState(() => _isLoading = false);
-    }
-  }
-
-  Future<void> _determinePosition() async {
-    LocationPermission perm = await Geolocator.checkPermission();
-    if (perm == LocationPermission.denied) {
-      perm = await Geolocator.requestPermission();
-    }
-    if (perm == LocationPermission.whileInUse ||
-        perm == LocationPermission.always) {
-      try {
-        final pos = await Geolocator.getCurrentPosition();
-        if (mounted) {
-          setState(() {
-            _initialPosition = LatLng(pos.latitude, pos.longitude);
-          });
-        }
-      } catch (e) {
-        debugPrint('Erreur de localisation : $e');
-      }
     }
   }
 

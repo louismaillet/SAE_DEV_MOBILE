@@ -44,7 +44,6 @@ dependencies:
   my_api_client:
     path: ./api/client          # The underlying network client
   flutter_map: ^8.2.2
-  geolocator: ^14.0.2
   go_router: ^17.1.0
   maps_toolkit: ^2.0.1
   flutter_local_notifications: ^17.0.0
