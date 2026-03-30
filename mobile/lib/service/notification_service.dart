@@ -9,6 +9,7 @@ import '../repository/settingsRepository.dart';
 class NotificationService {
   static final NotificationService _instance = NotificationService._internal();
   late FlutterLocalNotificationsPlugin _plugin;
+  bool _isInitialized = false;
 
   NotificationService._internal() {
     _plugin = FlutterLocalNotificationsPlugin();
@@ -18,16 +19,85 @@ class NotificationService {
     return _instance;
   }
 
-  Future<void> initialize() async {
-    const androidSettings = AndroidInitializationSettings(
-      '@mipmap/ic_launcher',
-    );
-    const initSettings = InitializationSettings(android: androidSettings);
-    await _plugin.initialize(initSettings);
+  Future<bool> initialize() async {
+    try {
+      const androidSettings = AndroidInitializationSettings(
+        '@mipmap/ic_launcher',
+      );
+      const initSettings = InitializationSettings(android: androidSettings);
+      await _plugin.initialize(initSettings);
+      _isInitialized = true;
+      return await areNotificationsAvailable();
+    } catch (_) {
+      _isInitialized = false;
+      return false;
+    }
+  }
+
+  Future<bool> areNotificationsAvailable() async {
+    if (!_isInitialized) {
+      final initialized = await initialize();
+      if (!initialized) return false;
+    }
+
+    final androidImplementation = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (androidImplementation != null) {
+      return await androidImplementation.areNotificationsEnabled() ?? false;
+    }
+
+    final iosImplementation = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
+    if (iosImplementation != null) {
+      final permissions = await iosImplementation.checkPermissions();
+      return permissions?.isEnabled ?? false;
+    }
+
+    return false;
+  }
+
+  Future<bool> requestNotificationAccess() async {
+    if (!_isInitialized) {
+      final initialized = await initialize();
+      if (!initialized) return false;
+    }
+
+    final androidImplementation = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (androidImplementation != null) {
+      final isEnabled = await androidImplementation.areNotificationsEnabled();
+      if (isEnabled ?? false) return true;
+
+      await androidImplementation.requestNotificationsPermission();
+      return await androidImplementation.areNotificationsEnabled() ?? false;
+    }
+
+    final iosImplementation = _plugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
+    if (iosImplementation != null) {
+      return await iosImplementation.requestPermissions(
+            alert: true,
+            badge: true,
+            sound: true,
+          ) ??
+          false;
+    }
+
+    return false;
   }
 
   /// Checks all bookmarks and schedules notifications for upcoming flights
   Future<void> checkAndScheduleNotifications() async {
+    if (!await areNotificationsAvailable()) return;
+
     final prefs = NotificationPreferences();
     final isEnabled = await prefs.isNotificationsEnabled();
     if (!isEnabled) return;
@@ -67,20 +137,27 @@ class NotificationService {
     final notificationDetails = NotificationDetails(android: androidDetails);
     final tzScheduledTime = tz.TZDateTime.from(scheduledTime, tz.local);
 
-    await _plugin.zonedSchedule(
-      flight.number.hashCode,
-      'Alerte de départ de vol',
-      'Le vol ${flight.number} à destination de ${flight.arrivalAirportId} décolle bientôt !',
-      tzScheduledTime,
-      notificationDetails,
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.wallClockTime,
-    );
+    try {
+      await _plugin.zonedSchedule(
+        flight.number.hashCode,
+        'Alerte de départ de vol',
+        'Le vol ${flight.number} à destination de ${flight.arrivalAirportId} décolle bientôt !',
+        tzScheduledTime,
+        notificationDetails,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.wallClockTime,
+      );
+    } on UnsupportedError {
+      // Notifications are not supported on this device/platform.
+    }
   }
 
   /// Shows an immediate notification for testing
-  Future<void> showTestNotification() async {
+  Future<bool> showTestNotification() async {
+    final hasAccess = await requestNotificationAccess();
+    if (!hasAccess) return false;
+
     const androidDetails = AndroidNotificationDetails(
       'test_channel',
       'Notifications de test',
@@ -88,15 +165,26 @@ class NotificationService {
     );
     const notificationDetails = NotificationDetails(android: androidDetails);
 
-    await _plugin.show(
-      0,
-      'Notification de test',
-      'Les notifications push fonctionnent !',
-      notificationDetails,
-    );
+    try {
+      await _plugin.show(
+        0,
+        'Notification de test',
+        'Les notifications push fonctionnent !',
+        notificationDetails,
+      );
+      return true;
+    } on UnsupportedError {
+      return false;
+    }
   }
 
   Future<void> cancelAllNotifications() async {
-    await _plugin.cancelAll();
+    if (!await areNotificationsAvailable()) return;
+
+    try {
+      await _plugin.cancelAll();
+    } on UnsupportedError {
+      // Notifications are not supported on this device/platform.
+    }
   }
 }

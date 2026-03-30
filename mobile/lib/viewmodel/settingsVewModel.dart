@@ -7,10 +7,12 @@ class SettingViewModel extends ChangeNotifier {
   late NotificationPreferences _notificationPreferences;
   late bool _notificationsEnabled;
   late int _hoursBeforeNotification;
+  bool _notificationsAvailable = false;
 
   bool get isDark => _isDark;
   bool get notificationsEnabled => _notificationsEnabled;
   int get hoursBeforeNotification => _hoursBeforeNotification;
+  bool get notificationsAvailable => _notificationsAvailable;
 
   SettingViewModel() {
     _isDark = false;
@@ -26,21 +28,37 @@ class SettingViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  set notificationsEnabled(bool value) {
-    _notificationsEnabled = value;
-    _notificationPreferences.setNotificationsEnabled(value);
+  Future<bool> setNotificationsEnabled(bool value) async {
     if (value) {
-      NotificationService().checkAndScheduleNotifications();
-    } else {
-      NotificationService().cancelAllNotifications();
+      final hasAccess = await NotificationService().requestNotificationAccess();
+      _notificationsAvailable = hasAccess;
+      if (!hasAccess) {
+        _notificationsEnabled = false;
+        await _notificationPreferences.setNotificationsEnabled(false);
+        notifyListeners();
+        return false;
+      }
     }
+
+    _notificationsEnabled = value;
+    await _notificationPreferences.setNotificationsEnabled(value);
+    _notificationsAvailable = await NotificationService()
+        .areNotificationsAvailable();
+
+    if (value) {
+      await NotificationService().checkAndScheduleNotifications();
+    } else {
+      await NotificationService().cancelAllNotifications();
+    }
+
     notifyListeners();
+    return true;
   }
 
-  set hoursBeforeNotification(int hours) {
+  Future<void> setHoursBeforeNotification(int hours) async {
     _hoursBeforeNotification = hours;
-    _notificationPreferences.setHoursBeforeNotification(hours);
-    NotificationService().checkAndScheduleNotifications();
+    await _notificationPreferences.setHoursBeforeNotification(hours);
+    await NotificationService().checkAndScheduleNotifications();
     notifyListeners();
   }
 
@@ -50,6 +68,11 @@ class SettingViewModel extends ChangeNotifier {
         .isNotificationsEnabled();
     _hoursBeforeNotification = await _notificationPreferences
         .getHoursBeforeNotification();
+    _notificationsAvailable = await NotificationService()
+        .areNotificationsAvailable();
+    if (!_notificationsAvailable) {
+      _notificationsEnabled = false;
+    }
     notifyListeners();
   }
 }
