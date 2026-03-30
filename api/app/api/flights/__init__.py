@@ -11,10 +11,10 @@ from werkzeug.exceptions import BadRequest
 from app.api.airports import airport_model
 from app.api.custom_fields import NonEmptyString
 from app.api.pagination import (
-    get_pagination_params,
+    extract_pagination,
     paginate,
     paginated_model,
-    pagination_params,
+    pagination_parser,
 )
 from app.extensions import db
 from app.models import AirlineModel, AirportModel, FlightModel
@@ -137,10 +137,11 @@ def _get_flight_or_abort(
 
 @ns.route("/")
 class FlightListResource(Resource):
-    @ns.doc(params=pagination_params)
+    @ns.expect(pagination_parser)
     @ns.marshal_with(paginated_flight_model)
     def get(self):
-        page, per_page = get_pagination_params()
+        args = pagination_parser.parse_args()
+        page, per_page = extract_pagination(args)
         query = (
             db.session.query(FlightModel)
             .options(

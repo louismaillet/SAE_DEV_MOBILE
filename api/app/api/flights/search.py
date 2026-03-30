@@ -2,18 +2,17 @@ from __future__ import annotations
 
 from datetime import date
 
-from flask import request
-from flask_restx import Resource
+from flask_restx import Resource, reqparse
 from sqlalchemy import literal_column, select, text
 from sqlalchemy.orm import joinedload
 from werkzeug.exceptions import BadRequest
 
 from app.api.flights import itinerary_model, ns
 from app.api.pagination import (
-    get_pagination_params,
+    extract_pagination,
     paginate,
     paginated_model,
-    pagination_params,
+    pagination_parser,
 )
 from app.extensions import db
 from app.models import AirlineModel, AirportModel, FlightModel
@@ -22,33 +21,68 @@ from app.models import AirlineModel, AirportModel, FlightModel
 paginated_itinerary_model = paginated_model(ns, "ItinerarySearch", itinerary_model)
 
 
+def _iso_date(value: str) -> date:
+    """reqparse type: parse an ISO 8601 date string."""
+    value = value.strip()
+    if not value:
+        raise ValueError("Must be a non-empty ISO 8601 date string")
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        raise ValueError("Must be a valid ISO 8601 date (YYYY-MM-DD)")
+
+
+search_parser = pagination_parser.copy()
+search_parser.add_argument(
+    "departure_airport_id",
+    type=int,
+    required=True,
+    location="args",
+    help="Departure airport ID (required)",
+)
+search_parser.add_argument(
+    "arrival_airport_id",
+    type=int,
+    required=True,
+    location="args",
+    help="Arrival airport ID (required)",
+)
+search_parser.add_argument(
+    "departure_date",
+    type=_iso_date,
+    required=True,
+    location="args",
+    help="Departure date for the first flight (ISO 8601, required)",
+)
+search_parser.add_argument(
+    "max_stops",
+    type=int,
+    default=3,
+    location="args",
+    help="Maximum number of stops (default: 3)",
+)
+search_parser.add_argument(
+    "airline_id",
+    type=int,
+    location="args",
+    help="Restrict results to a specific airline ID (optional)",
+)
+
+
 @ns.route("/search")
 class FlightSearchResource(Resource):
-    @ns.doc(
-        params={
-            **pagination_params,
-            "departure_airport_id": "Departure airport ID (required)",
-            "arrival_airport_id": "Arrival airport ID (required)",
-            "max_stops": "Maximum number of stops (default: 3)",
-            "departure_date": "Departure date for the first flight (ISO 8601, required)",
-            "airline_id": "Restrict results to a specific airline ID (optional)",
-        },
-    )
+    @ns.expect(search_parser)
     @ns.marshal_with(paginated_itinerary_model)
     def get(self):
-        page, per_page = get_pagination_params()
-        departure_airport_id = request.args.get("departure_airport_id", type=int)
-        arrival_airport_id = request.args.get("arrival_airport_id", type=int)
-        max_stops = request.args.get("max_stops", default=3, type=int)
-        departure_date_raw = request.args.get("departure_date")
-        airline_id = request.args.get("airline_id", type=int)
+        args = search_parser.parse_args()
+        page, per_page = extract_pagination(args)
 
-        if departure_airport_id is None:
-            raise BadRequest("'departure_airport_id' query parameter is required")
-        if arrival_airport_id is None:
-            raise BadRequest("'arrival_airport_id' query parameter is required")
-        if departure_date_raw is None:
-            raise BadRequest("'departure_date' query parameter is required")
+        departure_airport_id = args["departure_airport_id"]
+        arrival_airport_id = args["arrival_airport_id"]
+        departure_date = args["departure_date"]
+        max_stops = args["max_stops"]
+        airline_id = args.get("airline_id")
+
         if departure_airport_id == arrival_airport_id:
             raise BadRequest(
                 "'departure_airport_id' and 'arrival_airport_id' must be different"
@@ -63,8 +97,6 @@ class FlightSearchResource(Resource):
         if airline_id is not None and db.session.get(AirlineModel, airline_id) is None:
             raise BadRequest("Unknown 'airline_id'")
 
-        departure_date = _parse_date(departure_date_raw, "departure_date")
-
         return _find_itineraries_page(
             departure_airport_id,
             arrival_airport_id,
@@ -74,16 +106,6 @@ class FlightSearchResource(Resource):
             per_page,
             airline_id=airline_id,
         )
-
-
-def _parse_date(value: object, field_name: str) -> date:
-    if not isinstance(value, str) or not value.strip():
-        raise BadRequest(f"'{field_name}' must be a non-empty ISO 8601 date string")
-
-    try:
-        return date.fromisoformat(value.strip())
-    except ValueError as exc:
-        raise BadRequest(f"'{field_name}' must be a valid ISO 8601 date") from exc
 
 
 def _find_itineraries_page(

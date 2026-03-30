@@ -4,10 +4,10 @@ from flask_restx import Namespace, Resource, fields
 from sqlalchemy import or_
 
 from app.api.pagination import (
-    get_pagination_params,
+    extract_pagination,
     paginate,
     paginated_model,
-    pagination_params,
+    pagination_parser,
 )
 from app.extensions import db
 from app.models import AirportModel
@@ -30,35 +30,36 @@ airport_model = ns.model(
 
 paginated_airport_model = paginated_model(ns, "Airport", airport_model)
 
-airport_list_params = {
-    **pagination_params,
-    "search": {
-        "description": "Search by airport name, city, or country",
-        "type": "string",
-    },
-}
+airport_list_parser = pagination_parser.copy()
+airport_list_parser.add_argument(
+    "search",
+    type=str,
+    location="args",
+    help="Search by airport name, city, or country",
+)
 
 
 @ns.route("/")
 class AirportListResource(Resource):
-    @ns.doc(params=airport_list_params)
+    @ns.expect(airport_list_parser)
     @ns.marshal_with(paginated_airport_model)
     def get(self):
-        page, per_page = get_pagination_params()
+        args = airport_list_parser.parse_args()
+        page, per_page = extract_pagination(args)
         query = db.session.query(AirportModel)
 
-        search = request.args.get("search", type=str)
-        if search is not None:
+        search = args.get("search")
+        if search:
             search = search.strip()
-            if search:
-                search_term = f"%{search}%"
-                query = query.filter(
-                    or_(
-                        AirportModel.name.ilike(search_term),
-                        AirportModel.city.ilike(search_term),
-                        AirportModel.country.ilike(search_term),
-                    )
+        if search:
+            search_term = f"%{search}%"
+            query = query.filter(
+                or_(
+                    AirportModel.name.ilike(search_term),
+                    AirportModel.city.ilike(search_term),
+                    AirportModel.country.ilike(search_term),
                 )
+            )
 
         query = query.order_by(AirportModel.id)
         return paginate(query, page, per_page)
@@ -84,7 +85,14 @@ class AirportResource(Resource):
     @ns.marshal_with(airport_model)
     def put(self, airport_id: int):
         airport = db.get_or_abort(AirportModel, airport_id)
-        for field in ["name", "city", "country", "longitude", "latitude", "iata"]: # https://www.programiz.com/python-programming/methods/built-in/setattr
+        for field in [
+            "name",
+            "city",
+            "country",
+            "longitude",
+            "latitude",
+            "iata",
+        ]:  # https://www.programiz.com/python-programming/methods/built-in/setattr
             setattr(airport, field, request.json[field])
         db.session.commit()
         return airport
