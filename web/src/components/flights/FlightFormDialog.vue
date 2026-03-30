@@ -250,8 +250,8 @@ function handleSubmit() {
             <Label>Compagnie aérienne</Label>
             <Popover v-model:open="airlineOpen">
               <PopoverTrigger as-child>
-                <Button variant="outline" role="combobox" :aria-expanded="airlineOpen" class="w-full justify-between font-normal">
-                  <span class="truncate">
+                <Button variant="outline" role="combobox" :aria-expanded="airlineOpen" class="w-full justify-between overflow-hidden font-normal">
+                  <span class="min-w-0 truncate text-left">
                     {{ selectedAirline ? `${selectedAirline.name} (${selectedAirline.icao})` : 'Sélectionner une compagnie' }}
                   </span>
                   <ChevronsUpDown class="ml-2 size-4 shrink-0 opacity-50" />
@@ -272,7 +272,7 @@ function handleSubmit() {
                         @select="() => { form.airline_id = String(airline.id); airlineOpen = false }"
                       >
                         <Check :class="cn('mr-2 size-4', form.airline_id === String(airline.id) ? 'opacity-100' : 'opacity-0')" />
-                        <span class="truncate">{{ airline.name }} ({{ airline.icao }})</span>
+                         <span class="min-w-0 truncate">{{ airline.name }} ({{ airline.icao }})</span>
                       </CommandItem>
                     </CommandGroup>
                   </CommandList>
@@ -292,8 +292,8 @@ function handleSubmit() {
             <Label>Aéroport de départ</Label>
             <Popover v-model:open="departureAirportOpen">
               <PopoverTrigger as-child>
-                <Button variant="outline" role="combobox" :aria-expanded="departureAirportOpen" class="w-full justify-between font-normal">
-                  <span class="truncate">
+                <Button variant="outline" role="combobox" :aria-expanded="departureAirportOpen" class="w-full justify-between overflow-hidden font-normal">
+                  <span class="min-w-0 truncate text-left">
                     {{ selectedDepartureAirport ? `${selectedDepartureAirport.iata} - ${selectedDepartureAirport.name}` : 'Sélectionner un aéroport' }}
                   </span>
                   <ChevronsUpDown class="ml-2 size-4 shrink-0 opacity-50" />
@@ -314,7 +314,7 @@ function handleSubmit() {
                         @select="() => { form.departure_airport_id = String(airport.id); departureAirportOpen = false }"
                       >
                         <Check :class="cn('mr-2 size-4', form.departure_airport_id === String(airport.id) ? 'opacity-100' : 'opacity-0')" />
-                        <span class="truncate">{{ airport.iata }} - {{ airport.name }}</span>
+                         <span class="min-w-0 truncate">{{ airport.iata }} - {{ airport.name }}</span>
                       </CommandItem>
                     </CommandGroup>
                   </CommandList>
@@ -334,8 +334,8 @@ function handleSubmit() {
             <Label>Aéroport d'arrivée</Label>
             <Popover v-model:open="arrivalAirportOpen">
               <PopoverTrigger as-child>
-                <Button variant="outline" role="combobox" :aria-expanded="arrivalAirportOpen" class="w-full justify-between font-normal">
-                  <span class="truncate">
+                <Button variant="outline" role="combobox" :aria-expanded="arrivalAirportOpen" class="w-full justify-between overflow-hidden font-normal">
+                  <span class="min-w-0 truncate text-left">
                     {{ selectedArrivalAirport ? `${selectedArrivalAirport.iata} - ${selectedArrivalAirport.name}` : 'Sélectionner un aéroport' }}
                   </span>
                   <ChevronsUpDown class="ml-2 size-4 shrink-0 opacity-50" />
@@ -356,7 +356,7 @@ function handleSubmit() {
                         @select="() => { form.arrival_airport_id = String(airport.id); arrivalAirportOpen = false }"
                       >
                         <Check :class="cn('mr-2 size-4', form.arrival_airport_id === String(airport.id) ? 'opacity-100' : 'opacity-0')" />
-                        <span class="truncate">{{ airport.iata }} - {{ airport.name }}</span>
+                         <span class="min-w-0 truncate">{{ airport.iata }} - {{ airport.name }}</span>
                       </CommandItem>
                     </CommandGroup>
                   </CommandList>
