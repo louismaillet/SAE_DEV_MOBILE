@@ -10,15 +10,15 @@ export interface Airline {
   /** Airline identifier */
   readonly id?: number;
   /**
-   * Airline name
-   * @minLength 1
-   * @pattern .*\S.*
-   */
+     * Airline name
+     * @minLength 1
+     * @pattern .*\S.*
+     */
   name: string;
   /**
-   * Airline icao
-   * @minLength 1
-   * @pattern .*\S.*
-   */
+     * Airline icao
+     * @minLength 1
+     * @pattern .*\S.*
+     */
   icao: string;
 }

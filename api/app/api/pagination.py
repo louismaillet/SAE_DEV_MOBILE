@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from typing import Any
+
 from flask_restx import Namespace, fields, reqparse
+from werkzeug.exceptions import BadRequest
 
 DEFAULT_PAGE = 1
 DEFAULT_PER_PAGE = 20
@@ -36,6 +39,29 @@ def extract_pagination(args: dict) -> tuple[int | None, int | None]:
     per_page = max(1, per_page if per_page is not None else DEFAULT_PER_PAGE)
 
     return page, per_page
+
+
+def parse_sort(sort: str | None, allowed_fields: dict[str, Any], default_field: str):
+    """Return an order_by clause for a validated sort query parameter."""
+    if sort is None:
+        field_name = default_field
+        descending = False
+    else:
+        value = sort.strip()
+        if not value:
+            raise BadRequest("'sort' must not be empty")
+
+        descending = value.startswith("-")
+        field_name = value[1:] if descending else value
+
+    if field_name not in allowed_fields:
+        allowed = ", ".join(sorted(allowed_fields))
+        raise BadRequest(
+            f"'sort' must be one of: {allowed} (prefix with '-' for descending)"
+        )
+
+    column = allowed_fields[field_name]
+    return column.desc() if descending else column.asc()
 
 
 def paginated_model(ns: Namespace, name: str, item_model: object) -> object:

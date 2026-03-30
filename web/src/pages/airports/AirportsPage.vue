@@ -43,6 +43,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import AirportFormDialog from "@/components/airports/AirportFormDialog.vue";
 import DeleteConfirmDialog from "@/components/DeleteConfirmDialog.vue";
+import { useServerSort } from "@/composables/useServerSort";
 import {
   useGetAirportListResource,
   usePostAirportListResource,
@@ -53,6 +54,15 @@ import {
 import type { Airport } from "@/api/model";
 
 const queryClient = useQueryClient();
+const { sorting, sortParam, createSortableHeader } = useServerSort({
+  id: "id",
+  name: "name",
+  iata: "iata",
+  city: "city",
+  country: "country",
+  latitude: "latitude",
+  longitude: "longitude",
+});
 
 const page = ref(1);
 const perPage = ref(20);
@@ -62,6 +72,7 @@ const params = computed(() => ({
   page: page.value,
   per_page: perPage.value,
   ...(search.value ? { search: search.value } : {}),
+  ...(sortParam.value ? { sort: sortParam.value } : {}),
 }));
 
 const { data, isPending } = useGetAirportListResource(params);
@@ -141,36 +152,36 @@ async function handleDelete() {
 const columns: ColumnDef<Airport>[] = [
   {
     accessorKey: "id",
-    header: "ID",
+    header: createSortableHeader("ID", "id"),
     cell: ({ row }) =>
       h("span", { class: "font-medium" }, String(row.getValue("id"))),
     enableHiding: false,
   },
   {
     accessorKey: "name",
-    header: "Nom",
+    header: createSortableHeader("Nom", "name"),
     cell: ({ row }) => h("span", {}, String(row.getValue("name"))),
     enableHiding: false,
   },
   {
     accessorKey: "iata",
-    header: "IATA",
+    header: createSortableHeader("IATA", "iata"),
     cell: ({ row }) =>
       h(Badge, { variant: "outline" }, () => String(row.getValue("iata"))),
   },
   {
     accessorKey: "city",
-    header: "Ville",
+    header: createSortableHeader("Ville", "city"),
     cell: ({ row }) => h("span", {}, String(row.getValue("city"))),
   },
   {
     accessorKey: "country",
-    header: "Pays",
+    header: createSortableHeader("Pays", "country"),
     cell: ({ row }) => h("span", {}, String(row.getValue("country"))),
   },
   {
     accessorKey: "latitude",
-    header: "Latitude",
+    header: createSortableHeader("Latitude", "latitude"),
     cell: ({ row }) =>
       h(
         "span",
@@ -180,7 +191,7 @@ const columns: ColumnDef<Airport>[] = [
   },
   {
     accessorKey: "longitude",
-    header: "Longitude",
+    header: createSortableHeader("Longitude", "longitude"),
     cell: ({ row }) =>
       h(
         "span",
@@ -190,6 +201,7 @@ const columns: ColumnDef<Airport>[] = [
   },
   {
     id: "actions",
+    enableSorting: false,
     cell: ({ row }) => {
       const airport = row.original;
       return h("div", { class: "flex justify-end pr-1" }, [
@@ -255,10 +267,14 @@ const table = useVueTable({
   columns,
   getCoreRowModel: getCoreRowModel(),
   manualPagination: true,
+  manualSorting: true,
   get pageCount() {
     return pageCount.value;
   },
   state: {
+    get sorting() {
+      return sorting.value;
+    },
     get pagination() {
       return { pageIndex: page.value - 1, pageSize: perPage.value };
     },
@@ -266,6 +282,10 @@ const table = useVueTable({
 });
 
 watch(perPage, () => {
+  page.value = 1;
+});
+
+watch(sorting, () => {
   page.value = 1;
 });
 </script>

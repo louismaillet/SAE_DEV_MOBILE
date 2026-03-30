@@ -5,8 +5,8 @@
  * CRUD API for airlines, airports and flights
  * OpenAPI spec version: 1.0
  */
-import type { Airline } from "./airline";
-import type { AirlinePagination } from "./airlinePagination";
+import type { Airline } from './airline';
+import type { AirlinePagination } from './airlinePagination';
 
 export interface PaginatedAirline {
   /** List of items */

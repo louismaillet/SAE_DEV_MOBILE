@@ -7,16 +7,20 @@
  */
 
 export type GetAirlineListResourceParams = {
-  /**
-   * Page number (optional)
-   */
-  page?: number;
-  /**
-   * Items per page (optional, default: 20 when pagination is enabled)
-   */
-  per_page?: number;
-  /**
-   * Search by airline name
-   */
-  search?: string;
+/**
+ * Page number (optional)
+ */
+page?: number;
+/**
+ * Items per page (optional, default: 20 when pagination is enabled)
+ */
+per_page?: number;
+/**
+ * Search by airline name
+ */
+search?: string;
+/**
+ * Sort by a column name, prefix with - for descending
+ */
+sort?: string;
 };

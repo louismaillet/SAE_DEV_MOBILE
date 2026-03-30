@@ -120,6 +120,32 @@ def test_recherche_aeroport_vide(client):
     assert_paginated_response(resp)
 
 
+def test_aeroport_sort_name(client, flask_app):
+    with flask_app.app_context():
+        seed_database(flights_per_route=0, seed=51)
+
+    payloads = [
+        create_airport_payload(name="Zulu Sort Airport", city="Zurich", country="Switzerland", iata="Z01"),
+        create_airport_payload(name="Alpha Sort Airport", city="Amsterdam", country="Netherlands", iata="A02"),
+        create_airport_payload(name="Mike Sort Airport", city="Madrid", country="Spain", iata="M03"),
+    ]
+    for payload in payloads:
+        assert_created_response(client.post("/airports/", json=payload))
+
+    asc = assert_paginated_response(client.get("/airports/?sort=name"))
+    asc_names = [item["name"] for item in asc["items"]]
+    assert asc_names.index("Alpha Sort Airport") < asc_names.index("Mike Sort Airport") < asc_names.index("Zulu Sort Airport")
+
+    desc = assert_paginated_response(client.get("/airports/?sort=-name"))
+    desc_names = [item["name"] for item in desc["items"]]
+    assert desc_names.index("Zulu Sort Airport") < desc_names.index("Mike Sort Airport") < desc_names.index("Alpha Sort Airport")
+
+
+def test_aeroport_sort_invalide(client):
+    resp = client.get("/airports/?sort=unknown")
+    assert_bad_request(resp)
+
+
 def test_aeroport_vols_tous_les_sens(client, setup_db):
     airline, airports = setup_db
 
@@ -145,6 +171,47 @@ def test_aeroport_vols_tous_les_sens(client, setup_db):
     numbers = {item["number"] for item in data["items"]}
     assert numbers == {"DEP100", "ARR200"}
     assert data["pagination"] is None
+
+
+def test_aeroport_vols_sort(client, setup_db):
+    airline, airports = setup_db
+
+    payloads = [
+        create_flight_payload(
+            airline.id,
+            [airports[0], airports[1]],
+            number="ZFLIGHT",
+            days_offset=6,
+        ),
+        create_flight_payload(
+            airline.id,
+            [airports[0], airports[1]],
+            number="AFLIGHT",
+            days_offset=6,
+            hours_offset=1,
+        ),
+    ]
+
+    for payload in payloads:
+        client.post("/flights/", json=payload)
+
+    asc = assert_paginated_response(
+        client.get(f"/airports/{airports[0].id}/flights?direction=departures&sort=number")
+    )
+    asc_numbers = [item["number"] for item in asc["items"]]
+    assert asc_numbers.index("AFLIGHT") < asc_numbers.index("ZFLIGHT")
+
+    desc = assert_paginated_response(
+        client.get(f"/airports/{airports[0].id}/flights?direction=departures&sort=-number")
+    )
+    desc_numbers = [item["number"] for item in desc["items"]]
+    assert desc_numbers.index("ZFLIGHT") < desc_numbers.index("AFLIGHT")
+
+
+def test_aeroport_vols_sort_invalide(client, setup_db):
+    _, airports = setup_db
+    resp = client.get(f"/airports/{airports[0].id}/flights?sort=bad-field")
+    assert_bad_request(resp)
 
 
 def test_aeroport_vols_filtre_departures(client, setup_db):

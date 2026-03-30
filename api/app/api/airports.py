@@ -8,6 +8,7 @@ from app.api.pagination import (
     extract_pagination,
     paginate,
     pagination_parser,
+    parse_sort,
 )
 from app.api.restx_models import create_airport_model, create_flight_model
 from app.extensions import db
@@ -24,6 +25,12 @@ airport_flight_model, paginated_airport_flight_model = create_flight_model(
 
 airport_list_parser = pagination_parser.copy()
 airport_list_parser.add_argument(
+    "sort",
+    type=str,
+    location="args",
+    help="Sort by id, name, iata, city, country, latitude, or longitude; prefix with - for descending",
+)
+airport_list_parser.add_argument(
     "search",
     type=str,
     location="args",
@@ -31,6 +38,12 @@ airport_list_parser.add_argument(
 )
 
 airport_flights_parser = pagination_parser.copy()
+airport_flights_parser.add_argument(
+    "sort",
+    type=str,
+    location="args",
+    help="Sort by number, departure_at, scheduled_arrival_at, departure_airport_id, or arrival_airport_id; prefix with - for descending",
+)
 airport_flights_parser.add_argument(
     "direction",
     type=str,
@@ -48,6 +61,19 @@ class AirportListResource(Resource):
     def get(self):
         args = airport_list_parser.parse_args()
         page, per_page = extract_pagination(args)
+        sort = parse_sort(
+            args.get("sort"),
+            {
+                "id": AirportModel.id,
+                "name": AirportModel.name,
+                "iata": AirportModel.iata,
+                "city": AirportModel.city,
+                "country": AirportModel.country,
+                "latitude": AirportModel.latitude,
+                "longitude": AirportModel.longitude,
+            },
+            "id",
+        )
         query = db.session.query(AirportModel)
 
         search = args.get("search")
@@ -63,8 +89,7 @@ class AirportListResource(Resource):
                 )
             )
 
-        query = query.order_by(AirportModel.id)
-        return paginate(query, page, per_page)
+        return paginate(query.order_by(sort), page, per_page)
 
     @ns.expect(airport_model, validate=True)
     @ns.response(201, "Airport created")
@@ -118,6 +143,17 @@ class AirportFlightsResource(Resource):
         args = airport_flights_parser.parse_args()
         page, per_page = extract_pagination(args)
         direction = args.get("direction") or "all"
+        sort = parse_sort(
+            args.get("sort"),
+            {
+                "number": FlightModel.number,
+                "departure_at": FlightModel.departure_at,
+                "scheduled_arrival_at": FlightModel.scheduled_arrival_at,
+                "departure_airport_id": FlightModel.departure_airport_id,
+                "arrival_airport_id": FlightModel.arrival_airport_id,
+            },
+            "departure_at",
+        )
 
         query = db.session.query(FlightModel).options(
             joinedload(FlightModel.departure_airport),
@@ -138,5 +174,4 @@ class AirportFlightsResource(Resource):
         else:
             raise BadRequest("'direction' must be one of: all, departures, arrivals")
 
-        query = query.order_by(FlightModel.departure_at)
-        return paginate(query, page, per_page)
+        return paginate(query.order_by(sort), page, per_page)

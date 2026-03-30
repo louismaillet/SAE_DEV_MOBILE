@@ -12,6 +12,7 @@ from app.api.pagination import (
     extract_pagination,
     paginate,
     pagination_parser,
+    parse_sort,
 )
 from app.api.restx_models import (
     create_airport_model,
@@ -26,6 +27,14 @@ ns = Namespace("flights", description="Flight CRUD operations")
 airport_model, _ = create_airport_model(ns)
 flight_model, paginated_flight_model = create_flight_model(ns, airport_model)
 itinerary_model = create_itinerary_model(ns, flight_model)
+
+flight_list_parser = pagination_parser.copy()
+flight_list_parser.add_argument(
+    "sort",
+    type=str,
+    location="args",
+    help="Sort by number, departure_at, scheduled_arrival_at, departure_airport_id, or arrival_airport_id; prefix with - for descending",
+)
 
 
 class FlightPayload(TypedDict):
@@ -108,18 +117,29 @@ def _get_flight_or_abort(
 
 @ns.route("/")
 class FlightListResource(Resource):
-    @ns.expect(pagination_parser)
+    @ns.expect(flight_list_parser)
     @ns.marshal_with(paginated_flight_model)
     def get(self):
-        args = pagination_parser.parse_args()
+        args = flight_list_parser.parse_args()
         page, per_page = extract_pagination(args)
+        sort = parse_sort(
+            args.get("sort"),
+            {
+                "number": FlightModel.number,
+                "departure_at": FlightModel.departure_at,
+                "scheduled_arrival_at": FlightModel.scheduled_arrival_at,
+                "departure_airport_id": FlightModel.departure_airport_id,
+                "arrival_airport_id": FlightModel.arrival_airport_id,
+            },
+            "departure_at",
+        )
         query = (
             db.session.query(FlightModel)
             .options(
                 joinedload(FlightModel.departure_airport),
                 joinedload(FlightModel.arrival_airport),
             )
-            .order_by(FlightModel.departure_at)
+            .order_by(sort)
         )
         return paginate(query, page, per_page)
 

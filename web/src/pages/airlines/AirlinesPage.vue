@@ -43,6 +43,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import AirlineFormDialog from "@/components/airlines/AirlineFormDialog.vue";
 import DeleteConfirmDialog from "@/components/DeleteConfirmDialog.vue";
+import { useServerSort } from "@/composables/useServerSort";
 import {
   useGetAirlineListResource,
   usePostAirlineListResource,
@@ -53,6 +54,11 @@ import {
 import type { Airline } from "@/api/model";
 
 const queryClient = useQueryClient();
+const { sorting, sortParam, createSortableHeader } = useServerSort({
+  id: "id",
+  name: "name",
+  icao: "icao",
+});
 
 // Server pagination state
 const page = ref(1);
@@ -63,6 +69,7 @@ const params = computed(() => ({
   page: page.value,
   per_page: perPage.value,
   ...(search.value ? { search: search.value } : {}),
+  ...(sortParam.value ? { sort: sortParam.value } : {}),
 }));
 
 const { data, isPending } = useGetAirlineListResource(params);
@@ -135,25 +142,26 @@ async function handleDelete() {
 const columns: ColumnDef<Airline>[] = [
   {
     accessorKey: "id",
-    header: "ID",
+    header: createSortableHeader("ID", "id"),
     cell: ({ row }) =>
       h("span", { class: "font-medium" }, String(row.getValue("id"))),
     enableHiding: false,
   },
   {
     accessorKey: "name",
-    header: "Nom",
+    header: createSortableHeader("Nom", "name"),
     cell: ({ row }) => h("span", {}, String(row.getValue("name"))),
     enableHiding: false,
   },
   {
     accessorKey: "icao",
-    header: "ICAO",
+    header: createSortableHeader("ICAO", "icao"),
     cell: ({ row }) =>
       h(Badge, { variant: "outline" }, () => String(row.getValue("icao"))),
   },
   {
     id: "actions",
+    enableSorting: false,
     cell: ({ row }) => {
       const airline = row.original;
       return h("div", { class: "flex justify-end pr-1" }, [
@@ -219,10 +227,14 @@ const table = useVueTable({
   columns,
   getCoreRowModel: getCoreRowModel(),
   manualPagination: true,
+  manualSorting: true,
   get pageCount() {
     return pageCount.value;
   },
   state: {
+    get sorting() {
+      return sorting.value;
+    },
     get pagination() {
       return { pageIndex: page.value - 1, pageSize: perPage.value };
     },
@@ -231,6 +243,10 @@ const table = useVueTable({
 
 // Sync per_page select back
 watch(perPage, () => {
+  page.value = 1;
+});
+
+watch(sorting, () => {
   page.value = 1;
 });
 </script>
