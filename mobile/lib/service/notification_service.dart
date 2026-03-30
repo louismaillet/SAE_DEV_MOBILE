@@ -58,8 +58,8 @@ class NotificationService {
 
     final androidDetails = AndroidNotificationDetails(
       'flight_notifications',
-      'Flight Notifications',
-      channelDescription: 'Notifications for upcoming flights',
+      'Notifications de vol',
+      channelDescription: 'Notifications pour les vols à venir',
       importance: Importance.max,
       priority: Priority.high,
     );
@@ -69,8 +69,8 @@ class NotificationService {
 
     await _plugin.zonedSchedule(
       flight.number.hashCode,
-      'Flight Departure Alert',
-      'Flight ${flight.number} to ${flight.arrivalAirportId} departs soon!',
+      'Alerte de départ de vol',
+      'Le vol ${flight.number} à destination de ${flight.arrivalAirportId} décolle bientôt !',
       tzScheduledTime,
       notificationDetails,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
@@ -83,15 +83,15 @@ class NotificationService {
   Future<void> showTestNotification() async {
     const androidDetails = AndroidNotificationDetails(
       'test_channel',
-      'Test Notifications',
-      channelDescription: 'Test notification channel',
+      'Notifications de test',
+      channelDescription: 'Canal de notification de test',
     );
     const notificationDetails = NotificationDetails(android: androidDetails);
 
     await _plugin.show(
       0,
-      'Test Notification',
-      'Push notifications are working!',
+      'Notification de test',
+      'Les notifications push fonctionnent !',
       notificationDetails,
     );
   }
