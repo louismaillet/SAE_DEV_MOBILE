@@ -15,78 +15,81 @@ class _SettingsState extends State<Settings> {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: SettingsList(
-        darkTheme: SettingsThemeData(
-          settingsListBackground: MyTheme.dark().scaffoldBackgroundColor,
-          settingsSectionBackground: MyTheme.dark().scaffoldBackgroundColor,
-        ),
-        lightTheme: SettingsThemeData(
-          settingsListBackground: MyTheme.light().scaffoldBackgroundColor,
-          settingsSectionBackground: MyTheme.light().scaffoldBackgroundColor,
-        ),
-        sections: [
-          SettingsSection(
-            title: const Text('Theme'),
-            tiles: [
-              SettingsTile.switchTile(
-                initialValue: context.watch<SettingViewModel>().isDark,
-                onToggle: (bool value) {
-                  context.read<SettingViewModel>().isDark = value;
-                },
-                title: const Text('Dark mode'),
-                leading: const Icon(Icons.invert_colors),
-              ),
-            ],
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: SettingsList(
+          darkTheme: SettingsThemeData(
+            settingsListBackground: MyTheme.dark().scaffoldBackgroundColor,
+            settingsSectionBackground: MyTheme.dark().scaffoldBackgroundColor,
           ),
-          SettingsSection(
-            title: const Text('Notifications'),
-            tiles: [
-              SettingsTile.switchTile(
-                initialValue: context
-                    .watch<SettingViewModel>()
-                    .notificationsEnabled,
-                onToggle: (bool value) async {
-                  final enabled = await context
-                      .read<SettingViewModel>()
-                      .setNotificationsEnabled(value);
-                  if (!enabled && context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Les notifications ne sont pas disponibles sur cet appareil.',
-                        ),
-                      ),
-                    );
-                  }
-                },
-                title: const Text('Flight Alerts'),
-                description: const Text(
-                  'Get notified before your bookmarked flights depart',
-                ),
-                leading: const Icon(Icons.notifications),
-              ),
-              if (!context.watch<SettingViewModel>().notificationsAvailable)
-                SettingsTile(
-                  title: Text('Notifications indisponibles'),
-                  description: Text(
-                    'Cet appareil ne prend pas en charge les notifications ou elles sont désactivées.',
-                  ),
-                  leading: Icon(Icons.notifications_off),
-                ),
-              if (context.watch<SettingViewModel>().notificationsEnabled)
-                SettingsTile(
-                  title: const Text('Notification Time'),
-                  value: Text(
-                    '${context.watch<SettingViewModel>().hoursBeforeNotification} hours before',
-                  ),
-                  leading: const Icon(Icons.timer),
-                  onPressed: (BuildContext context) {
-                    _showHoursSelectorDialog(context);
+          lightTheme: SettingsThemeData(
+            settingsListBackground: MyTheme.light().scaffoldBackgroundColor,
+            settingsSectionBackground: MyTheme.light().scaffoldBackgroundColor,
+          ),
+          sections: [
+            SettingsSection(
+              title: const Text('Theme'),
+              tiles: [
+                SettingsTile.switchTile(
+                  initialValue: context.watch<SettingViewModel>().isDark,
+                  onToggle: (bool value) {
+                    context.read<SettingViewModel>().isDark = value;
                   },
+                  title: const Text('Dark mode'),
+                  leading: const Icon(Icons.invert_colors),
                 ),
-            ],
-          ),
-        ],
+              ],
+            ),
+            SettingsSection(
+              title: const Text('Notifications'),
+              tiles: [
+                SettingsTile.switchTile(
+                  initialValue: context
+                      .watch<SettingViewModel>()
+                      .notificationsEnabled,
+                  onToggle: (bool value) async {
+                    final enabled = await context
+                        .read<SettingViewModel>()
+                        .setNotificationsEnabled(value);
+                    if (!enabled && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Les notifications ne sont pas disponibles sur cet appareil.',
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                  title: const Text('Flight Alerts'),
+                  description: const Text(
+                    'Get notified before your bookmarked flights depart',
+                  ),
+                  leading: const Icon(Icons.notifications),
+                ),
+                if (!context.watch<SettingViewModel>().notificationsAvailable)
+                  SettingsTile(
+                    title: Text('Notifications indisponibles'),
+                    description: Text(
+                      'Cet appareil ne prend pas en charge les notifications ou elles sont désactivées.',
+                    ),
+                    leading: Icon(Icons.notifications_off),
+                  ),
+                if (context.watch<SettingViewModel>().notificationsEnabled)
+                  SettingsTile(
+                    title: const Text('Notification Time'),
+                    value: Text(
+                      '${context.watch<SettingViewModel>().hoursBeforeNotification} hours before',
+                    ),
+                    leading: const Icon(Icons.timer),
+                    onPressed: (BuildContext context) {
+                      _showHoursSelectorDialog(context);
+                    },
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
