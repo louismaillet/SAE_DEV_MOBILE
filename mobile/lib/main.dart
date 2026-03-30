@@ -3,12 +3,14 @@ import 'package:my_api_client/my_api_client.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sae_dev_mobile/UI/bookmarks.dart';
+import 'package:sae_dev_mobile/UI/home_page.dart';
 import 'package:sae_dev_mobile/UI/mytheme.dart';
-import 'package:sae_dev_mobile/UI/dashboard.dart';
-import 'package:sae_dev_mobile/UI/airportsMap.dart';
+import 'package:sae_dev_mobile/UI/search_page.dart';
+import 'package:sae_dev_mobile/UI/airports_map.dart';
 import 'package:sae_dev_mobile/UI/itinerary_detail.dart';
 import 'package:sae_dev_mobile/UI/settings.dart';
 import 'package:sae_dev_mobile/viewmodel/bookmark_view_model.dart';
+import 'package:sae_dev_mobile/viewmodel/recent_search_view_model.dart';
 import 'package:sae_dev_mobile/viewmodel/settingsVewModel.dart';
 import 'package:sae_dev_mobile/service/notification_service.dart';
 
@@ -20,7 +22,23 @@ final GoRouter _router = GoRouter(
         return Home(child: child);
       },
       routes: [
-        GoRoute(path: '/', builder: (context, state) => const Dashboard()),
+        GoRoute(path: '/', builder: (context, state) => const HomePage()),
+        GoRoute(
+          path: '/search',
+          builder: (context, state) {
+            final extra = state.extra;
+            if (extra is Map<String, dynamic>) {
+              return SearchPage(
+                initialDeparture: extra['departure'] as Airport?,
+                initialArrival: extra['arrival'] as Airport?,
+                initialDate: extra['date'] as DateTime?,
+                initialArrivalCity: extra['arrivalCity'] as String?,
+                initialMaxStops: extra['maxStops'] as int?,
+              );
+            }
+            return const SearchPage();
+          },
+        ),
         GoRoute(path: '/map', builder: (context, state) => const AirportsMap()),
         GoRoute(
           path: '/bookmarks',
@@ -68,6 +86,7 @@ class _AppState extends State<App> {
       providers: [
         ChangeNotifierProvider(create: (_) => SettingViewModel()),
         ChangeNotifierProvider(create: (_) => BookmarkViewModel()),
+        ChangeNotifierProvider(create: (_) => RecentSearchViewModel()),
       ],
       child: Consumer<SettingViewModel>(
         builder: (context, settingViewModel, child) {
@@ -93,51 +112,55 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   int _calculateSelectedIndex(BuildContext context) {
     final String location = GoRouterState.of(context).uri.path;
-    if (location == '/map') return 1;
-    if (location == '/bookmarks') return 2;
-    if (location == '/settings') return 3;
+    if (location == '/search') return 1;
+    if (location == '/map') return 2;
+    if (location == '/bookmarks') return 3;
+    if (location == '/settings') return 4;
     return 0;
   }
 
-  void _onItemTapped(int index) {
+  void _onDestinationSelected(int index) {
     switch (index) {
       case 0:
         context.go('/');
-        break;
       case 1:
-        context.go('/map');
-        break;
+        context.go('/search');
       case 2:
-        context.go('/bookmarks');
-        break;
+        context.go('/map');
       case 3:
+        context.go('/bookmarks');
+      case 4:
         context.go('/settings');
-        break;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Added AppBar here so the Map content starts below the notch
-      appBar: AppBar(
-        title: const Text(
-          'FlightDeck',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        elevation: 0,
-      ),
       body: widget.child,
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _calculateSelectedIndex(context),
-        onTap: _onItemTapped,
-        type: BottomNavigationBarType.fixed,
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Recherche'),
-          BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Carte'),
-          BottomNavigationBarItem(icon: Icon(Icons.bookmark), label: 'Favoris'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _calculateSelectedIndex(context),
+        onDestinationSelected: _onDestinationSelected,
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Accueil',
+          ),
+          NavigationDestination(icon: Icon(Icons.search), label: 'Recherche'),
+          NavigationDestination(
+            icon: Icon(Icons.map_outlined),
+            selectedIcon: Icon(Icons.map),
+            label: 'Carte',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bookmark_outline),
+            selectedIcon: Icon(Icons.bookmark),
+            label: 'Favoris',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings_outlined),
+            selectedIcon: Icon(Icons.settings),
             label: 'Paramètres',
           ),
         ],

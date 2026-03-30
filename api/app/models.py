@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String
+from sqlalchemy import DateTime, ForeignKey, Integer, String, Float
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -14,11 +14,13 @@ class AirlineModel(Base):
     __tablename__ = "airline"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    name: Mapped[str] = mapped_column(String(120), nullable=False, unique=True)
+    name: Mapped[str] = mapped_column(String(120), unique=True)
+    icao: Mapped[str] = mapped_column(String(3), unique=True)
 
     flights: Mapped[list[FlightModel]] = relationship(
         back_populates="airline",
         cascade="all, delete-orphan",
+        passive_deletes=True,
     )
 
 
@@ -26,19 +28,22 @@ class AirportModel(Base):
     __tablename__ = "airport"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    name: Mapped[str] = mapped_column(String(180), nullable=False, unique=True)
-    city: Mapped[str] = mapped_column(String(120), nullable=False)
-    country: Mapped[str] = mapped_column(String(120), nullable=False)
-    coordinate_x: Mapped[float | None]
-    coordinate_y: Mapped[float | None]
+    name: Mapped[str] = mapped_column(String(180), unique=True)
+    city: Mapped[str] = mapped_column(String(120))
+    country: Mapped[str] = mapped_column(String(120))
+    longitude: Mapped[float | None]
+    latitude: Mapped[float | None]
+    iata: Mapped[str] = mapped_column(String(3))
 
     departing_flights: Mapped[list[FlightModel]] = relationship(
         foreign_keys="FlightModel.departure_airport_id",
         back_populates="departure_airport",
+        passive_deletes=True,
     )
     arriving_flights: Mapped[list[FlightModel]] = relationship(
         foreign_keys="FlightModel.arrival_airport_id",
         back_populates="arrival_airport",
+        passive_deletes=True,
     )
 
 
@@ -53,17 +58,17 @@ class FlightModel(Base):
     departure_at: Mapped[datetime] = mapped_column(DateTime, primary_key=True)
 
     departure_airport_id: Mapped[int] = mapped_column(
-        ForeignKey("airport.id"),
+        ForeignKey("airport.id", ondelete="CASCADE"),
         nullable=False,
     )
-    departure_terminal: Mapped[str] = mapped_column(String(20), nullable=False)
+    departure_terminal: Mapped[str] = mapped_column(String(20))
 
     arrival_airport_id: Mapped[int] = mapped_column(
-        ForeignKey("airport.id"),
+        ForeignKey("airport.id", ondelete="CASCADE"),
         nullable=False,
     )
-    arrival_terminal: Mapped[str] = mapped_column(String(20), nullable=False)
-    scheduled_arrival_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    arrival_terminal: Mapped[str] = mapped_column(String(20))
+    scheduled_arrival_at: Mapped[datetime] = mapped_column(DateTime)
 
     airline: Mapped[AirlineModel] = relationship(back_populates="flights")
     departure_airport: Mapped[AirportModel] = relationship(

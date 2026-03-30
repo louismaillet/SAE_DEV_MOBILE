@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../model/bookmarked_itinerary.dart';
 import '../viewmodel/bookmark_view_model.dart';
+import 'widgets/itinerary_card.dart';
 
 class BookmarksPage extends StatelessWidget {
   const BookmarksPage({super.key});
@@ -11,23 +11,28 @@ class BookmarksPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bookmarkViewModel = context.watch<BookmarkViewModel>();
+    final colorScheme = Theme.of(context).colorScheme;
 
     if (!bookmarkViewModel.isLoaded) {
       return const Center(child: CircularProgressIndicator());
     }
 
     if (bookmarkViewModel.bookmarks.isEmpty) {
-      return const Center(
+      return Center(
         child: Padding(
-          padding: EdgeInsets.all(32),
+          padding: const EdgeInsets.all(32),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.bookmark_border, size: 48, color: Colors.grey),
-              SizedBox(height: 12),
+              Icon(
+                Icons.bookmark_border,
+                size: 48,
+                color: colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(height: 12),
               Text(
                 'Aucun vol enregistré',
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: colorScheme.onSurfaceVariant),
               ),
             ],
           ),
@@ -40,55 +45,14 @@ class BookmarksPage extends StatelessWidget {
       itemCount: bookmarkViewModel.bookmarks.length,
       itemBuilder: (context, index) {
         final bookmark = bookmarkViewModel.bookmarks[index];
-        return _BookmarkCard(bookmark: bookmark);
+        return ItineraryCard(
+          itinerary: bookmark.itinerary,
+          isBookmarked: true,
+          onBookmarkToggle: () => bookmarkViewModel.removeBookmark(bookmark.id),
+          onTap: () =>
+              context.push('/itinerary-detail', extra: bookmark.itinerary),
+        );
       },
-    );
-  }
-}
-
-class _BookmarkCard extends StatelessWidget {
-  const _BookmarkCard({required this.bookmark});
-
-  final BookmarkedItinerary bookmark;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: ListTile(
-        onTap: () {
-          context.push('/itinerary-detail', extra: bookmark.itinerary);
-        },
-        leading: const Icon(Icons.flight_takeoff, color: Colors.blue),
-        title: Text('Itinéraire sauvegardé'),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: bookmark.flights
-              .map(
-                (flight) => Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    'Vol ${flight.number}: ${flight.departureAirport?.name ?? flight.departureAirportId} → ${flight.arrivalAirport?.name ?? flight.arrivalAirportId}',
-                  ),
-                ),
-              )
-              .toList(),
-        ),
-        trailing: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('${bookmark.stopCount} escale(s)'),
-            IconButton(
-              icon: const Icon(Icons.bookmark_remove),
-              tooltip: 'Retirer des favoris',
-              onPressed: () {
-                context.read<BookmarkViewModel>().removeBookmark(bookmark.id);
-              },
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

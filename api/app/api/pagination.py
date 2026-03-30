@@ -1,43 +1,39 @@
 from __future__ import annotations
 
-from flask import request
-from flask_restx import Namespace, fields
+from flask_restx import Namespace, fields, reqparse
 
 DEFAULT_PAGE = 1
 DEFAULT_PER_PAGE = 20
 
-pagination_params = {
-    "page": {
-        "description": "Page number (optional)",
-        "type": "integer",
-    },
-    "per_page": {
-        "description": f"Items per page (optional, default: {DEFAULT_PER_PAGE} when pagination is enabled)",
-        "type": "integer",
-    },
-}
+pagination_parser = reqparse.RequestParser()
+pagination_parser.add_argument(
+    "page",
+    type=int,
+    location="args",
+    help="Page number",
+)
+pagination_parser.add_argument(
+    "per_page",
+    type=int,
+    location="args",
+    help=f"Items per page (default: {DEFAULT_PER_PAGE} when pagination is enabled)",
+)
 
 
-def get_pagination_params() -> tuple[int | None, int | None]:
-    """Extract and validate pagination parameters from the query string."""
-    has_page = "page" in request.args
-    has_per_page = "per_page" in request.args
+def extract_pagination(args: dict) -> tuple[int | None, int | None]:
+    """Return *(page, per_page)* from already-parsed *args*.
 
-    if not has_page and not has_per_page:
+    When neither ``page`` nor ``per_page`` was supplied the caller gets back
+    ``(None, None)`` which signals "return every row without pagination".
+    """
+    page = args.get("page")
+    per_page = args.get("per_page")
+
+    if page is None and per_page is None:
         return None, None
 
-    try:
-        page = int(request.args.get("page", DEFAULT_PAGE))
-    except (TypeError, ValueError):
-        page = DEFAULT_PAGE
-
-    try:
-        per_page = int(request.args.get("per_page", DEFAULT_PER_PAGE))
-    except (TypeError, ValueError):
-        per_page = DEFAULT_PER_PAGE
-
-    page = max(1, page)
-    per_page = max(1, per_page)
+    page = max(1, page if page is not None else DEFAULT_PAGE)
+    per_page = max(1, per_page if per_page is not None else DEFAULT_PER_PAGE)
 
     return page, per_page
 
