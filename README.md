@@ -29,12 +29,34 @@ SAE_DEV_MOBILE/
 
 ### Backend API
 
+
+#### Avec uv (Recommandé)
+
 ```bash
-cd api
+# Installer les dépendances avec uv
+uv sync
+
+# Activation de l'environnement virtuel
+source .venv/bin/activate
+```
+
+#### Avec pip
+
+```bash
+# Créer l'environnement virtuel
 python -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+
+# Installer les dépendances
+pip install -e .
+```
+### Configuration
+
+```bash
+# Initialiser la base de données et charger les données demo
 flask seed
+
+# Démarrer le serveur
 flask run
 ```
 

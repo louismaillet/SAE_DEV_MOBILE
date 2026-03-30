@@ -26,15 +26,25 @@ app
 
 ### Installation
 
+#### Avec uv (Recommandé)
+
+```bash
+# Installer les dépendances avec uv
+uv sync
+
+# Activation de l'environnement virtuel
+source .venv/bin/activate
+```
+
+#### Avec pip
+
 ```bash
 # Créer l'environnement virtuel
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# ou
-venv\Scripts\activate     # Windows
+source venv/bin/activate
 
 # Installer les dépendances
-pip install -r requirements.txt
+pip install -e .
 ```
 
 ### Configuration
