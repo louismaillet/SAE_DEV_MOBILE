@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 import 'package:my_api_client/src/api_util.dart';
 import 'package:my_api_client/src/model/airport.dart';
 import 'package:my_api_client/src/model/paginated_airport.dart';
+import 'package:my_api_client/src/model/paginated_flight.dart';
 
 class AirportsApi {
 
@@ -19,6 +20,95 @@ class AirportsApi {
   final Serializers _serializers;
 
   const AirportsApi(this._dio, this._serializers);
+
+  /// getAirportFlightsResource
+  ///
+  /// Parameters:
+  /// * [airportId] - The airport identifier
+  /// * [direction] - Filter airport flights by direction
+  /// * [page] - Page number (optional)
+  /// * [perPage] - Items per page (optional, default: 20 when pagination is enabled)
+  /// * [xFields] - An optional fields mask
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [PaginatedFlight] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<PaginatedFlight>> getAirportFlightsResource({
+    required int airportId,
+    String? direction,
+    int? page,
+    int? perPage,
+    String? xFields,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/airports/{airport_id}/flights'.replaceAll('{' r'airport_id' '}', encodeQueryParameter(_serializers, airportId, const FullType(int)).toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        if (xFields != null) r'X-Fields': xFields,
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (direction != null) r'direction': encodeQueryParameter(_serializers, direction, const FullType(String)),
+      if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
+      if (perPage != null) r'per_page': encodeQueryParameter(_serializers, perPage, const FullType(int)),
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    PaginatedFlight? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(PaginatedFlight),
+      ) as PaginatedFlight;
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<PaginatedFlight>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// deleteAirportResource
   /// 

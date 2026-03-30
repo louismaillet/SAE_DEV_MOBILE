@@ -4,22 +4,28 @@ from datetime import datetime, timezone
 from typing import Any, TypedDict
 
 from flask import request
-from flask_restx import Namespace, Resource, fields
+from flask_restx import Namespace, Resource
 from sqlalchemy.orm import joinedload
 from werkzeug.exceptions import BadRequest
 
-from app.api.airports import airport_model
-from app.api.custom_fields import NonEmptyString
 from app.api.pagination import (
     extract_pagination,
     paginate,
-    paginated_model,
     pagination_parser,
+)
+from app.api.restx_models import (
+    create_airport_model,
+    create_flight_model,
+    create_itinerary_model,
 )
 from app.extensions import db
 from app.models import AirlineModel, AirportModel, FlightModel
 
 ns = Namespace("flights", description="Flight CRUD operations")
+
+airport_model, _ = create_airport_model(ns)
+flight_model, paginated_flight_model = create_flight_model(ns, airport_model)
+itinerary_model = create_itinerary_model(ns, flight_model)
 
 
 class FlightPayload(TypedDict):
@@ -31,41 +37,6 @@ class FlightPayload(TypedDict):
     arrival_airport_id: int
     arrival_terminal: str
     scheduled_arrival_at: datetime
-
-
-flight_model = ns.model(
-    "Flight",
-    {
-        "airline_id": fields.Integer(required=True, description="Airline identifier"),
-        "number": NonEmptyString(required=True, description="Flight number"),
-        "departure_at": fields.DateTime(
-            required=True,
-            dt_format="iso8601",
-            description="Departure datetime (ISO 8601)",
-        ),
-        "departure_airport_id": fields.Integer(required=True),
-        "departure_terminal": NonEmptyString(required=True),
-        "arrival_airport_id": fields.Integer(required=True),
-        "arrival_terminal": NonEmptyString(required=True),
-        "scheduled_arrival_at": fields.DateTime(
-            required=True,
-            dt_format="iso8601",
-            description="Scheduled arrival datetime (ISO 8601)",
-        ),
-        "departure_airport": fields.Nested(airport_model, readonly=True),
-        "arrival_airport": fields.Nested(airport_model, readonly=True),
-    },
-)
-
-itinerary_model = ns.model(
-    "Itinerary",
-    {
-        "flights": fields.List(fields.Nested(flight_model)),
-    },
-)
-
-
-paginated_flight_model = paginated_model(ns, "Flight", flight_model)
 
 
 def _parse_datetime(value: object, field_name: str) -> datetime:

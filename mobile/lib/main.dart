@@ -112,10 +112,10 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   int _calculateSelectedIndex(BuildContext context) {
     final String location = GoRouterState.of(context).uri.path;
-    if (location == '/search') return 1;
-    if (location == '/map') return 2;
-    if (location == '/bookmarks') return 3;
-    if (location == '/settings') return 4;
+    // if (location == '/search') return 1;
+    if (location == '/map') return 1;
+    if (location == '/bookmarks') return 2;
+    if (location == '/settings') return 3;
     return 0;
   }
 
@@ -124,12 +124,10 @@ class _HomeState extends State<Home> {
       case 0:
         context.go('/');
       case 1:
-        context.go('/search');
-      case 2:
         context.go('/map');
-      case 3:
+      case 2:
         context.go('/bookmarks');
-      case 4:
+      case 3:
         context.go('/settings');
     }
   }
@@ -147,7 +145,6 @@ class _HomeState extends State<Home> {
             selectedIcon: Icon(Icons.home),
             label: 'Accueil',
           ),
-          NavigationDestination(icon: Icon(Icons.search), label: 'Recherche'),
           NavigationDestination(
             icon: Icon(Icons.map_outlined),
             selectedIcon: Icon(Icons.map),

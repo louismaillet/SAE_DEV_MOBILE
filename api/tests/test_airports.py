@@ -1,6 +1,6 @@
 import pytest
 from app.seed import seed_database
-from .factories import create_airport_payload
+from .factories import create_airport_payload, create_flight_payload
 from .assertions import (
     assert_created_response,
     assert_paginated_response,
@@ -118,3 +118,115 @@ def test_recherche_aeroport_par_nom(client, setup_aeroport):
 def test_recherche_aeroport_vide(client):
     resp = client.get("/airports/?search=")
     assert_paginated_response(resp)
+
+
+def test_aeroport_vols_tous_les_sens(client, setup_db):
+    airline, airports = setup_db
+
+    departure_payload = create_flight_payload(
+        airline.id,
+        [airports[0], airports[1]],
+        number="DEP100",
+        days_offset=2,
+    )
+    arrival_payload = create_flight_payload(
+        airline.id,
+        [airports[1], airports[0]],
+        number="ARR200",
+        days_offset=2,
+    )
+
+    assert client.post("/flights/", json=departure_payload).status_code == 201
+    assert client.post("/flights/", json=arrival_payload).status_code == 201
+
+    resp = client.get(f"/airports/{airports[0].id}/flights?direction=all")
+    data = assert_paginated_response(resp)
+
+    numbers = {item["number"] for item in data["items"]}
+    assert numbers == {"DEP100", "ARR200"}
+    assert data["pagination"] is None
+
+
+def test_aeroport_vols_filtre_departures(client, setup_db):
+    airline, airports = setup_db
+
+    departure_payload = create_flight_payload(
+        airline.id,
+        [airports[0], airports[1]],
+        number="DEP300",
+        days_offset=3,
+    )
+    arrival_payload = create_flight_payload(
+        airline.id,
+        [airports[1], airports[0]],
+        number="ARR400",
+        days_offset=3,
+    )
+
+    client.post("/flights/", json=departure_payload)
+    client.post("/flights/", json=arrival_payload)
+
+    resp = client.get(f"/airports/{airports[0].id}/flights?direction=departures")
+    data = assert_paginated_response(resp)
+
+    assert {item["number"] for item in data["items"]} == {"DEP300"}
+    assert all(item["departure_airport_id"] == airports[0].id for item in data["items"])
+    assert data["pagination"] is None
+
+
+def test_aeroport_vols_filtre_arrivals(client, setup_db):
+    airline, airports = setup_db
+
+    departure_payload = create_flight_payload(
+        airline.id,
+        [airports[0], airports[1]],
+        number="DEP500",
+        days_offset=4,
+    )
+    arrival_payload = create_flight_payload(
+        airline.id,
+        [airports[1], airports[0]],
+        number="ARR600",
+        days_offset=4,
+    )
+
+    client.post("/flights/", json=departure_payload)
+    client.post("/flights/", json=arrival_payload)
+
+    resp = client.get(f"/airports/{airports[0].id}/flights?direction=arrivals")
+    data = assert_paginated_response(resp)
+
+    assert {item["number"] for item in data["items"]} == {"ARR600"}
+    assert all(item["arrival_airport_id"] == airports[0].id for item in data["items"])
+    assert data["pagination"] is None
+
+
+def test_aeroport_vols_pagination_enveloppe(client, setup_db):
+    airline, airports = setup_db
+
+    created_numbers = {"DEP700", "DEP800", "ARR900"}
+    payloads = [
+        create_flight_payload(airline.id, [airports[0], airports[1]], number="DEP700", days_offset=5),
+        create_flight_payload(airline.id, [airports[0], airports[1]], number="DEP800", days_offset=5, hours_offset=1),
+        create_flight_payload(airline.id, [airports[1], airports[0]], number="ARR900", days_offset=5, hours_offset=2),
+    ]
+
+    for payload in payloads:
+        client.post("/flights/", json=payload)
+
+    resp = client.get(f"/airports/{airports[0].id}/flights?direction=all&page=2&per_page=1")
+    data = assert_paginated_response(resp)
+
+    assert len(data["items"]) == 1
+    assert data["items"][0]["number"] in created_numbers
+    assert data["pagination"] == {
+        "page": 2,
+        "per_page": 1,
+        "total": 3,
+        "pages": 3,
+    }
+
+
+def test_aeroport_vols_inexistant(client):
+    resp = client.get("/airports/99999/flights")
+    assert_not_found(resp)
