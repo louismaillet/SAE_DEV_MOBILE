@@ -1,1 +1,656 @@
-{"swagger": "2.0", "basePath": "/", "paths": {"/airlines/": {"get": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/PaginatedAirline"}}}, "operationId": "get_airline_list_resource", "parameters": [{"description": "Page number (optional)", "type": "integer", "name": "page", "in": "query"}, {"description": "Items per page (optional, default: 20 when pagination is enabled)", "type": "integer", "name": "per_page", "in": "query"}, {"description": "Search by airline name", "type": "string", "name": "search", "in": "query"}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["airlines"]}, "post": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/Airline"}}, "201": {"description": "Airline created"}}, "operationId": "post_airline_list_resource", "parameters": [{"name": "payload", "required": true, "in": "body", "schema": {"$ref": "#/definitions/Airline"}}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["airlines"]}}, "/airlines/{airline_id}": {"parameters": [{"in": "path", "description": "The airline identifier", "name": "airline_id", "required": true, "type": "integer"}], "get": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/Airline"}}}, "operationId": "get_airline_resource", "parameters": [{"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["airlines"]}, "delete": {"responses": {"204": {"description": "Airline deleted"}}, "operationId": "delete_airline_resource", "tags": ["airlines"]}, "put": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/Airline"}}}, "operationId": "put_airline_resource", "parameters": [{"name": "payload", "required": true, "in": "body", "schema": {"$ref": "#/definitions/Airline"}}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["airlines"]}}, "/airports/": {"get": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/PaginatedAirport"}}}, "operationId": "get_airport_list_resource", "parameters": [{"description": "Page number (optional)", "type": "integer", "name": "page", "in": "query"}, {"description": "Items per page (optional, default: 20 when pagination is enabled)", "type": "integer", "name": "per_page", "in": "query"}, {"description": "Search by airport name, city, or country", "type": "string", "name": "search", "in": "query"}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["airports"]}, "post": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/Airport"}}, "201": {"description": "Airport created"}}, "operationId": "post_airport_list_resource", "parameters": [{"name": "payload", "required": true, "in": "body", "schema": {"$ref": "#/definitions/Airport"}}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["airports"]}}, "/airports/{airport_id}": {"parameters": [{"in": "path", "description": "The airport identifier", "name": "airport_id", "required": true, "type": "integer"}], "get": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/Airport"}}}, "operationId": "get_airport_resource", "parameters": [{"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["airports"]}, "delete": {"responses": {"204": {"description": "Airport deleted"}}, "operationId": "delete_airport_resource", "tags": ["airports"]}, "put": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/Airport"}}}, "operationId": "put_airport_resource", "parameters": [{"name": "payload", "required": true, "in": "body", "schema": {"$ref": "#/definitions/Airport"}}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["airports"]}}, "/flights/": {"get": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/PaginatedFlight"}}}, "operationId": "get_flight_list_resource", "parameters": [{"description": "Page number (optional)", "type": "integer", "name": "page", "in": "query"}, {"description": "Items per page (optional, default: 20 when pagination is enabled)", "type": "integer", "name": "per_page", "in": "query"}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["flights"]}, "post": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/Flight"}}, "201": {"description": "Flight created"}}, "operationId": "post_flight_list_resource", "parameters": [{"name": "payload", "required": true, "in": "body", "schema": {"$ref": "#/definitions/Flight"}}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["flights"]}}, "/flights/search": {"get": {"responses": {"200": {"description": "Success", "schema": {"type": "array", "items": {"$ref": "#/definitions/Itinerary"}}}}, "operationId": "get_flight_search_resource", "parameters": [{"description": "Departure airport ID (required)", "name": "departure_airport_id", "type": "string", "in": "query"}, {"description": "Arrival airport ID (required)", "name": "arrival_airport_id", "type": "string", "in": "query"}, {"description": "Maximum number of stops (default: 3)", "name": "max_stops", "type": "string", "in": "query"}, {"description": "Departure date for the first flight (ISO 8601, required)", "name": "departure_date", "type": "string", "in": "query"}, {"description": "Restrict results to a specific airline ID (optional)", "name": "airline_id", "type": "string", "in": "query"}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["flights"]}}, "/flights/{airline_id}/{number}/{departure_at}": {"parameters": [{"in": "path", "description": "Departure datetime in ISO format", "name": "departure_at", "required": true, "type": "string"}, {"in": "path", "description": "Flight number", "name": "number", "required": true, "type": "string"}, {"in": "path", "description": "Airline identifier", "name": "airline_id", "required": true, "type": "integer"}], "get": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/Flight"}}}, "operationId": "get_flight_resource", "parameters": [{"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["flights"]}, "delete": {"responses": {"204": {"description": "Flight deleted"}}, "operationId": "delete_flight_resource", "tags": ["flights"]}, "put": {"responses": {"200": {"description": "Success", "schema": {"$ref": "#/definitions/Flight"}}}, "operationId": "put_flight_resource", "parameters": [{"name": "payload", "required": true, "in": "body", "schema": {"$ref": "#/definitions/Flight"}}, {"name": "X-Fields", "in": "header", "type": "string", "format": "mask", "description": "An optional fields mask"}], "tags": ["flights"]}}}, "info": {"title": "Flights API", "version": "1.0", "description": "CRUD API for airlines, airports and flights"}, "produces": ["application/json"], "consumes": ["application/json"], "tags": [{"name": "airlines", "description": "Airline CRUD operations"}, {"name": "airports", "description": "Airport CRUD operations"}, {"name": "flights", "description": "Flight CRUD operations"}], "definitions": {"Airline": {"required": ["icao", "name"], "properties": {"id": {"type": "integer", "description": "Airline identifier", "readOnly": true}, "name": {"type": "string", "description": "Airline name", "minLength": 1, "pattern": ".*\\S.*"}, "icao": {"type": "string", "description": "Airline icao", "minLength": 1, "pattern": ".*\\S.*"}}, "type": "object"}, "PaginatedAirline": {"properties": {"items": {"type": "array", "description": "List of items", "items": {"$ref": "#/definitions/Airline"}}, "pagination": {"description": "Pagination details when pagination is enabled", "allOf": [{"$ref": "#/definitions/AirlinePagination"}]}}, "type": "object"}, "AirlinePagination": {"properties": {"page": {"type": "integer", "description": "Current page number"}, "per_page": {"type": "integer", "description": "Items per page"}, "total": {"type": "integer", "description": "Total number of items"}, "pages": {"type": "integer", "description": "Total number of pages"}}, "type": "object"}, "Airport": {"required": ["city", "country", "iata", "latitude", "longitude", "name"], "properties": {"id": {"type": "integer", "description": "Airport identifier", "readOnly": true}, "name": {"type": "string", "description": "Unique airport name", "minLength": 1, "pattern": ".*\\S.*"}, "city": {"type": "string", "description": "Airport city", "minLength": 1, "pattern": ".*\\S.*"}, "country": {"type": "string", "description": "Airport country", "minLength": 1, "pattern": ".*\\S.*"}, "longitude": {"type": "number", "description": "Airport longitude"}, "latitude": {"type": "number", "description": "Airport latitude"}, "iata": {"type": "string", "description": "Airport iata code", "minLength": 1, "pattern": ".*\\S.*"}}, "type": "object"}, "PaginatedAirport": {"properties": {"items": {"type": "array", "description": "List of items", "items": {"$ref": "#/definitions/Airport"}}, "pagination": {"description": "Pagination details when pagination is enabled", "allOf": [{"$ref": "#/definitions/AirportPagination"}]}}, "type": "object"}, "AirportPagination": {"properties": {"page": {"type": "integer", "description": "Current page number"}, "per_page": {"type": "integer", "description": "Items per page"}, "total": {"type": "integer", "description": "Total number of items"}, "pages": {"type": "integer", "description": "Total number of pages"}}, "type": "object"}, "Flight": {"required": ["airline_id", "arrival_airport_id", "arrival_terminal", "departure_airport_id", "departure_at", "departure_terminal", "number", "scheduled_arrival_at"], "properties": {"airline_id": {"type": "integer", "description": "Airline identifier"}, "number": {"type": "string", "description": "Flight number", "minLength": 1, "pattern": ".*\\S.*"}, "departure_at": {"type": "string", "format": "date-time", "description": "Departure datetime (ISO 8601)"}, "departure_airport_id": {"type": "integer"}, "departure_terminal": {"type": "string", "minLength": 1, "pattern": ".*\\S.*"}, "arrival_airport_id": {"type": "integer"}, "arrival_terminal": {"type": "string", "minLength": 1, "pattern": ".*\\S.*"}, "scheduled_arrival_at": {"type": "string", "format": "date-time", "description": "Scheduled arrival datetime (ISO 8601)"}, "departure_airport": {"readOnly": true, "allOf": [{"$ref": "#/definitions/Airport"}]}, "arrival_airport": {"readOnly": true, "allOf": [{"$ref": "#/definitions/Airport"}]}}, "type": "object"}, "PaginatedFlight": {"properties": {"items": {"type": "array", "description": "List of items", "items": {"$ref": "#/definitions/Flight"}}, "pagination": {"description": "Pagination details when pagination is enabled", "allOf": [{"$ref": "#/definitions/FlightPagination"}]}}, "type": "object"}, "FlightPagination": {"properties": {"page": {"type": "integer", "description": "Current page number"}, "per_page": {"type": "integer", "description": "Items per page"}, "total": {"type": "integer", "description": "Total number of items"}, "pages": {"type": "integer", "description": "Total number of pages"}}, "type": "object"}, "Itinerary": {"properties": {"flights": {"type": "array", "items": {"$ref": "#/definitions/Flight"}}}, "type": "object"}}, "responses": {"ParseError": {"description": "When a mask can't be parsed"}, "MaskError": {"description": "When any error occurs on mask"}, "BadRequest": {"description": "Bad request"}, "IntegrityError": {"description": "Integrity error"}}}
+{
+  "swagger": "2.0",
+  "basePath": "/",
+  "paths": {
+    "/airlines/": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/PaginatedAirline" }
+          }
+        },
+        "operationId": "get_airline_list_resource",
+        "parameters": [
+          {
+            "description": "Page number (optional)",
+            "type": "integer",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "description": "Items per page (optional, default: 20 when pagination is enabled)",
+            "type": "integer",
+            "name": "per_page",
+            "in": "query"
+          },
+          {
+            "description": "Search by airline name",
+            "type": "string",
+            "name": "search",
+            "in": "query"
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["airlines"]
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/Airline" }
+          },
+          "201": { "description": "Airline created" }
+        },
+        "operationId": "post_airline_list_resource",
+        "parameters": [
+          {
+            "name": "payload",
+            "required": true,
+            "in": "body",
+            "schema": { "$ref": "#/definitions/Airline" }
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["airlines"]
+      }
+    },
+    "/airlines/{airline_id}": {
+      "parameters": [
+        {
+          "in": "path",
+          "description": "The airline identifier",
+          "name": "airline_id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/Airline" }
+          }
+        },
+        "operationId": "get_airline_resource",
+        "parameters": [
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["airlines"]
+      },
+      "delete": {
+        "responses": { "204": { "description": "Airline deleted" } },
+        "operationId": "delete_airline_resource",
+        "tags": ["airlines"]
+      },
+      "put": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/Airline" }
+          }
+        },
+        "operationId": "put_airline_resource",
+        "parameters": [
+          {
+            "name": "payload",
+            "required": true,
+            "in": "body",
+            "schema": { "$ref": "#/definitions/Airline" }
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["airlines"]
+      }
+    },
+    "/airports/": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/PaginatedAirport" }
+          }
+        },
+        "operationId": "get_airport_list_resource",
+        "parameters": [
+          {
+            "description": "Page number (optional)",
+            "type": "integer",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "description": "Items per page (optional, default: 20 when pagination is enabled)",
+            "type": "integer",
+            "name": "per_page",
+            "in": "query"
+          },
+          {
+            "description": "Search by airport name, city, or country",
+            "type": "string",
+            "name": "search",
+            "in": "query"
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["airports"]
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/Airport" }
+          },
+          "201": { "description": "Airport created" }
+        },
+        "operationId": "post_airport_list_resource",
+        "parameters": [
+          {
+            "name": "payload",
+            "required": true,
+            "in": "body",
+            "schema": { "$ref": "#/definitions/Airport" }
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["airports"]
+      }
+    },
+    "/airports/{airport_id}": {
+      "parameters": [
+        {
+          "in": "path",
+          "description": "The airport identifier",
+          "name": "airport_id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/Airport" }
+          }
+        },
+        "operationId": "get_airport_resource",
+        "parameters": [
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["airports"]
+      },
+      "delete": {
+        "responses": { "204": { "description": "Airport deleted" } },
+        "operationId": "delete_airport_resource",
+        "tags": ["airports"]
+      },
+      "put": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/Airport" }
+          }
+        },
+        "operationId": "put_airport_resource",
+        "parameters": [
+          {
+            "name": "payload",
+            "required": true,
+            "in": "body",
+            "schema": { "$ref": "#/definitions/Airport" }
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["airports"]
+      }
+    },
+    "/flights/": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/PaginatedFlight" }
+          }
+        },
+        "operationId": "get_flight_list_resource",
+        "parameters": [
+          {
+            "description": "Page number (optional)",
+            "type": "integer",
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "description": "Items per page (optional, default: 20 when pagination is enabled)",
+            "type": "integer",
+            "name": "per_page",
+            "in": "query"
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["flights"]
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/Flight" }
+          },
+          "201": { "description": "Flight created" }
+        },
+        "operationId": "post_flight_list_resource",
+        "parameters": [
+          {
+            "name": "payload",
+            "required": true,
+            "in": "body",
+            "schema": { "$ref": "#/definitions/Flight" }
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["flights"]
+      }
+    },
+    "/flights/search": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/Itinerary" }
+            }
+          }
+        },
+        "operationId": "get_flight_search_resource",
+        "parameters": [
+          {
+            "description": "Departure airport ID (required)",
+            "name": "departure_airport_id",
+            "type": "string",
+            "in": "query"
+          },
+          {
+            "description": "Arrival airport ID (required)",
+            "name": "arrival_airport_id",
+            "type": "string",
+            "in": "query"
+          },
+          {
+            "description": "Maximum number of stops (default: 3)",
+            "name": "max_stops",
+            "type": "string",
+            "in": "query"
+          },
+          {
+            "description": "Departure date for the first flight (ISO 8601, required)",
+            "name": "departure_date",
+            "type": "string",
+            "in": "query"
+          },
+          {
+            "description": "Restrict results to a specific airline ID (optional)",
+            "name": "airline_id",
+            "type": "string",
+            "in": "query"
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["flights"]
+      }
+    },
+    "/flights/{airline_id}/{number}/{departure_at}": {
+      "parameters": [
+        {
+          "in": "path",
+          "description": "Departure datetime in ISO format",
+          "name": "departure_at",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "path",
+          "description": "Flight number",
+          "name": "number",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "in": "path",
+          "description": "Airline identifier",
+          "name": "airline_id",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/Flight" }
+          }
+        },
+        "operationId": "get_flight_resource",
+        "parameters": [
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["flights"]
+      },
+      "delete": {
+        "responses": { "204": { "description": "Flight deleted" } },
+        "operationId": "delete_flight_resource",
+        "tags": ["flights"]
+      },
+      "put": {
+        "responses": {
+          "200": {
+            "description": "Success",
+            "schema": { "$ref": "#/definitions/Flight" }
+          }
+        },
+        "operationId": "put_flight_resource",
+        "parameters": [
+          {
+            "name": "payload",
+            "required": true,
+            "in": "body",
+            "schema": { "$ref": "#/definitions/Flight" }
+          },
+          {
+            "name": "X-Fields",
+            "in": "header",
+            "type": "string",
+            "format": "mask",
+            "description": "An optional fields mask"
+          }
+        ],
+        "tags": ["flights"]
+      }
+    }
+  },
+  "info": {
+    "title": "Flights API",
+    "version": "1.0",
+    "description": "CRUD API for airlines, airports and flights"
+  },
+  "produces": ["application/json"],
+  "consumes": ["application/json"],
+  "tags": [
+    { "name": "airlines", "description": "Airline CRUD operations" },
+    { "name": "airports", "description": "Airport CRUD operations" },
+    { "name": "flights", "description": "Flight CRUD operations" }
+  ],
+  "definitions": {
+    "Airline": {
+      "required": ["icao", "name"],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Airline identifier",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Airline name",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        },
+        "icao": {
+          "type": "string",
+          "description": "Airline icao",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        }
+      },
+      "type": "object"
+    },
+    "PaginatedAirline": {
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "List of items",
+          "items": { "$ref": "#/definitions/Airline" }
+        },
+        "pagination": {
+          "description": "Pagination details when pagination is enabled",
+          "allOf": [{ "$ref": "#/definitions/AirlinePagination" }]
+        }
+      },
+      "type": "object"
+    },
+    "AirlinePagination": {
+      "properties": {
+        "page": { "type": "integer", "description": "Current page number" },
+        "per_page": { "type": "integer", "description": "Items per page" },
+        "total": { "type": "integer", "description": "Total number of items" },
+        "pages": { "type": "integer", "description": "Total number of pages" }
+      },
+      "type": "object"
+    },
+    "Airport": {
+      "required": ["city", "country", "iata", "latitude", "longitude", "name"],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Airport identifier",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "description": "Unique airport name",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        },
+        "city": {
+          "type": "string",
+          "description": "Airport city",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        },
+        "country": {
+          "type": "string",
+          "description": "Airport country",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        },
+        "longitude": { "type": "number", "description": "Airport longitude" },
+        "latitude": { "type": "number", "description": "Airport latitude" },
+        "iata": {
+          "type": "string",
+          "description": "Airport iata code",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        }
+      },
+      "type": "object"
+    },
+    "PaginatedAirport": {
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "List of items",
+          "items": { "$ref": "#/definitions/Airport" }
+        },
+        "pagination": {
+          "description": "Pagination details when pagination is enabled",
+          "allOf": [{ "$ref": "#/definitions/AirportPagination" }]
+        }
+      },
+      "type": "object"
+    },
+    "AirportPagination": {
+      "properties": {
+        "page": { "type": "integer", "description": "Current page number" },
+        "per_page": { "type": "integer", "description": "Items per page" },
+        "total": { "type": "integer", "description": "Total number of items" },
+        "pages": { "type": "integer", "description": "Total number of pages" }
+      },
+      "type": "object"
+    },
+    "Flight": {
+      "required": [
+        "airline_id",
+        "arrival_airport_id",
+        "arrival_terminal",
+        "departure_airport_id",
+        "departure_at",
+        "departure_terminal",
+        "number",
+        "scheduled_arrival_at"
+      ],
+      "properties": {
+        "airline_id": {
+          "type": "integer",
+          "description": "Airline identifier"
+        },
+        "number": {
+          "type": "string",
+          "description": "Flight number",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        },
+        "departure_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Departure datetime (ISO 8601)"
+        },
+        "departure_airport_id": { "type": "integer" },
+        "departure_terminal": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        },
+        "arrival_airport_id": { "type": "integer" },
+        "arrival_terminal": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": ".*\\S.*"
+        },
+        "scheduled_arrival_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Scheduled arrival datetime (ISO 8601)"
+        },
+        "departure_airport": {
+          "readOnly": true,
+          "allOf": [{ "$ref": "#/definitions/Airport" }]
+        },
+        "arrival_airport": {
+          "readOnly": true,
+          "allOf": [{ "$ref": "#/definitions/Airport" }]
+        }
+      },
+      "type": "object"
+    },
+    "PaginatedFlight": {
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "List of items",
+          "items": { "$ref": "#/definitions/Flight" }
+        },
+        "pagination": {
+          "description": "Pagination details when pagination is enabled",
+          "allOf": [{ "$ref": "#/definitions/FlightPagination" }]
+        }
+      },
+      "type": "object"
+    },
+    "FlightPagination": {
+      "properties": {
+        "page": { "type": "integer", "description": "Current page number" },
+        "per_page": { "type": "integer", "description": "Items per page" },
+        "total": { "type": "integer", "description": "Total number of items" },
+        "pages": { "type": "integer", "description": "Total number of pages" }
+      },
+      "type": "object"
+    },
+    "Itinerary": {
+      "properties": {
+        "flights": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/Flight" }
+        }
+      },
+      "type": "object"
+    }
+  },
+  "responses": {
+    "ParseError": { "description": "When a mask can't be parsed" },
+    "MaskError": { "description": "When any error occurs on mask" },
+    "BadRequest": { "description": "Bad request" },
+    "IntegrityError": { "description": "Integrity error" }
+  }
+}

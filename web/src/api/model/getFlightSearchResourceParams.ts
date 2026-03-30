@@ -7,24 +7,24 @@
  */
 
 export type GetFlightSearchResourceParams = {
-/**
- * Departure airport ID (required)
- */
-departure_airport_id?: string;
-/**
- * Arrival airport ID (required)
- */
-arrival_airport_id?: string;
-/**
- * Maximum number of stops (default: 3)
- */
-max_stops?: string;
-/**
- * Departure date for the first flight (ISO 8601, required)
- */
-departure_date?: string;
-/**
- * Restrict results to a specific airline ID (optional)
- */
-airline_id?: string;
+  /**
+   * Departure airport ID (required)
+   */
+  departure_airport_id?: string;
+  /**
+   * Arrival airport ID (required)
+   */
+  arrival_airport_id?: string;
+  /**
+   * Maximum number of stops (default: 3)
+   */
+  max_stops?: string;
+  /**
+   * Departure date for the first flight (ISO 8601, required)
+   */
+  departure_date?: string;
+  /**
+   * Restrict results to a specific airline ID (optional)
+   */
+  airline_id?: string;
 };

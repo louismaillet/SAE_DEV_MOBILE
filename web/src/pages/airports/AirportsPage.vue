@@ -1,13 +1,9 @@
 <script setup lang="ts">
-import { ref, computed, h, watch } from 'vue'
-import type { ColumnDef } from '@tanstack/vue-table'
-import {
-  FlexRender,
-  getCoreRowModel,
-  useVueTable,
-} from '@tanstack/vue-table'
-import { useQueryClient } from '@tanstack/vue-query'
-import { toast } from 'vue-sonner'
+import { ref, computed, h, watch } from "vue";
+import type { ColumnDef } from "@tanstack/vue-table";
+import { FlexRender, getCoreRowModel, useVueTable } from "@tanstack/vue-table";
+import { useQueryClient } from "@tanstack/vue-query";
+import { toast } from "vue-sonner";
 import {
   ChevronLeft,
   ChevronRight,
@@ -17,25 +13,25 @@ import {
   Plus,
   Search,
   SearchX,
-} from 'lucide-vue-next'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+} from "lucide-vue-next";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+} from "@/components/ui/dropdown-menu";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -43,192 +39,244 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { Skeleton } from '@/components/ui/skeleton'
-import AirportFormDialog from '@/components/airports/AirportFormDialog.vue'
-import DeleteConfirmDialog from '@/components/DeleteConfirmDialog.vue'
+} from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
+import AirportFormDialog from "@/components/airports/AirportFormDialog.vue";
+import DeleteConfirmDialog from "@/components/DeleteConfirmDialog.vue";
 import {
   useGetAirportListResource,
   usePostAirportListResource,
   usePutAirportResource,
   useDeleteAirportResource,
   getGetAirportListResourceQueryKey,
-} from '@/api/endpoints/airports/airports'
-import type { Airport } from '@/api/model'
+} from "@/api/endpoints/airports/airports";
+import type { Airport } from "@/api/model";
 
-const queryClient = useQueryClient()
+const queryClient = useQueryClient();
 
-const page = ref(1)
-const perPage = ref(20)
-const search = ref('')
+const page = ref(1);
+const perPage = ref(20);
+const search = ref("");
 
 const params = computed(() => ({
   page: page.value,
   per_page: perPage.value,
   ...(search.value ? { search: search.value } : {}),
-}))
+}));
 
-const { data, isPending } = useGetAirportListResource(params)
+const { data, isPending } = useGetAirportListResource(params);
 
-const airports = computed(() => data.value?.data?.items ?? [])
-const pagination = computed(() => data.value?.data?.pagination)
-const pageCount = computed(() => pagination.value?.pages ?? 1)
-const tableMinHeight = computed(() => `${perPage.value * 57}px`)
+const airports = computed(() => data.value?.data?.items ?? []);
+const pagination = computed(() => data.value?.data?.pagination);
+const pageCount = computed(() => pagination.value?.pages ?? 1);
+const tableMinHeight = computed(() => `${perPage.value * 57}px`);
 
 // Dialog state
-const formOpen = ref(false)
-const editingAirport = ref<Airport | null>(null)
-const deleteOpen = ref(false)
-const deletingAirport = ref<Airport | null>(null)
+const formOpen = ref(false);
+const editingAirport = ref<Airport | null>(null);
+const deleteOpen = ref(false);
+const deletingAirport = ref<Airport | null>(null);
 
-const createMutation = usePostAirportListResource()
-const updateMutation = usePutAirportResource()
-const deleteMutation = useDeleteAirportResource()
+const createMutation = usePostAirportListResource();
+const updateMutation = usePutAirportResource();
+const deleteMutation = useDeleteAirportResource();
 
 function openCreate() {
-  editingAirport.value = null
-  formOpen.value = true
+  editingAirport.value = null;
+  formOpen.value = true;
 }
 
 function openEdit(airport: Airport) {
-  editingAirport.value = airport
-  formOpen.value = true
+  editingAirport.value = airport;
+  formOpen.value = true;
 }
 
 function openDelete(airport: Airport) {
-  deletingAirport.value = airport
-  deleteOpen.value = true
+  deletingAirport.value = airport;
+  deleteOpen.value = true;
 }
 
-async function handleSubmit(formData: { name: string; city: string; country: string; iata: string; latitude: number; longitude: number }) {
+async function handleSubmit(formData: {
+  name: string;
+  city: string;
+  country: string;
+  iata: string;
+  latitude: number;
+  longitude: number;
+}) {
   try {
     if (editingAirport.value?.id) {
       await updateMutation.mutateAsync({
         airportId: editingAirport.value.id,
         data: formData,
-      })
-      toast.success('Aéroport mis à jour avec succès')
+      });
+      toast.success("Aéroport mis à jour avec succès");
     } else {
-      await createMutation.mutateAsync({ data: formData })
-      toast.success('Aéroport créé avec succès')
+      await createMutation.mutateAsync({ data: formData });
+      toast.success("Aéroport créé avec succès");
     }
-    formOpen.value = false
-    queryClient.invalidateQueries({ queryKey: getGetAirportListResourceQueryKey() })
+    formOpen.value = false;
+    queryClient.invalidateQueries({
+      queryKey: getGetAirportListResourceQueryKey(),
+    });
   } catch (e: unknown) {
-    toast.error(e instanceof Error ? e.message : 'Une erreur est survenue')
+    toast.error(e instanceof Error ? e.message : "Une erreur est survenue");
   }
 }
 
 async function handleDelete() {
-  if (!deletingAirport.value?.id) return
+  if (!deletingAirport.value?.id) return;
   try {
-    await deleteMutation.mutateAsync({ airportId: deletingAirport.value.id })
-    toast.success('Aéroport supprimé avec succès')
-    deleteOpen.value = false
-    queryClient.invalidateQueries({ queryKey: getGetAirportListResourceQueryKey() })
+    await deleteMutation.mutateAsync({ airportId: deletingAirport.value.id });
+    toast.success("Aéroport supprimé avec succès");
+    deleteOpen.value = false;
+    queryClient.invalidateQueries({
+      queryKey: getGetAirportListResourceQueryKey(),
+    });
   } catch (e: unknown) {
-    toast.error(e instanceof Error ? e.message : 'Une erreur est survenue')
+    toast.error(e instanceof Error ? e.message : "Une erreur est survenue");
   }
 }
 
 const columns: ColumnDef<Airport>[] = [
   {
-    accessorKey: 'id',
-    header: 'ID',
-    cell: ({ row }) => h('span', { class: 'font-medium' }, String(row.getValue('id'))),
+    accessorKey: "id",
+    header: "ID",
+    cell: ({ row }) =>
+      h("span", { class: "font-medium" }, String(row.getValue("id"))),
     enableHiding: false,
   },
   {
-    accessorKey: 'name',
-    header: 'Nom',
-    cell: ({ row }) => h('span', {}, String(row.getValue('name'))),
+    accessorKey: "name",
+    header: "Nom",
+    cell: ({ row }) => h("span", {}, String(row.getValue("name"))),
     enableHiding: false,
   },
   {
-    accessorKey: 'iata',
-    header: 'IATA',
-    cell: ({ row }) => h(Badge, { variant: 'outline' }, () => String(row.getValue('iata'))),
+    accessorKey: "iata",
+    header: "IATA",
+    cell: ({ row }) =>
+      h(Badge, { variant: "outline" }, () => String(row.getValue("iata"))),
   },
   {
-    accessorKey: 'city',
-    header: 'Ville',
-    cell: ({ row }) => h('span', {}, String(row.getValue('city'))),
+    accessorKey: "city",
+    header: "Ville",
+    cell: ({ row }) => h("span", {}, String(row.getValue("city"))),
   },
   {
-    accessorKey: 'country',
-    header: 'Pays',
-    cell: ({ row }) => h('span', {}, String(row.getValue('country'))),
+    accessorKey: "country",
+    header: "Pays",
+    cell: ({ row }) => h("span", {}, String(row.getValue("country"))),
   },
   {
-    accessorKey: 'latitude',
-    header: 'Latitude',
-    cell: ({ row }) => h('span', { class: 'font-mono text-xs' }, String(Number(row.getValue('latitude')).toFixed(4))),
+    accessorKey: "latitude",
+    header: "Latitude",
+    cell: ({ row }) =>
+      h(
+        "span",
+        { class: "font-mono text-xs" },
+        String(Number(row.getValue("latitude")).toFixed(4)),
+      ),
   },
   {
-    accessorKey: 'longitude',
-    header: 'Longitude',
-    cell: ({ row }) => h('span', { class: 'font-mono text-xs' }, String(Number(row.getValue('longitude')).toFixed(4))),
+    accessorKey: "longitude",
+    header: "Longitude",
+    cell: ({ row }) =>
+      h(
+        "span",
+        { class: "font-mono text-xs" },
+        String(Number(row.getValue("longitude")).toFixed(4)),
+      ),
   },
   {
-    id: 'actions',
+    id: "actions",
     cell: ({ row }) => {
-      const airport = row.original
-      return h('div', { class: 'flex justify-end pr-1' }, [
-        h(DropdownMenu, {}, {
-          default: () => [
-            h(DropdownMenuTrigger, { asChild: true }, {
-              default: () => h(Button, {
-                variant: 'ghost',
-                class: 'h-8 w-8 p-0',
-              }, {
-                default: () => [
-                  h('span', { class: 'sr-only' }, 'Ouvrir le menu'),
-                  h(EllipsisVertical, { class: 'h-4 w-4' }),
-                ],
-              }),
-            }),
-            h(DropdownMenuContent, { align: 'end' }, {
-              default: () => [
-                h(DropdownMenuItem, { onClick: () => openEdit(airport) }, () => 'Modifier'),
-                h(DropdownMenuSeparator),
-                h(DropdownMenuItem, {
-                  class: 'text-destructive',
-                  onClick: () => openDelete(airport),
-                }, () => 'Supprimer'),
-              ],
-            }),
-          ],
-        }),
-      ])
+      const airport = row.original;
+      return h("div", { class: "flex justify-end pr-1" }, [
+        h(
+          DropdownMenu,
+          {},
+          {
+            default: () => [
+              h(
+                DropdownMenuTrigger,
+                { asChild: true },
+                {
+                  default: () =>
+                    h(
+                      Button,
+                      {
+                        variant: "ghost",
+                        class: "h-8 w-8 p-0",
+                      },
+                      {
+                        default: () => [
+                          h("span", { class: "sr-only" }, "Ouvrir le menu"),
+                          h(EllipsisVertical, { class: "h-4 w-4" }),
+                        ],
+                      },
+                    ),
+                },
+              ),
+              h(
+                DropdownMenuContent,
+                { align: "end" },
+                {
+                  default: () => [
+                    h(
+                      DropdownMenuItem,
+                      { onClick: () => openEdit(airport) },
+                      () => "Modifier",
+                    ),
+                    h(DropdownMenuSeparator),
+                    h(
+                      DropdownMenuItem,
+                      {
+                        class: "text-destructive",
+                        onClick: () => openDelete(airport),
+                      },
+                      () => "Supprimer",
+                    ),
+                  ],
+                },
+              ),
+            ],
+          },
+        ),
+      ]);
     },
   },
-]
+];
 
 const table = useVueTable({
   get data() {
-    return airports.value
+    return airports.value;
   },
   columns,
   getCoreRowModel: getCoreRowModel(),
   manualPagination: true,
   get pageCount() {
-    return pageCount.value
+    return pageCount.value;
   },
   state: {
-    get pagination() { return { pageIndex: page.value - 1, pageSize: perPage.value } },
+    get pagination() {
+      return { pageIndex: page.value - 1, pageSize: perPage.value };
+    },
   },
-})
+});
 
 watch(perPage, () => {
-  page.value = 1
-})
+  page.value = 1;
+});
 </script>
 
 <template>
   <div class="w-full flex-col justify-start gap-6">
     <div class="flex items-center justify-between px-4 lg:px-6">
       <div class="relative">
-        <Search class="absolute left-2.5 top-2.5 size-4 text-muted-foreground" />
+        <Search
+          class="absolute left-2.5 top-2.5 size-4 text-muted-foreground"
+        />
         <Input
           v-model="search"
           placeholder="Rechercher des aéroports..."
@@ -248,8 +296,15 @@ watch(perPage, () => {
       <div class="overflow-hidden rounded-lg border">
         <Table v-if="isPending || table.getRowModel().rows.length">
           <TableHeader class="bg-muted sticky top-0 z-10">
-            <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">
-              <TableHead v-for="header in headerGroup.headers" :key="header.id" :col-span="header.colSpan">
+            <TableRow
+              v-for="headerGroup in table.getHeaderGroups()"
+              :key="headerGroup.id"
+            >
+              <TableHead
+                v-for="header in headerGroup.headers"
+                :key="header.id"
+                :col-span="header.colSpan"
+              >
                 <FlexRender
                   v-if="!header.isPlaceholder"
                   :render="header.column.columnDef.header"
@@ -260,16 +315,27 @@ watch(perPage, () => {
           </TableHeader>
           <TableBody :style="{ minHeight: tableMinHeight }">
             <template v-if="isPending">
-              <TableRow v-for="n in perPage" :key="`skeleton-${n}`" class="h-14">
+              <TableRow
+                v-for="n in perPage"
+                :key="`skeleton-${n}`"
+                class="h-14"
+              >
                 <TableCell v-for="cell in columns.length" :key="cell">
                   <Skeleton class="h-5 w-full" />
                 </TableCell>
               </TableRow>
             </template>
             <template v-else>
-              <TableRow v-for="row in table.getRowModel().rows" :key="row.id" class="h-14">
+              <TableRow
+                v-for="row in table.getRowModel().rows"
+                :key="row.id"
+                class="h-14"
+              >
                 <TableCell v-for="cell in row.getVisibleCells()" :key="cell.id">
-                  <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
+                  <FlexRender
+                    :render="cell.column.columnDef.cell"
+                    :props="cell.getContext()"
+                  />
                 </TableCell>
               </TableRow>
             </template>
@@ -291,22 +357,34 @@ watch(perPage, () => {
         </div>
         <div class="flex w-full items-center gap-8 lg:w-fit">
           <div class="hidden items-center gap-2 lg:flex">
-            <Label for="rows-per-page" class="text-sm font-medium">Lignes par page</Label>
+            <Label for="rows-per-page" class="text-sm font-medium"
+              >Lignes par page</Label
+            >
             <Select
               :model-value="String(perPage)"
-              @update:model-value="(v) => { if (v != null) perPage = Number(v) }"
+              @update:model-value="
+                (v) => {
+                  if (v != null) perPage = Number(v);
+                }
+              "
             >
               <SelectTrigger id="rows-per-page" size="sm" class="w-20">
                 <SelectValue :placeholder="String(perPage)" />
               </SelectTrigger>
               <SelectContent side="top">
-                <SelectItem v-for="size in [10, 20, 30, 50]" :key="size" :value="String(size)">
+                <SelectItem
+                  v-for="size in [10, 20, 30, 50]"
+                  :key="size"
+                  :value="String(size)"
+                >
                   {{ size }}
                 </SelectItem>
               </SelectContent>
             </Select>
           </div>
-          <div class="flex w-fit items-center justify-center text-sm font-medium">
+          <div
+            class="flex w-fit items-center justify-center text-sm font-medium"
+          >
             Page {{ page }} sur {{ pageCount }}
           </div>
           <div class="ml-auto flex items-center gap-2 lg:ml-0">
@@ -358,7 +436,9 @@ watch(perPage, () => {
     <AirportFormDialog
       :open="formOpen"
       :airport="editingAirport"
-      :loading="createMutation.isPending.value || updateMutation.isPending.value"
+      :loading="
+        createMutation.isPending.value || updateMutation.isPending.value
+      "
       @update:open="formOpen = $event"
       @submit="handleSubmit"
     />

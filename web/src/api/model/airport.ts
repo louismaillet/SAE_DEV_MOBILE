@@ -10,31 +10,31 @@ export interface Airport {
   /** Airport identifier */
   readonly id?: number;
   /**
-     * Unique airport name
-     * @minLength 1
-     * @pattern .*\S.*
-     */
+   * Unique airport name
+   * @minLength 1
+   * @pattern .*\S.*
+   */
   name: string;
   /**
-     * Airport city
-     * @minLength 1
-     * @pattern .*\S.*
-     */
+   * Airport city
+   * @minLength 1
+   * @pattern .*\S.*
+   */
   city: string;
   /**
-     * Airport country
-     * @minLength 1
-     * @pattern .*\S.*
-     */
+   * Airport country
+   * @minLength 1
+   * @pattern .*\S.*
+   */
   country: string;
   /** Airport longitude */
   longitude: number;
   /** Airport latitude */
   latitude: number;
   /**
-     * Airport iata code
-     * @minLength 1
-     * @pattern .*\S.*
-     */
+   * Airport iata code
+   * @minLength 1
+   * @pattern .*\S.*
+   */
   iata: string;
 }

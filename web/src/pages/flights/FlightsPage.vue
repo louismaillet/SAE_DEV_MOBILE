@@ -1,13 +1,9 @@
 <script setup lang="ts">
-import { ref, computed, h, watch } from 'vue'
-import type { ColumnDef } from '@tanstack/vue-table'
-import {
-  FlexRender,
-  getCoreRowModel,
-  useVueTable,
-} from '@tanstack/vue-table'
-import { useQueryClient } from '@tanstack/vue-query'
-import { toast } from 'vue-sonner'
+import { ref, computed, h, watch } from "vue";
+import type { ColumnDef } from "@tanstack/vue-table";
+import { FlexRender, getCoreRowModel, useVueTable } from "@tanstack/vue-table";
+import { useQueryClient } from "@tanstack/vue-query";
+import { toast } from "vue-sonner";
 import {
   ChevronLeft,
   ChevronRight,
@@ -15,24 +11,24 @@ import {
   ChevronsRight,
   EllipsisVertical,
   Plus,
-} from 'lucide-vue-next'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+} from "lucide-vue-next";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+} from "@/components/ui/dropdown-menu";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -40,75 +36,75 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { Skeleton } from '@/components/ui/skeleton'
-import FlightFormDialog from '@/components/flights/FlightFormDialog.vue'
-import DeleteConfirmDialog from '@/components/DeleteConfirmDialog.vue'
+} from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
+import FlightFormDialog from "@/components/flights/FlightFormDialog.vue";
+import DeleteConfirmDialog from "@/components/DeleteConfirmDialog.vue";
 import {
   useGetFlightListResource,
   usePostFlightListResource,
   usePutFlightResource,
   useDeleteFlightResource,
   getGetFlightListResourceQueryKey,
-} from '@/api/endpoints/flights/flights'
-import type { Flight } from '@/api/model'
+} from "@/api/endpoints/flights/flights";
+import type { Flight } from "@/api/model";
 
-const queryClient = useQueryClient()
+const queryClient = useQueryClient();
 
-const page = ref(1)
-const perPage = ref(20)
+const page = ref(1);
+const perPage = ref(20);
 
 const params = computed(() => ({
   page: page.value,
   per_page: perPage.value,
-}))
+}));
 
-const { data, isPending } = useGetFlightListResource(params)
+const { data, isPending } = useGetFlightListResource(params);
 
-const flights = computed(() => data.value?.data?.items ?? [])
-const pagination = computed(() => data.value?.data?.pagination)
-const pageCount = computed(() => pagination.value?.pages ?? 1)
-const tableMinHeight = computed(() => `${perPage.value * 57}px`)
+const flights = computed(() => data.value?.data?.items ?? []);
+const pagination = computed(() => data.value?.data?.pagination);
+const pageCount = computed(() => pagination.value?.pages ?? 1);
+const tableMinHeight = computed(() => `${perPage.value * 57}px`);
 
 // Dialog state
-const formOpen = ref(false)
-const editingFlight = ref<Flight | null>(null)
-const deleteOpen = ref(false)
-const deletingFlight = ref<Flight | null>(null)
+const formOpen = ref(false);
+const editingFlight = ref<Flight | null>(null);
+const deleteOpen = ref(false);
+const deletingFlight = ref<Flight | null>(null);
 
-const createMutation = usePostFlightListResource()
-const updateMutation = usePutFlightResource()
-const deleteMutation = useDeleteFlightResource()
+const createMutation = usePostFlightListResource();
+const updateMutation = usePutFlightResource();
+const deleteMutation = useDeleteFlightResource();
 
 function openCreate() {
-  editingFlight.value = null
-  formOpen.value = true
+  editingFlight.value = null;
+  formOpen.value = true;
 }
 
 function openEdit(flight: Flight) {
-  editingFlight.value = flight
-  formOpen.value = true
+  editingFlight.value = flight;
+  formOpen.value = true;
 }
 
 function openDelete(flight: Flight) {
-  deletingFlight.value = flight
-  deleteOpen.value = true
+  deletingFlight.value = flight;
+  deleteOpen.value = true;
 }
 
 function formatDate(iso: string) {
-  if (!iso) return '-'
-  return new Date(iso).toLocaleString()
+  if (!iso) return "-";
+  return new Date(iso).toLocaleString();
 }
 
 async function handleSubmit(formData: {
-  airline_id: number
-  number: string
-  departure_at: string
-  departure_airport_id: number
-  departure_terminal: string
-  arrival_airport_id: number
-  arrival_terminal: string
-  scheduled_arrival_at: string
+  airline_id: number;
+  number: string;
+  departure_at: string;
+  departure_airport_id: number;
+  departure_terminal: string;
+  arrival_airport_id: number;
+  arrival_terminal: string;
+  scheduled_arrival_at: string;
 }) {
   try {
     if (editingFlight.value) {
@@ -117,134 +113,190 @@ async function handleSubmit(formData: {
         number: editingFlight.value.number,
         departureAt: editingFlight.value.departure_at,
         data: formData,
-      })
-      toast.success('Vol mis à jour avec succès')
+      });
+      toast.success("Vol mis à jour avec succès");
     } else {
-      await createMutation.mutateAsync({ data: formData })
-      toast.success('Vol créé avec succès')
+      await createMutation.mutateAsync({ data: formData });
+      toast.success("Vol créé avec succès");
     }
-    formOpen.value = false
-    queryClient.invalidateQueries({ queryKey: getGetFlightListResourceQueryKey() })
+    formOpen.value = false;
+    queryClient.invalidateQueries({
+      queryKey: getGetFlightListResourceQueryKey(),
+    });
   } catch (e: unknown) {
-    toast.error(e instanceof Error ? e.message : 'Une erreur est survenue')
+    toast.error(e instanceof Error ? e.message : "Une erreur est survenue");
   }
 }
 
 async function handleDelete() {
-  if (!deletingFlight.value) return
+  if (!deletingFlight.value) return;
   try {
     await deleteMutation.mutateAsync({
       airlineId: deletingFlight.value.airline_id,
       number: deletingFlight.value.number,
       departureAt: deletingFlight.value.departure_at,
-    })
-    toast.success('Vol supprimé avec succès')
-    deleteOpen.value = false
-    queryClient.invalidateQueries({ queryKey: getGetFlightListResourceQueryKey() })
+    });
+    toast.success("Vol supprimé avec succès");
+    deleteOpen.value = false;
+    queryClient.invalidateQueries({
+      queryKey: getGetFlightListResourceQueryKey(),
+    });
   } catch (e: unknown) {
-    toast.error(e instanceof Error ? e.message : 'Une erreur est survenue')
+    toast.error(e instanceof Error ? e.message : "Une erreur est survenue");
   }
 }
 
 const columns: ColumnDef<Flight>[] = [
   {
-    id: 'flight',
-    header: 'Vol',
+    id: "flight",
+    header: "Vol",
     cell: ({ row }) => {
-      const flight = row.original
-      const airlineIcao = flight.departure_airport?.iata ?? `#${flight.departure_airport_id}`
-      return h('div', { class: 'flex items-center gap-2' }, [
-        h(Badge, { variant: 'outline' }, () => airlineIcao),
-        h('span', { class: 'text-muted-foreground' }, flight.number),
-      ])
+      const flight = row.original;
+      const airlineIcao =
+        flight.departure_airport?.iata ?? `#${flight.departure_airport_id}`;
+      return h("div", { class: "flex items-center gap-2" }, [
+        h(Badge, { variant: "outline" }, () => airlineIcao),
+        h("span", { class: "text-muted-foreground" }, flight.number),
+      ]);
     },
     enableHiding: false,
   },
   {
-    id: 'departure',
-    header: 'Départ',
+    id: "departure",
+    header: "Départ",
     cell: ({ row }) => {
-      const flight = row.original
-      return h('div', {}, [
-        h('p', { class: 'font-medium' }, flight.departure_airport?.name ?? `Aéroport n°${flight.departure_airport_id}`),
-        h('p', { class: 'text-sm text-muted-foreground' }, `Terminal ${flight.departure_terminal}`),
-      ])
+      const flight = row.original;
+      return h("div", {}, [
+        h(
+          "p",
+          { class: "font-medium" },
+          flight.departure_airport?.name ??
+            `Aéroport n°${flight.departure_airport_id}`,
+        ),
+        h(
+          "p",
+          { class: "text-sm text-muted-foreground" },
+          `Terminal ${flight.departure_terminal}`,
+        ),
+      ]);
     },
   },
   {
-    id: 'arrival',
-    header: 'Arrivée',
+    id: "arrival",
+    header: "Arrivée",
     cell: ({ row }) => {
-      const flight = row.original
-      return h('div', {}, [
-        h('p', { class: 'font-medium' }, flight.arrival_airport?.name ?? `Aéroport n°${flight.arrival_airport_id}`),
-        h('p', { class: 'text-sm text-muted-foreground' }, `Terminal ${flight.arrival_terminal}`),
-      ])
+      const flight = row.original;
+      return h("div", {}, [
+        h(
+          "p",
+          { class: "font-medium" },
+          flight.arrival_airport?.name ??
+            `Aéroport n°${flight.arrival_airport_id}`,
+        ),
+        h(
+          "p",
+          { class: "text-sm text-muted-foreground" },
+          `Terminal ${flight.arrival_terminal}`,
+        ),
+      ]);
     },
   },
   {
-    id: 'departure_time',
-    header: 'Heure de départ',
-    cell: ({ row }) => h('span', { class: 'text-sm' }, formatDate(row.original.departure_at)),
+    id: "departure_time",
+    header: "Heure de départ",
+    cell: ({ row }) =>
+      h("span", { class: "text-sm" }, formatDate(row.original.departure_at)),
   },
   {
-    id: 'arrival_time',
-    header: 'Heure d’arrivée',
-    cell: ({ row }) => h('span', { class: 'text-sm' }, formatDate(row.original.scheduled_arrival_at)),
+    id: "arrival_time",
+    header: "Heure d’arrivée",
+    cell: ({ row }) =>
+      h(
+        "span",
+        { class: "text-sm" },
+        formatDate(row.original.scheduled_arrival_at),
+      ),
   },
   {
-    id: 'actions',
+    id: "actions",
     cell: ({ row }) => {
-      const flight = row.original
-      return h('div', { class: 'flex justify-end pr-1' }, [
-        h(DropdownMenu, {}, {
-          default: () => [
-            h(DropdownMenuTrigger, { asChild: true }, {
-              default: () => h(Button, {
-                variant: 'ghost',
-                class: 'h-8 w-8 p-0',
-              }, {
-                default: () => [
-                  h('span', { class: 'sr-only' }, 'Ouvrir le menu'),
-                  h(EllipsisVertical, { class: 'h-4 w-4' }),
-                ],
-              }),
-            }),
-            h(DropdownMenuContent, { align: 'end' }, {
-              default: () => [
-                h(DropdownMenuItem, { onClick: () => openEdit(flight) }, () => 'Modifier'),
-                h(DropdownMenuSeparator),
-                h(DropdownMenuItem, {
-                  class: 'text-destructive',
-                  onClick: () => openDelete(flight),
-                }, () => 'Supprimer'),
-              ],
-            }),
-          ],
-        }),
-      ])
+      const flight = row.original;
+      return h("div", { class: "flex justify-end pr-1" }, [
+        h(
+          DropdownMenu,
+          {},
+          {
+            default: () => [
+              h(
+                DropdownMenuTrigger,
+                { asChild: true },
+                {
+                  default: () =>
+                    h(
+                      Button,
+                      {
+                        variant: "ghost",
+                        class: "h-8 w-8 p-0",
+                      },
+                      {
+                        default: () => [
+                          h("span", { class: "sr-only" }, "Ouvrir le menu"),
+                          h(EllipsisVertical, { class: "h-4 w-4" }),
+                        ],
+                      },
+                    ),
+                },
+              ),
+              h(
+                DropdownMenuContent,
+                { align: "end" },
+                {
+                  default: () => [
+                    h(
+                      DropdownMenuItem,
+                      { onClick: () => openEdit(flight) },
+                      () => "Modifier",
+                    ),
+                    h(DropdownMenuSeparator),
+                    h(
+                      DropdownMenuItem,
+                      {
+                        class: "text-destructive",
+                        onClick: () => openDelete(flight),
+                      },
+                      () => "Supprimer",
+                    ),
+                  ],
+                },
+              ),
+            ],
+          },
+        ),
+      ]);
     },
   },
-]
+];
 
 const table = useVueTable({
   get data() {
-    return flights.value
+    return flights.value;
   },
   columns,
   getCoreRowModel: getCoreRowModel(),
   manualPagination: true,
   get pageCount() {
-    return pageCount.value
+    return pageCount.value;
   },
   state: {
-    get pagination() { return { pageIndex: page.value - 1, pageSize: perPage.value } },
+    get pagination() {
+      return { pageIndex: page.value - 1, pageSize: perPage.value };
+    },
   },
-})
+});
 
 watch(perPage, () => {
-  page.value = 1
-})
+  page.value = 1;
+});
 </script>
 
 <template>
@@ -263,8 +315,15 @@ watch(perPage, () => {
       <div class="overflow-hidden rounded-lg border">
         <Table>
           <TableHeader class="bg-muted sticky top-0 z-10">
-            <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">
-              <TableHead v-for="header in headerGroup.headers" :key="header.id" :col-span="header.colSpan">
+            <TableRow
+              v-for="headerGroup in table.getHeaderGroups()"
+              :key="headerGroup.id"
+            >
+              <TableHead
+                v-for="header in headerGroup.headers"
+                :key="header.id"
+                :col-span="header.colSpan"
+              >
                 <FlexRender
                   v-if="!header.isPlaceholder"
                   :render="header.column.columnDef.header"
@@ -275,22 +334,37 @@ watch(perPage, () => {
           </TableHeader>
           <TableBody :style="{ minHeight: tableMinHeight }">
             <template v-if="isPending">
-              <TableRow v-for="n in perPage" :key="`skeleton-${n}`" class="h-14">
+              <TableRow
+                v-for="n in perPage"
+                :key="`skeleton-${n}`"
+                class="h-14"
+              >
                 <TableCell v-for="cell in columns.length" :key="cell">
                   <Skeleton class="h-5 w-full" />
                 </TableCell>
               </TableRow>
             </template>
             <template v-else-if="table.getRowModel().rows.length">
-              <TableRow v-for="row in table.getRowModel().rows" :key="row.id" class="h-14">
+              <TableRow
+                v-for="row in table.getRowModel().rows"
+                :key="row.id"
+                class="h-14"
+              >
                 <TableCell v-for="cell in row.getVisibleCells()" :key="cell.id">
-                  <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
+                  <FlexRender
+                    :render="cell.column.columnDef.cell"
+                    :props="cell.getContext()"
+                  />
                 </TableCell>
               </TableRow>
             </template>
             <template v-else>
               <TableRow>
-                <TableCell :col-span="columns.length" class="text-center" :style="{ height: tableMinHeight }">
+                <TableCell
+                  :col-span="columns.length"
+                  class="text-center"
+                  :style="{ height: tableMinHeight }"
+                >
                   Aucun résultat.
                 </TableCell>
               </TableRow>
@@ -306,22 +380,34 @@ watch(perPage, () => {
         </div>
         <div class="flex w-full items-center gap-8 lg:w-fit">
           <div class="hidden items-center gap-2 lg:flex">
-            <Label for="rows-per-page" class="text-sm font-medium">Lignes par page</Label>
+            <Label for="rows-per-page" class="text-sm font-medium"
+              >Lignes par page</Label
+            >
             <Select
               :model-value="String(perPage)"
-              @update:model-value="(v) => { if (v != null) perPage = Number(v) }"
+              @update:model-value="
+                (v) => {
+                  if (v != null) perPage = Number(v);
+                }
+              "
             >
               <SelectTrigger id="rows-per-page" size="sm" class="w-20">
                 <SelectValue :placeholder="String(perPage)" />
               </SelectTrigger>
               <SelectContent side="top">
-                <SelectItem v-for="size in [10, 20, 30, 50]" :key="size" :value="String(size)">
+                <SelectItem
+                  v-for="size in [10, 20, 30, 50]"
+                  :key="size"
+                  :value="String(size)"
+                >
                   {{ size }}
                 </SelectItem>
               </SelectContent>
             </Select>
           </div>
-          <div class="flex w-fit items-center justify-center text-sm font-medium">
+          <div
+            class="flex w-fit items-center justify-center text-sm font-medium"
+          >
             Page {{ page }} sur {{ pageCount }}
           </div>
           <div class="ml-auto flex items-center gap-2 lg:ml-0">
@@ -373,7 +459,9 @@ watch(perPage, () => {
     <FlightFormDialog
       :open="formOpen"
       :flight="editingFlight"
-      :loading="createMutation.isPending.value || updateMutation.isPending.value"
+      :loading="
+        createMutation.isPending.value || updateMutation.isPending.value
+      "
       @update:open="formOpen = $event"
       @submit="handleSubmit"
     />

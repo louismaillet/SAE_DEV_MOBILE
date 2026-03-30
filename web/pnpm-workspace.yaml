@@ -1,6 +1,6 @@
 allowBuilds:
-  ',': true
-  '-': true
+  ",": true
+  "-": true
   b: true
   d: true
   e: true

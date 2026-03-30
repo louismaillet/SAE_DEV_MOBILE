@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar'
-import AppSidebar from '@/components/AppSidebar.vue'
-import SiteHeader from '@/components/SiteHeader.vue'
-import { Toaster } from '@/components/ui/sonner'
-
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import AppSidebar from "@/components/AppSidebar.vue";
+import SiteHeader from "@/components/SiteHeader.vue";
+import { Toaster } from "@/components/ui/sonner";
 </script>
 
 <template>
