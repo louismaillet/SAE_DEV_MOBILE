@@ -24,6 +24,7 @@ import { Toaster } from '@/components/ui/sonner'
         </div>
       </div>
     </SidebarInset>
-    <Toaster />
   </SidebarProvider>
+
+  <Toaster />
 </template>
