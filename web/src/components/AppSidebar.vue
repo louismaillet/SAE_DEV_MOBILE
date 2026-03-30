@@ -24,12 +24,6 @@ const navItems = [
   { title: 'Aéroports', url: '/airports', icon: Building2 },
   { title: 'Vols', url: '/flights', icon: TowerControl },
 ]
-
-const secondaryItems = [
-  { title: 'Documentation', url: 'https://www.shadcn-vue.com/blocks#dashboard-01', icon: BookOpen },
-  { title: 'Support', url: '#', icon: CircleHelp },
-  { title: 'Retour', url: '#', icon: Send },
-]
 </script>
 
 <template>
@@ -65,21 +59,6 @@ const secondaryItems = [
                   <component :is="item.icon" />
                   <span>{{ item.title }}</span>
                 </RouterLink>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarGroup>
-
-      <SidebarGroup class="mt-auto">
-        <SidebarGroupContent>
-          <SidebarMenu>
-            <SidebarMenuItem v-for="item in secondaryItems" :key="item.title">
-              <SidebarMenuButton as-child>
-                <a :href="item.url" :target="item.url.startsWith('http') ? '_blank' : undefined" :rel="item.url.startsWith('http') ? 'noreferrer' : undefined">
-                  <component :is="item.icon" />
-                  <span>{{ item.title }}</span>
-                </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
