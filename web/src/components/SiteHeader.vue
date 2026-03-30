@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { Github } from 'lucide-vue-next'
+import { Github, Moon, Sun } from 'lucide-vue-next'
 import { SidebarTrigger } from '@/components/ui/sidebar'
 import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
+import { useTheme } from '@/composables/useTheme'
 
 const route = useRoute()
+const { isDark, toggleTheme } = useTheme()
 
 const pageTitle = computed(() => {
   const name = route.name as string
@@ -29,11 +31,10 @@ const pageTitle = computed(() => {
         {{ pageTitle }}
       </h1>
       <div class="ml-auto flex items-center gap-2">
-        <Button variant="ghost" size="sm" class="hidden md:inline-flex" as-child>
-          <a href="https://www.shadcn-vue.com/blocks#dashboard-01" target="_blank" rel="noreferrer">
-            <Github />
-            Source
-          </a>
+        <Button variant="ghost" size="icon" @click="toggleTheme">
+          <Sun v-if="isDark" class="size-4" />
+          <Moon v-else class="size-4" />
+          <span class="sr-only">Changer le thème</span>
         </Button>
       </div>
     </div>
