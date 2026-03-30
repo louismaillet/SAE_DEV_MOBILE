@@ -5,7 +5,10 @@
  * CRUD API for airlines, airports and flights
  * OpenAPI spec version: 1.0
  */
-import { useMutation, useQuery } from "@tanstack/vue-query";
+import {
+  useMutation,
+  useQuery
+} from '@tanstack/vue-query';
 import type {
   DataTag,
   MutationFunction,
@@ -15,608 +18,485 @@ import type {
   UseMutationOptions,
   UseMutationReturnType,
   UseQueryOptions,
-  UseQueryReturnType,
-} from "@tanstack/vue-query";
+  UseQueryReturnType
+} from '@tanstack/vue-query';
 
-import { computed, unref } from "vue";
-import type { MaybeRef } from "vue";
+import {
+  computed,
+  unref
+} from 'vue';
+import type {
+  MaybeRef
+} from 'vue';
 
 import type {
   Airline,
   GetAirlineListResourceParams,
-  PaginatedAirline,
-} from "../../model";
+  PaginatedAirline
+} from '../../model';
+
 
 // https://stackoverflow.com/questions/49579094/typescript-conditional-types-filter-out-readonly-properties-pick-only-requir/49579497#49579497
-type IfEquals<X, Y, A = X, B = never> =
-  (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y ? 1 : 2 ? A : B;
+type IfEquals<X, Y, A = X, B = never> = (<T>() => T extends X ? 1 : 2) extends <
+T,
+>() => T extends Y ? 1 : 2
+? A
+: B;
 
 type WritableKeys<T> = {
-  [P in keyof T]-?: IfEquals<
-    { [Q in P]: T[P] },
-    { -readonly [Q in P]: T[P] },
-    P
-  >;
+[P in keyof T]-?: IfEquals<
+  { [Q in P]: T[P] },
+  { -readonly [Q in P]: T[P] },
+  P
+>;
 }[keyof T];
 
-type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (
-  k: infer I,
-) => void
-  ? I
-  : never;
+type UnionToIntersection<U> =
+  (U extends any ? (k: U)=>void : never) extends ((k: infer I)=>void) ? I : never;
 type DistributeReadOnlyOverUnions<T> = T extends any ? NonReadonly<T> : never;
 
 type Writable<T> = Pick<T, WritableKeys<T>>;
-type NonReadonly<T> = [T] extends [UnionToIntersection<T>]
-  ? {
-      [P in keyof Writable<T>]: T[P] extends object
-        ? NonReadonly<NonNullable<T[P]>>
-        : T[P];
-    }
-  : DistributeReadOnlyOverUnions<T>;
+type NonReadonly<T> = [T] extends [UnionToIntersection<T>] ? {
+  [P in keyof Writable<T>]: T[P] extends object
+    ? NonReadonly<NonNullable<T[P]>>
+    : T[P];
+} : DistributeReadOnlyOverUnions<T>;
+
+
+
+
 
 export type getAirlineListResourceResponse200 = {
-  data: PaginatedAirline;
-  status: 200;
+  data: PaginatedAirline
+  status: 200
+}
+
+export type getAirlineListResourceResponseSuccess = (getAirlineListResourceResponse200) & {
+  headers: Headers;
 };
+;
 
-export type getAirlineListResourceResponseSuccess =
-  getAirlineListResourceResponse200 & {
-    headers: Headers;
-  };
-export type getAirlineListResourceResponse =
-  getAirlineListResourceResponseSuccess;
+export type getAirlineListResourceResponse = (getAirlineListResourceResponseSuccess)
 
-export const getGetAirlineListResourceUrl = (
-  params?: GetAirlineListResourceParams,
-) => {
+export const getGetAirlineListResourceUrl = (params?: GetAirlineListResourceParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/airlines/?${stringifiedParams}`
-    : `/api/airlines/`;
-};
+  return stringifiedParams.length > 0 ? `/api/airlines/?${stringifiedParams}` : `/api/airlines/`
+}
 
-export const getAirlineListResource = async (
-  params?: GetAirlineListResourceParams,
-  options?: RequestInit,
-): Promise<getAirlineListResourceResponse> => {
-  const res = await fetch(getGetAirlineListResourceUrl(params), {
+export const getAirlineListResource = async (params?: GetAirlineListResourceParams, options?: RequestInit): Promise<getAirlineListResourceResponse> => {
+
+  const res = await fetch(getGetAirlineListResourceUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
+    method: 'GET'
+
+
+  }
+)
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getAirlineListResourceResponse["data"] = body
-    ? JSON.parse(body)
-    : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as getAirlineListResourceResponse;
-};
+  const data: getAirlineListResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getAirlineListResourceResponse
+}
 
-export const getGetAirlineListResourceQueryKey = (
-  params?: MaybeRef<GetAirlineListResourceParams>,
+
+
+
+
+export const getGetAirlineListResourceQueryKey = (params?: MaybeRef<GetAirlineListResourceParams>,) => {
+    return [
+    'api','airlines', ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetAirlineListResourceQueryOptions = <TData = Awaited<ReturnType<typeof getAirlineListResource>>, TError = unknown>(params?: MaybeRef<GetAirlineListResourceParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAirlineListResource>>, TError, TData>>, fetch?: RequestInit}
 ) => {
-  return ["api", "airlines", ...(params ? [params] : [])] as const;
-};
 
-export const getGetAirlineListResourceQueryOptions = <
-  TData = Awaited<ReturnType<typeof getAirlineListResource>>,
-  TError = unknown,
->(
-  params?: MaybeRef<GetAirlineListResourceParams>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getAirlineListResource>>,
-        TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
-) => {
-  const { query: queryOptions, fetch: fetchOptions } = options ?? {};
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey = getGetAirlineListResourceQueryKey(params);
+  const queryKey =  getGetAirlineListResourceQueryKey(params);
 
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getAirlineListResource>>
-  > = ({ signal }) =>
-    getAirlineListResource(unref(params), { signal, ...fetchOptions });
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof getAirlineListResource>>,
-    TError,
-    TData
-  >;
-};
 
-export type GetAirlineListResourceQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getAirlineListResource>>
->;
-export type GetAirlineListResourceQueryError = unknown;
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAirlineListResource>>> = ({ signal }) => getAirlineListResource(unref(params), { signal, ...fetchOptions });
 
-export function useGetAirlineListResource<
-  TData = Awaited<ReturnType<typeof getAirlineListResource>>,
-  TError = unknown,
->(
-  params?: MaybeRef<GetAirlineListResourceParams>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getAirlineListResource>>,
-        TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseQueryReturnType<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
-  const queryOptions = getGetAirlineListResourceQueryOptions(params, options);
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
-  query.queryKey = unref(queryOptions).queryKey as DataTag<
-    QueryKey,
-    TData,
-    TError
-  >;
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAirlineListResource>>, TError, TData>
+}
+
+export type GetAirlineListResourceQueryResult = NonNullable<Awaited<ReturnType<typeof getAirlineListResource>>>
+export type GetAirlineListResourceQueryError = unknown
+
+
+
+export function useGetAirlineListResource<TData = Awaited<ReturnType<typeof getAirlineListResource>>, TError = unknown>(
+ params?: MaybeRef<GetAirlineListResourceParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAirlineListResource>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAirlineListResourceQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, TData, TError>;
 
   return query;
 }
+
+
+
 
 export type postAirlineListResourceResponse200 = {
-  data: Airline;
-  status: 200;
-};
+  data: Airline
+  status: 200
+}
 
 export type postAirlineListResourceResponse201 = {
-  data: void;
-  status: 201;
-};
+  data: void
+  status: 201
+}
 
-export type postAirlineListResourceResponseSuccess = (
-  | postAirlineListResourceResponse200
-  | postAirlineListResourceResponse201
-) & {
+export type postAirlineListResourceResponseSuccess = (postAirlineListResourceResponse200 | postAirlineListResourceResponse201) & {
   headers: Headers;
 };
-export type postAirlineListResourceResponse =
-  postAirlineListResourceResponseSuccess;
+;
+
+export type postAirlineListResourceResponse = (postAirlineListResourceResponseSuccess)
 
 export const getPostAirlineListResourceUrl = () => {
-  return `/api/airlines/`;
-};
 
-export const postAirlineListResource = async (
-  airline: NonReadonly<Airline>,
-  options?: RequestInit,
-): Promise<postAirlineListResourceResponse> => {
-  const res = await fetch(getPostAirlineListResourceUrl(), {
+
+
+
+  return `/api/airlines/`
+}
+
+export const postAirlineListResource = async (airline: NonReadonly<Airline>, options?: RequestInit): Promise<postAirlineListResourceResponse> => {
+
+  const res = await fetch(getPostAirlineListResourceUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(airline),
-  });
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      airline,)
+  }
+)
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postAirlineListResourceResponse["data"] = body
-    ? JSON.parse(body)
-    : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as postAirlineListResourceResponse;
-};
+  const data: postAirlineListResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as postAirlineListResourceResponse
+}
 
-export const getPostAirlineListResourceMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof postAirlineListResource>>,
-    TError,
-    { data: NonReadonly<Airline> },
-    TContext
-  >;
-  fetch?: RequestInit;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof postAirlineListResource>>,
-  TError,
-  { data: NonReadonly<Airline> },
-  TContext
-> => {
-  const mutationKey = ["postAirlineListResource"];
-  const { mutation: mutationOptions, fetch: fetchOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, fetch: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof postAirlineListResource>>,
-    { data: NonReadonly<Airline> }
-  > = (props) => {
-    const { data } = props ?? {};
 
-    return postAirlineListResource(data, fetchOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getPostAirlineListResourceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAirlineListResource>>, TError,{data: NonReadonly<Airline>}, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof postAirlineListResource>>, TError,{data: NonReadonly<Airline>}, TContext> => {
 
-export type PostAirlineListResourceMutationResult = NonNullable<
-  Awaited<ReturnType<typeof postAirlineListResource>>
->;
-export type PostAirlineListResourceMutationBody = NonReadonly<Airline>;
-export type PostAirlineListResourceMutationError = unknown;
+const mutationKey = ['postAirlineListResource'];
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
 
-export const usePostAirlineListResource = <
-  TError = unknown,
-  TContext = unknown,
->(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof postAirlineListResource>>,
-      TError,
-      { data: NonReadonly<Airline> },
-      TContext
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseMutationReturnType<
-  Awaited<ReturnType<typeof postAirlineListResource>>,
-  TError,
-  { data: NonReadonly<Airline> },
-  TContext
-> => {
-  return useMutation(
-    getPostAirlineListResourceMutationOptions(options),
-    queryClient,
-  );
-};
-export type getAirlineResourceResponse200 = {
-  data: Airline;
-  status: 200;
-};
 
-export type getAirlineResourceResponseSuccess =
-  getAirlineResourceResponse200 & {
-    headers: Headers;
-  };
-export type getAirlineResourceResponse = getAirlineResourceResponseSuccess;
 
-export const getGetAirlineResourceUrl = (airlineId: number) => {
-  return `/api/airlines/${airlineId}`;
-};
 
-export const getAirlineResource = async (
-  airlineId: number,
-  options?: RequestInit,
-): Promise<getAirlineResourceResponse> => {
-  const res = await fetch(getGetAirlineResourceUrl(airlineId), {
-    ...options,
-    method: "GET",
-  });
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postAirlineListResource>>, {data: NonReadonly<Airline>}> = (props) => {
+          const {data} = props ?? {};
 
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+          return  postAirlineListResource(data,fetchOptions)
+        }
 
-  const data: getAirlineResourceResponse["data"] = body ? JSON.parse(body) : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as getAirlineResourceResponse;
-};
 
-export const getGetAirlineResourceQueryKey = (airlineId: MaybeRef<number>) => {
-  return ["api", "airlines", airlineId] as const;
-};
 
-export const getGetAirlineResourceQueryOptions = <
-  TData = Awaited<ReturnType<typeof getAirlineResource>>,
-  TError = unknown,
->(
-  airlineId: MaybeRef<number>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getAirlineResource>>,
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PostAirlineListResourceMutationResult = NonNullable<Awaited<ReturnType<typeof postAirlineListResource>>>
+    export type PostAirlineListResourceMutationBody = NonReadonly<Airline>
+    export type PostAirlineListResourceMutationError = unknown
+
+    export const usePostAirlineListResource = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAirlineListResource>>, TError,{data: NonReadonly<Airline>}, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof postAirlineListResource>>,
         TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
+        {data: NonReadonly<Airline>},
+        TContext
+      > => {
+      return useMutation(getPostAirlineListResourceMutationOptions(options), queryClient);
+    }
+    export type getAirlineResourceResponse200 = {
+  data: Airline
+  status: 200
+}
+
+export type getAirlineResourceResponseSuccess = (getAirlineResourceResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getAirlineResourceResponse = (getAirlineResourceResponseSuccess)
+
+export const getGetAirlineResourceUrl = (airlineId: number,) => {
+
+
+
+
+  return `/api/airlines/${airlineId}`
+}
+
+export const getAirlineResource = async (airlineId: number, options?: RequestInit): Promise<getAirlineResourceResponse> => {
+
+  const res = await fetch(getGetAirlineResourceUrl(airlineId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getAirlineResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getAirlineResourceResponse
+}
+
+
+
+
+
+export const getGetAirlineResourceQueryKey = (airlineId: MaybeRef<number>,) => {
+    return [
+    'api','airlines',airlineId
+    ] as const;
+    }
+
+
+export const getGetAirlineResourceQueryOptions = <TData = Awaited<ReturnType<typeof getAirlineResource>>, TError = unknown>(airlineId: MaybeRef<number>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAirlineResource>>, TError, TData>>, fetch?: RequestInit}
 ) => {
-  const { query: queryOptions, fetch: fetchOptions } = options ?? {};
 
-  const queryKey = getGetAirlineResourceQueryKey(airlineId);
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getAirlineResource>>
-  > = ({ signal }) =>
-    getAirlineResource(unref(airlineId), { signal, ...fetchOptions });
+  const queryKey =  getGetAirlineResourceQueryKey(airlineId);
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: computed(() => !!unref(airlineId)),
-    ...queryOptions,
-  } as UseQueryOptions<
-    Awaited<ReturnType<typeof getAirlineResource>>,
-    TError,
-    TData
-  >;
-};
 
-export type GetAirlineResourceQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getAirlineResource>>
->;
-export type GetAirlineResourceQueryError = unknown;
 
-export function useGetAirlineResource<
-  TData = Awaited<ReturnType<typeof getAirlineResource>>,
-  TError = unknown,
->(
-  airlineId: MaybeRef<number>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getAirlineResource>>,
-        TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseQueryReturnType<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
-  const queryOptions = getGetAirlineResourceQueryOptions(airlineId, options);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAirlineResource>>> = ({ signal }) => getAirlineResource(unref(airlineId), { signal, ...fetchOptions });
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
-  query.queryKey = unref(queryOptions).queryKey as DataTag<
-    QueryKey,
-    TData,
-    TError
-  >;
+
+
+
+   return  { queryKey, queryFn, enabled: computed(() => !!(unref(airlineId))), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAirlineResource>>, TError, TData>
+}
+
+export type GetAirlineResourceQueryResult = NonNullable<Awaited<ReturnType<typeof getAirlineResource>>>
+export type GetAirlineResourceQueryError = unknown
+
+
+
+export function useGetAirlineResource<TData = Awaited<ReturnType<typeof getAirlineResource>>, TError = unknown>(
+ airlineId: MaybeRef<number>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAirlineResource>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetAirlineResourceQueryOptions(airlineId,options)
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, TData, TError>;
 
   return query;
 }
 
+
+
+
 export type deleteAirlineResourceResponse204 = {
-  data: void;
-  status: 204;
+  data: void
+  status: 204
+}
+
+export type deleteAirlineResourceResponseSuccess = (deleteAirlineResourceResponse204) & {
+  headers: Headers;
 };
+;
 
-export type deleteAirlineResourceResponseSuccess =
-  deleteAirlineResourceResponse204 & {
-    headers: Headers;
-  };
-export type deleteAirlineResourceResponse =
-  deleteAirlineResourceResponseSuccess;
+export type deleteAirlineResourceResponse = (deleteAirlineResourceResponseSuccess)
 
-export const getDeleteAirlineResourceUrl = (airlineId: number) => {
-  return `/api/airlines/${airlineId}`;
-};
+export const getDeleteAirlineResourceUrl = (airlineId: number,) => {
 
-export const deleteAirlineResource = async (
-  airlineId: number,
-  options?: RequestInit,
-): Promise<deleteAirlineResourceResponse> => {
-  const res = await fetch(getDeleteAirlineResourceUrl(airlineId), {
+
+
+
+  return `/api/airlines/${airlineId}`
+}
+
+export const deleteAirlineResource = async (airlineId: number, options?: RequestInit): Promise<deleteAirlineResourceResponse> => {
+
+  const res = await fetch(getDeleteAirlineResourceUrl(airlineId),
+  {
     ...options,
-    method: "DELETE",
-  });
+    method: 'DELETE'
+
+
+  }
+)
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: deleteAirlineResourceResponse["data"] = body
-    ? JSON.parse(body)
-    : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as deleteAirlineResourceResponse;
+  const data: deleteAirlineResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as deleteAirlineResourceResponse
+}
+
+
+
+
+export const getDeleteAirlineResourceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAirlineResource>>, TError,{airlineId: number}, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteAirlineResource>>, TError,{airlineId: number}, TContext> => {
+
+const mutationKey = ['deleteAirlineResource'];
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteAirlineResource>>, {airlineId: number}> = (props) => {
+          const {airlineId} = props ?? {};
+
+          return  deleteAirlineResource(airlineId,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteAirlineResourceMutationResult = NonNullable<Awaited<ReturnType<typeof deleteAirlineResource>>>
+
+    export type DeleteAirlineResourceMutationError = unknown
+
+    export const useDeleteAirlineResource = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteAirlineResource>>, TError,{airlineId: number}, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof deleteAirlineResource>>,
+        TError,
+        {airlineId: number},
+        TContext
+      > => {
+      return useMutation(getDeleteAirlineResourceMutationOptions(options), queryClient);
+    }
+    export type putAirlineResourceResponse200 = {
+  data: Airline
+  status: 200
+}
+
+export type putAirlineResourceResponseSuccess = (putAirlineResourceResponse200) & {
+  headers: Headers;
 };
+;
 
-export const getDeleteAirlineResourceMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deleteAirlineResource>>,
-    TError,
-    { airlineId: number },
-    TContext
-  >;
-  fetch?: RequestInit;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deleteAirlineResource>>,
-  TError,
-  { airlineId: number },
-  TContext
-> => {
-  const mutationKey = ["deleteAirlineResource"];
-  const { mutation: mutationOptions, fetch: fetchOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, fetch: undefined };
+export type putAirlineResourceResponse = (putAirlineResourceResponseSuccess)
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deleteAirlineResource>>,
-    { airlineId: number }
-  > = (props) => {
-    const { airlineId } = props ?? {};
+export const getPutAirlineResourceUrl = (airlineId: number,) => {
 
-    return deleteAirlineResource(airlineId, fetchOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
 
-export type DeleteAirlineResourceMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deleteAirlineResource>>
->;
 
-export type DeleteAirlineResourceMutationError = unknown;
+  return `/api/airlines/${airlineId}`
+}
 
-export const useDeleteAirlineResource = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deleteAirlineResource>>,
-      TError,
-      { airlineId: number },
-      TContext
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseMutationReturnType<
-  Awaited<ReturnType<typeof deleteAirlineResource>>,
-  TError,
-  { airlineId: number },
-  TContext
-> => {
-  return useMutation(
-    getDeleteAirlineResourceMutationOptions(options),
-    queryClient,
-  );
-};
-export type putAirlineResourceResponse200 = {
-  data: Airline;
-  status: 200;
-};
+export const putAirlineResource = async (airlineId: number,
+    airline: NonReadonly<Airline>, options?: RequestInit): Promise<putAirlineResourceResponse> => {
 
-export type putAirlineResourceResponseSuccess =
-  putAirlineResourceResponse200 & {
-    headers: Headers;
-  };
-export type putAirlineResourceResponse = putAirlineResourceResponseSuccess;
-
-export const getPutAirlineResourceUrl = (airlineId: number) => {
-  return `/api/airlines/${airlineId}`;
-};
-
-export const putAirlineResource = async (
-  airlineId: number,
-  airline: NonReadonly<Airline>,
-  options?: RequestInit,
-): Promise<putAirlineResourceResponse> => {
-  const res = await fetch(getPutAirlineResourceUrl(airlineId), {
+  const res = await fetch(getPutAirlineResourceUrl(airlineId),
+  {
     ...options,
-    method: "PUT",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(airline),
-  });
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      airline,)
+  }
+)
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: putAirlineResourceResponse["data"] = body ? JSON.parse(body) : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as putAirlineResourceResponse;
-};
+  const data: putAirlineResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as putAirlineResourceResponse
+}
 
-export const getPutAirlineResourceMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof putAirlineResource>>,
-    TError,
-    { airlineId: number; data: NonReadonly<Airline> },
-    TContext
-  >;
-  fetch?: RequestInit;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof putAirlineResource>>,
-  TError,
-  { airlineId: number; data: NonReadonly<Airline> },
-  TContext
-> => {
-  const mutationKey = ["putAirlineResource"];
-  const { mutation: mutationOptions, fetch: fetchOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, fetch: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof putAirlineResource>>,
-    { airlineId: number; data: NonReadonly<Airline> }
-  > = (props) => {
-    const { airlineId, data } = props ?? {};
 
-    return putAirlineResource(airlineId, data, fetchOptions);
-  };
 
-  return { mutationFn, ...mutationOptions };
-};
+export const getPutAirlineResourceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAirlineResource>>, TError,{airlineId: number;data: NonReadonly<Airline>}, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof putAirlineResource>>, TError,{airlineId: number;data: NonReadonly<Airline>}, TContext> => {
 
-export type PutAirlineResourceMutationResult = NonNullable<
-  Awaited<ReturnType<typeof putAirlineResource>>
->;
-export type PutAirlineResourceMutationBody = NonReadonly<Airline>;
-export type PutAirlineResourceMutationError = unknown;
+const mutationKey = ['putAirlineResource'];
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
 
-export const usePutAirlineResource = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof putAirlineResource>>,
-      TError,
-      { airlineId: number; data: NonReadonly<Airline> },
-      TContext
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseMutationReturnType<
-  Awaited<ReturnType<typeof putAirlineResource>>,
-  TError,
-  { airlineId: number; data: NonReadonly<Airline> },
-  TContext
-> => {
-  return useMutation(
-    getPutAirlineResourceMutationOptions(options),
-    queryClient,
-  );
-};
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putAirlineResource>>, {airlineId: number;data: NonReadonly<Airline>}> = (props) => {
+          const {airlineId,data} = props ?? {};
+
+          return  putAirlineResource(airlineId,data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutAirlineResourceMutationResult = NonNullable<Awaited<ReturnType<typeof putAirlineResource>>>
+    export type PutAirlineResourceMutationBody = NonReadonly<Airline>
+    export type PutAirlineResourceMutationError = unknown
+
+    export const usePutAirlineResource = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAirlineResource>>, TError,{airlineId: number;data: NonReadonly<Airline>}, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof putAirlineResource>>,
+        TError,
+        {airlineId: number;data: NonReadonly<Airline>},
+        TContext
+      > => {
+      return useMutation(getPutAirlineResourceMutationOptions(options), queryClient);
+    }

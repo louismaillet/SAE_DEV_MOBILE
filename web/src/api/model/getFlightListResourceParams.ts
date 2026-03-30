@@ -7,12 +7,16 @@
  */
 
 export type GetFlightListResourceParams = {
-  /**
-   * Page number (optional)
-   */
-  page?: number;
-  /**
-   * Items per page (optional, default: 20 when pagination is enabled)
-   */
-  per_page?: number;
+/**
+ * Page number (optional)
+ */
+page?: number;
+/**
+ * Items per page (optional, default: 20 when pagination is enabled)
+ */
+per_page?: number;
+/**
+ * Sort by a column name, prefix with - for descending
+ */
+sort?: string;
 };

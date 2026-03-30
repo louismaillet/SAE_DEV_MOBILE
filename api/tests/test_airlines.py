@@ -92,3 +92,29 @@ def test_recherche_compagnie_par_icao(client, setup_compagnie):
     resp = client.get(f"/airlines/?search={setup_compagnie['icao']}")
     data = assert_paginated_response(resp)
     assert any(item["icao"] == setup_compagnie["icao"] for item in data["items"])
+
+
+def test_compagnie_sort_name(client, flask_app):
+    with flask_app.app_context():
+        seed_database(flights_per_route=0, seed=50)
+
+    payloads = [
+        create_airline_payload(name="Zulu Sort Airline", icao="Z01"),
+        create_airline_payload(name="Alpha Sort Airline", icao="A02"),
+        create_airline_payload(name="Mike Sort Airline", icao="M03"),
+    ]
+    for payload in payloads:
+        assert_created_response(client.post("/airlines/", json=payload))
+
+    asc = assert_paginated_response(client.get("/airlines/?sort=name"))
+    asc_names = [item["name"] for item in asc["items"]]
+    assert asc_names.index("Alpha Sort Airline") < asc_names.index("Mike Sort Airline") < asc_names.index("Zulu Sort Airline")
+
+    desc = assert_paginated_response(client.get("/airlines/?sort=-name"))
+    desc_names = [item["name"] for item in desc["items"]]
+    assert desc_names.index("Zulu Sort Airline") < desc_names.index("Mike Sort Airline") < desc_names.index("Alpha Sort Airline")
+
+
+def test_compagnie_sort_invalide(client):
+    resp = client.get("/airlines/?sort=bad-field")
+    assert_bad_request(resp)

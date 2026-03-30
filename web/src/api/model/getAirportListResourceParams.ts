@@ -7,16 +7,20 @@
  */
 
 export type GetAirportListResourceParams = {
-  /**
-   * Page number (optional)
-   */
-  page?: number;
-  /**
-   * Items per page (optional, default: 20 when pagination is enabled)
-   */
-  per_page?: number;
-  /**
-   * Search by airport name, city, or country
-   */
-  search?: string;
+/**
+ * Page number (optional)
+ */
+page?: number;
+/**
+ * Items per page (optional, default: 20 when pagination is enabled)
+ */
+per_page?: number;
+/**
+ * Search by airport name, city, or country
+ */
+search?: string;
+/**
+ * Sort by a column name, prefix with - for descending
+ */
+sort?: string;
 };

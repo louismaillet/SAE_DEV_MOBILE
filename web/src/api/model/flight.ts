@@ -5,30 +5,30 @@
  * CRUD API for airlines, airports and flights
  * OpenAPI spec version: 1.0
  */
-import type { Airport } from "./airport";
+import type { Airport } from './airport';
 
 export interface Flight {
   /** Airline identifier */
   airline_id: number;
   /**
-   * Flight number
-   * @minLength 1
-   * @pattern .*\S.*
-   */
+     * Flight number
+     * @minLength 1
+     * @pattern .*\S.*
+     */
   number: string;
   /** Departure datetime (ISO 8601) */
   departure_at: string;
   departure_airport_id: number;
   /**
-   * @minLength 1
-   * @pattern .*\S.*
-   */
+     * @minLength 1
+     * @pattern .*\S.*
+     */
   departure_terminal: string;
   arrival_airport_id: number;
   /**
-   * @minLength 1
-   * @pattern .*\S.*
-   */
+     * @minLength 1
+     * @pattern .*\S.*
+     */
   arrival_terminal: string;
   /** Scheduled arrival datetime (ISO 8601) */
   scheduled_arrival_at: string;

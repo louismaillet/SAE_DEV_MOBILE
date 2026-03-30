@@ -5,7 +5,10 @@
  * CRUD API for airlines, airports and flights
  * OpenAPI spec version: 1.0
  */
-import { useMutation, useQuery } from "@tanstack/vue-query";
+import {
+  useMutation,
+  useQuery
+} from '@tanstack/vue-query';
 import type {
   DataTag,
   MutationFunction,
@@ -15,806 +18,600 @@ import type {
   UseMutationOptions,
   UseMutationReturnType,
   UseQueryOptions,
-  UseQueryReturnType,
-} from "@tanstack/vue-query";
+  UseQueryReturnType
+} from '@tanstack/vue-query';
 
-import { computed, unref } from "vue";
-import type { MaybeRef } from "vue";
+import {
+  computed,
+  unref
+} from 'vue';
+import type {
+  MaybeRef
+} from 'vue';
 
 import type {
   Flight,
   GetFlightListResourceParams,
   GetFlightSearchResourceParams,
   Itinerary,
-  PaginatedFlight,
-} from "../../model";
+  PaginatedFlight
+} from '../../model';
+
 
 // https://stackoverflow.com/questions/49579094/typescript-conditional-types-filter-out-readonly-properties-pick-only-requir/49579497#49579497
-type IfEquals<X, Y, A = X, B = never> =
-  (<T>() => T extends X ? 1 : 2) extends <T>() => T extends Y ? 1 : 2 ? A : B;
+type IfEquals<X, Y, A = X, B = never> = (<T>() => T extends X ? 1 : 2) extends <
+T,
+>() => T extends Y ? 1 : 2
+? A
+: B;
 
 type WritableKeys<T> = {
-  [P in keyof T]-?: IfEquals<
-    { [Q in P]: T[P] },
-    { -readonly [Q in P]: T[P] },
-    P
-  >;
+[P in keyof T]-?: IfEquals<
+  { [Q in P]: T[P] },
+  { -readonly [Q in P]: T[P] },
+  P
+>;
 }[keyof T];
 
-type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (
-  k: infer I,
-) => void
-  ? I
-  : never;
+type UnionToIntersection<U> =
+  (U extends any ? (k: U)=>void : never) extends ((k: infer I)=>void) ? I : never;
 type DistributeReadOnlyOverUnions<T> = T extends any ? NonReadonly<T> : never;
 
 type Writable<T> = Pick<T, WritableKeys<T>>;
-type NonReadonly<T> = [T] extends [UnionToIntersection<T>]
-  ? {
-      [P in keyof Writable<T>]: T[P] extends object
-        ? NonReadonly<NonNullable<T[P]>>
-        : T[P];
-    }
-  : DistributeReadOnlyOverUnions<T>;
+type NonReadonly<T> = [T] extends [UnionToIntersection<T>] ? {
+  [P in keyof Writable<T>]: T[P] extends object
+    ? NonReadonly<NonNullable<T[P]>>
+    : T[P];
+} : DistributeReadOnlyOverUnions<T>;
+
+
+
+
 
 export type getFlightListResourceResponse200 = {
-  data: PaginatedFlight;
-  status: 200;
+  data: PaginatedFlight
+  status: 200
+}
+
+export type getFlightListResourceResponseSuccess = (getFlightListResourceResponse200) & {
+  headers: Headers;
 };
+;
 
-export type getFlightListResourceResponseSuccess =
-  getFlightListResourceResponse200 & {
-    headers: Headers;
-  };
-export type getFlightListResourceResponse =
-  getFlightListResourceResponseSuccess;
+export type getFlightListResourceResponse = (getFlightListResourceResponseSuccess)
 
-export const getGetFlightListResourceUrl = (
-  params?: GetFlightListResourceParams,
-) => {
+export const getGetFlightListResourceUrl = (params?: GetFlightListResourceParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/flights/?${stringifiedParams}`
-    : `/api/flights/`;
-};
+  return stringifiedParams.length > 0 ? `/api/flights/?${stringifiedParams}` : `/api/flights/`
+}
 
-export const getFlightListResource = async (
-  params?: GetFlightListResourceParams,
-  options?: RequestInit,
-): Promise<getFlightListResourceResponse> => {
-  const res = await fetch(getGetFlightListResourceUrl(params), {
+export const getFlightListResource = async (params?: GetFlightListResourceParams, options?: RequestInit): Promise<getFlightListResourceResponse> => {
+
+  const res = await fetch(getGetFlightListResourceUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
+    method: 'GET'
+
+
+  }
+)
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getFlightListResourceResponse["data"] = body
-    ? JSON.parse(body)
-    : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as getFlightListResourceResponse;
-};
+  const data: getFlightListResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getFlightListResourceResponse
+}
 
-export const getGetFlightListResourceQueryKey = (
-  params?: MaybeRef<GetFlightListResourceParams>,
+
+
+
+
+export const getGetFlightListResourceQueryKey = (params?: MaybeRef<GetFlightListResourceParams>,) => {
+    return [
+    'api','flights', ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetFlightListResourceQueryOptions = <TData = Awaited<ReturnType<typeof getFlightListResource>>, TError = unknown>(params?: MaybeRef<GetFlightListResourceParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlightListResource>>, TError, TData>>, fetch?: RequestInit}
 ) => {
-  return ["api", "flights", ...(params ? [params] : [])] as const;
-};
 
-export const getGetFlightListResourceQueryOptions = <
-  TData = Awaited<ReturnType<typeof getFlightListResource>>,
-  TError = unknown,
->(
-  params?: MaybeRef<GetFlightListResourceParams>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getFlightListResource>>,
-        TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
-) => {
-  const { query: queryOptions, fetch: fetchOptions } = options ?? {};
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey = getGetFlightListResourceQueryKey(params);
+  const queryKey =  getGetFlightListResourceQueryKey(params);
 
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getFlightListResource>>
-  > = ({ signal }) =>
-    getFlightListResource(unref(params), { signal, ...fetchOptions });
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof getFlightListResource>>,
-    TError,
-    TData
-  >;
-};
 
-export type GetFlightListResourceQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getFlightListResource>>
->;
-export type GetFlightListResourceQueryError = unknown;
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getFlightListResource>>> = ({ signal }) => getFlightListResource(unref(params), { signal, ...fetchOptions });
 
-export function useGetFlightListResource<
-  TData = Awaited<ReturnType<typeof getFlightListResource>>,
-  TError = unknown,
->(
-  params?: MaybeRef<GetFlightListResourceParams>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getFlightListResource>>,
-        TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseQueryReturnType<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
-  const queryOptions = getGetFlightListResourceQueryOptions(params, options);
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
-  query.queryKey = unref(queryOptions).queryKey as DataTag<
-    QueryKey,
-    TData,
-    TError
-  >;
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getFlightListResource>>, TError, TData>
+}
+
+export type GetFlightListResourceQueryResult = NonNullable<Awaited<ReturnType<typeof getFlightListResource>>>
+export type GetFlightListResourceQueryError = unknown
+
+
+
+export function useGetFlightListResource<TData = Awaited<ReturnType<typeof getFlightListResource>>, TError = unknown>(
+ params?: MaybeRef<GetFlightListResourceParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlightListResource>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetFlightListResourceQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, TData, TError>;
 
   return query;
 }
+
+
+
 
 export type postFlightListResourceResponse200 = {
-  data: Flight;
-  status: 200;
-};
+  data: Flight
+  status: 200
+}
 
 export type postFlightListResourceResponse201 = {
-  data: void;
-  status: 201;
-};
+  data: void
+  status: 201
+}
 
-export type postFlightListResourceResponseSuccess = (
-  | postFlightListResourceResponse200
-  | postFlightListResourceResponse201
-) & {
+export type postFlightListResourceResponseSuccess = (postFlightListResourceResponse200 | postFlightListResourceResponse201) & {
   headers: Headers;
 };
-export type postFlightListResourceResponse =
-  postFlightListResourceResponseSuccess;
+;
+
+export type postFlightListResourceResponse = (postFlightListResourceResponseSuccess)
 
 export const getPostFlightListResourceUrl = () => {
-  return `/api/flights/`;
-};
 
-export const postFlightListResource = async (
-  flight: NonReadonly<Flight>,
-  options?: RequestInit,
-): Promise<postFlightListResourceResponse> => {
-  const res = await fetch(getPostFlightListResourceUrl(), {
+
+
+
+  return `/api/flights/`
+}
+
+export const postFlightListResource = async (flight: NonReadonly<Flight>, options?: RequestInit): Promise<postFlightListResourceResponse> => {
+
+  const res = await fetch(getPostFlightListResourceUrl(),
+  {
     ...options,
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    body: JSON.stringify(flight),
-  });
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      flight,)
+  }
+)
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: postFlightListResourceResponse["data"] = body
-    ? JSON.parse(body)
-    : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as postFlightListResourceResponse;
+  const data: postFlightListResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as postFlightListResourceResponse
+}
+
+
+
+
+export const getPostFlightListResourceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postFlightListResource>>, TError,{data: NonReadonly<Flight>}, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof postFlightListResource>>, TError,{data: NonReadonly<Flight>}, TContext> => {
+
+const mutationKey = ['postFlightListResource'];
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postFlightListResource>>, {data: NonReadonly<Flight>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  postFlightListResource(data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PostFlightListResourceMutationResult = NonNullable<Awaited<ReturnType<typeof postFlightListResource>>>
+    export type PostFlightListResourceMutationBody = NonReadonly<Flight>
+    export type PostFlightListResourceMutationError = unknown
+
+    export const usePostFlightListResource = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postFlightListResource>>, TError,{data: NonReadonly<Flight>}, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof postFlightListResource>>,
+        TError,
+        {data: NonReadonly<Flight>},
+        TContext
+      > => {
+      return useMutation(getPostFlightListResourceMutationOptions(options), queryClient);
+    }
+    export type getFlightSearchResourceResponse200 = {
+  data: Itinerary[]
+  status: 200
+}
+
+export type getFlightSearchResourceResponseSuccess = (getFlightSearchResourceResponse200) & {
+  headers: Headers;
 };
+;
 
-export const getPostFlightListResourceMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof postFlightListResource>>,
-    TError,
-    { data: NonReadonly<Flight> },
-    TContext
-  >;
-  fetch?: RequestInit;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof postFlightListResource>>,
-  TError,
-  { data: NonReadonly<Flight> },
-  TContext
-> => {
-  const mutationKey = ["postFlightListResource"];
-  const { mutation: mutationOptions, fetch: fetchOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, fetch: undefined };
+export type getFlightSearchResourceResponse = (getFlightSearchResourceResponseSuccess)
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof postFlightListResource>>,
-    { data: NonReadonly<Flight> }
-  > = (props) => {
-    const { data } = props ?? {};
-
-    return postFlightListResource(data, fetchOptions);
-  };
-
-  return { mutationFn, ...mutationOptions };
-};
-
-export type PostFlightListResourceMutationResult = NonNullable<
-  Awaited<ReturnType<typeof postFlightListResource>>
->;
-export type PostFlightListResourceMutationBody = NonReadonly<Flight>;
-export type PostFlightListResourceMutationError = unknown;
-
-export const usePostFlightListResource = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof postFlightListResource>>,
-      TError,
-      { data: NonReadonly<Flight> },
-      TContext
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseMutationReturnType<
-  Awaited<ReturnType<typeof postFlightListResource>>,
-  TError,
-  { data: NonReadonly<Flight> },
-  TContext
-> => {
-  return useMutation(
-    getPostFlightListResourceMutationOptions(options),
-    queryClient,
-  );
-};
-export type getFlightSearchResourceResponse200 = {
-  data: Itinerary[];
-  status: 200;
-};
-
-export type getFlightSearchResourceResponseSuccess =
-  getFlightSearchResourceResponse200 & {
-    headers: Headers;
-  };
-export type getFlightSearchResourceResponse =
-  getFlightSearchResourceResponseSuccess;
-
-export const getGetFlightSearchResourceUrl = (
-  params?: GetFlightSearchResourceParams,
-) => {
+export const getGetFlightSearchResourceUrl = (params?: GetFlightSearchResourceParams,) => {
   const normalizedParams = new URLSearchParams();
 
   Object.entries(params || {}).forEach(([key, value]) => {
+
     if (value !== undefined) {
-      normalizedParams.append(key, value === null ? "null" : value.toString());
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
     }
   });
 
   const stringifiedParams = normalizedParams.toString();
 
-  return stringifiedParams.length > 0
-    ? `/api/flights/search?${stringifiedParams}`
-    : `/api/flights/search`;
-};
+  return stringifiedParams.length > 0 ? `/api/flights/search?${stringifiedParams}` : `/api/flights/search`
+}
 
-export const getFlightSearchResource = async (
-  params?: GetFlightSearchResourceParams,
-  options?: RequestInit,
-): Promise<getFlightSearchResourceResponse> => {
-  const res = await fetch(getGetFlightSearchResourceUrl(params), {
+export const getFlightSearchResource = async (params?: GetFlightSearchResourceParams, options?: RequestInit): Promise<getFlightSearchResourceResponse> => {
+
+  const res = await fetch(getGetFlightSearchResourceUrl(params),
+  {
     ...options,
-    method: "GET",
-  });
+    method: 'GET'
+
+
+  }
+)
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getFlightSearchResourceResponse["data"] = body
-    ? JSON.parse(body)
-    : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as getFlightSearchResourceResponse;
-};
+  const data: getFlightSearchResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getFlightSearchResourceResponse
+}
 
-export const getGetFlightSearchResourceQueryKey = (
-  params?: MaybeRef<GetFlightSearchResourceParams>,
+
+
+
+
+export const getGetFlightSearchResourceQueryKey = (params?: MaybeRef<GetFlightSearchResourceParams>,) => {
+    return [
+    'api','flights','search', ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getGetFlightSearchResourceQueryOptions = <TData = Awaited<ReturnType<typeof getFlightSearchResource>>, TError = unknown>(params?: MaybeRef<GetFlightSearchResourceParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlightSearchResource>>, TError, TData>>, fetch?: RequestInit}
 ) => {
-  return ["api", "flights", "search", ...(params ? [params] : [])] as const;
-};
 
-export const getGetFlightSearchResourceQueryOptions = <
-  TData = Awaited<ReturnType<typeof getFlightSearchResource>>,
-  TError = unknown,
->(
-  params?: MaybeRef<GetFlightSearchResourceParams>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getFlightSearchResource>>,
-        TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
-) => {
-  const { query: queryOptions, fetch: fetchOptions } = options ?? {};
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey = getGetFlightSearchResourceQueryKey(params);
+  const queryKey =  getGetFlightSearchResourceQueryKey(params);
 
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getFlightSearchResource>>
-  > = ({ signal }) =>
-    getFlightSearchResource(unref(params), { signal, ...fetchOptions });
 
-  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-    Awaited<ReturnType<typeof getFlightSearchResource>>,
-    TError,
-    TData
-  >;
-};
 
-export type GetFlightSearchResourceQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getFlightSearchResource>>
->;
-export type GetFlightSearchResourceQueryError = unknown;
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getFlightSearchResource>>> = ({ signal }) => getFlightSearchResource(unref(params), { signal, ...fetchOptions });
 
-export function useGetFlightSearchResource<
-  TData = Awaited<ReturnType<typeof getFlightSearchResource>>,
-  TError = unknown,
->(
-  params?: MaybeRef<GetFlightSearchResourceParams>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getFlightSearchResource>>,
-        TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseQueryReturnType<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
-  const queryOptions = getGetFlightSearchResourceQueryOptions(params, options);
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
-  query.queryKey = unref(queryOptions).queryKey as DataTag<
-    QueryKey,
-    TData,
-    TError
-  >;
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getFlightSearchResource>>, TError, TData>
+}
+
+export type GetFlightSearchResourceQueryResult = NonNullable<Awaited<ReturnType<typeof getFlightSearchResource>>>
+export type GetFlightSearchResourceQueryError = unknown
+
+
+
+export function useGetFlightSearchResource<TData = Awaited<ReturnType<typeof getFlightSearchResource>>, TError = unknown>(
+ params?: MaybeRef<GetFlightSearchResourceParams>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlightSearchResource>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetFlightSearchResourceQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, TData, TError>;
 
   return query;
 }
+
+
+
 
 export type getFlightResourceResponse200 = {
-  data: Flight;
-  status: 200;
-};
+  data: Flight
+  status: 200
+}
 
-export type getFlightResourceResponseSuccess = getFlightResourceResponse200 & {
+export type getFlightResourceResponseSuccess = (getFlightResourceResponse200) & {
   headers: Headers;
 };
-export type getFlightResourceResponse = getFlightResourceResponseSuccess;
+;
 
-export const getGetFlightResourceUrl = (
-  airlineId: number,
-  number: string,
-  departureAt: string,
-) => {
-  return `/api/flights/${airlineId}/${number}/${departureAt}`;
-};
+export type getFlightResourceResponse = (getFlightResourceResponseSuccess)
 
-export const getFlightResource = async (
-  airlineId: number,
-  number: string,
-  departureAt: string,
-  options?: RequestInit,
-): Promise<getFlightResourceResponse> => {
-  const res = await fetch(
-    getGetFlightResourceUrl(airlineId, number, departureAt),
-    {
-      ...options,
-      method: "GET",
-    },
-  );
+export const getGetFlightResourceUrl = (airlineId: number,
+    number: string,
+    departureAt: string,) => {
+
+
+
+
+  return `/api/flights/${airlineId}/${number}/${departureAt}`
+}
+
+export const getFlightResource = async (airlineId: number,
+    number: string,
+    departureAt: string, options?: RequestInit): Promise<getFlightResourceResponse> => {
+
+  const res = await fetch(getGetFlightResourceUrl(airlineId,number,departureAt),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: getFlightResourceResponse["data"] = body ? JSON.parse(body) : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as getFlightResourceResponse;
-};
+  const data: getFlightResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as getFlightResourceResponse
+}
 
-export const getGetFlightResourceQueryKey = (
-  airlineId: MaybeRef<number>,
-  number: MaybeRef<string>,
-  departureAt: MaybeRef<string>,
+
+
+
+
+export const getGetFlightResourceQueryKey = (airlineId: MaybeRef<number>,
+    number: MaybeRef<string>,
+    departureAt: MaybeRef<string>,) => {
+    return [
+    'api','flights',airlineId,number,departureAt
+    ] as const;
+    }
+
+
+export const getGetFlightResourceQueryOptions = <TData = Awaited<ReturnType<typeof getFlightResource>>, TError = unknown>(airlineId: MaybeRef<number>,
+    number: MaybeRef<string>,
+    departureAt: MaybeRef<string>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlightResource>>, TError, TData>>, fetch?: RequestInit}
 ) => {
-  return ["api", "flights", airlineId, number, departureAt] as const;
-};
 
-export const getGetFlightResourceQueryOptions = <
-  TData = Awaited<ReturnType<typeof getFlightResource>>,
-  TError = unknown,
->(
-  airlineId: MaybeRef<number>,
-  number: MaybeRef<string>,
-  departureAt: MaybeRef<string>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getFlightResource>>,
-        TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
-) => {
-  const { query: queryOptions, fetch: fetchOptions } = options ?? {};
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
 
-  const queryKey = getGetFlightResourceQueryKey(airlineId, number, departureAt);
+  const queryKey =  getGetFlightResourceQueryKey(airlineId,number,departureAt);
 
-  const queryFn: QueryFunction<
-    Awaited<ReturnType<typeof getFlightResource>>
-  > = ({ signal }) =>
-    getFlightResource(unref(airlineId), unref(number), unref(departureAt), {
-      signal,
-      ...fetchOptions,
-    });
 
-  return {
-    queryKey,
-    queryFn,
-    enabled: computed(
-      () => !!(unref(airlineId) && unref(number) && unref(departureAt)),
-    ),
-    ...queryOptions,
-  } as UseQueryOptions<
-    Awaited<ReturnType<typeof getFlightResource>>,
-    TError,
-    TData
-  >;
-};
 
-export type GetFlightResourceQueryResult = NonNullable<
-  Awaited<ReturnType<typeof getFlightResource>>
->;
-export type GetFlightResourceQueryError = unknown;
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getFlightResource>>> = ({ signal }) => getFlightResource(unref(airlineId),unref(number),unref(departureAt), { signal, ...fetchOptions });
 
-export function useGetFlightResource<
-  TData = Awaited<ReturnType<typeof getFlightResource>>,
-  TError = unknown,
->(
-  airlineId: MaybeRef<number>,
-  number: MaybeRef<string>,
-  departureAt: MaybeRef<string>,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof getFlightResource>>,
-        TError,
-        TData
-      >
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseQueryReturnType<TData, TError> & {
-  queryKey: DataTag<QueryKey, TData, TError>;
-} {
-  const queryOptions = getGetFlightResourceQueryOptions(
-    airlineId,
-    number,
-    departureAt,
-    options,
-  );
 
-  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<
-    TData,
-    TError
-  > & { queryKey: DataTag<QueryKey, TData, TError> };
 
-  query.queryKey = unref(queryOptions).queryKey as DataTag<
-    QueryKey,
-    TData,
-    TError
-  >;
+
+
+   return  { queryKey, queryFn, enabled: computed(() => !!(unref(airlineId) && unref(number) && unref(departureAt))), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getFlightResource>>, TError, TData>
+}
+
+export type GetFlightResourceQueryResult = NonNullable<Awaited<ReturnType<typeof getFlightResource>>>
+export type GetFlightResourceQueryError = unknown
+
+
+
+export function useGetFlightResource<TData = Awaited<ReturnType<typeof getFlightResource>>, TError = unknown>(
+ airlineId: MaybeRef<number>,
+    number: MaybeRef<string>,
+    departureAt: MaybeRef<string>, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getFlightResource>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ): UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetFlightResourceQueryOptions(airlineId,number,departureAt,options)
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryReturnType<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = unref(queryOptions).queryKey as DataTag<QueryKey, TData, TError>;
 
   return query;
 }
 
+
+
+
 export type deleteFlightResourceResponse204 = {
-  data: void;
-  status: 204;
-};
+  data: void
+  status: 204
+}
 
-export type deleteFlightResourceResponseSuccess =
-  deleteFlightResourceResponse204 & {
-    headers: Headers;
-  };
-export type deleteFlightResourceResponse = deleteFlightResourceResponseSuccess;
-
-export const getDeleteFlightResourceUrl = (
-  airlineId: number,
-  number: string,
-  departureAt: string,
-) => {
-  return `/api/flights/${airlineId}/${number}/${departureAt}`;
-};
-
-export const deleteFlightResource = async (
-  airlineId: number,
-  number: string,
-  departureAt: string,
-  options?: RequestInit,
-): Promise<deleteFlightResourceResponse> => {
-  const res = await fetch(
-    getDeleteFlightResourceUrl(airlineId, number, departureAt),
-    {
-      ...options,
-      method: "DELETE",
-    },
-  );
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: deleteFlightResourceResponse["data"] = body
-    ? JSON.parse(body)
-    : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as deleteFlightResourceResponse;
-};
-
-export const getDeleteFlightResourceMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof deleteFlightResource>>,
-    TError,
-    { airlineId: number; number: string; departureAt: string },
-    TContext
-  >;
-  fetch?: RequestInit;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof deleteFlightResource>>,
-  TError,
-  { airlineId: number; number: string; departureAt: string },
-  TContext
-> => {
-  const mutationKey = ["deleteFlightResource"];
-  const { mutation: mutationOptions, fetch: fetchOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, fetch: undefined };
-
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof deleteFlightResource>>,
-    { airlineId: number; number: string; departureAt: string }
-  > = (props) => {
-    const { airlineId, number, departureAt } = props ?? {};
-
-    return deleteFlightResource(airlineId, number, departureAt, fetchOptions);
-  };
-
-  return { mutationFn, ...mutationOptions };
-};
-
-export type DeleteFlightResourceMutationResult = NonNullable<
-  Awaited<ReturnType<typeof deleteFlightResource>>
->;
-
-export type DeleteFlightResourceMutationError = unknown;
-
-export const useDeleteFlightResource = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof deleteFlightResource>>,
-      TError,
-      { airlineId: number; number: string; departureAt: string },
-      TContext
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseMutationReturnType<
-  Awaited<ReturnType<typeof deleteFlightResource>>,
-  TError,
-  { airlineId: number; number: string; departureAt: string },
-  TContext
-> => {
-  return useMutation(
-    getDeleteFlightResourceMutationOptions(options),
-    queryClient,
-  );
-};
-export type putFlightResourceResponse200 = {
-  data: Flight;
-  status: 200;
-};
-
-export type putFlightResourceResponseSuccess = putFlightResourceResponse200 & {
+export type deleteFlightResourceResponseSuccess = (deleteFlightResourceResponse204) & {
   headers: Headers;
 };
-export type putFlightResourceResponse = putFlightResourceResponseSuccess;
+;
 
-export const getPutFlightResourceUrl = (
-  airlineId: number,
-  number: string,
-  departureAt: string,
-) => {
-  return `/api/flights/${airlineId}/${number}/${departureAt}`;
-};
+export type deleteFlightResourceResponse = (deleteFlightResourceResponseSuccess)
 
-export const putFlightResource = async (
-  airlineId: number,
-  number: string,
-  departureAt: string,
-  flight: NonReadonly<Flight>,
-  options?: RequestInit,
-): Promise<putFlightResourceResponse> => {
-  const res = await fetch(
-    getPutFlightResourceUrl(airlineId, number, departureAt),
-    {
-      ...options,
-      method: "PUT",
-      headers: { "Content-Type": "application/json", ...options?.headers },
-      body: JSON.stringify(flight),
-    },
-  );
+export const getDeleteFlightResourceUrl = (airlineId: number,
+    number: string,
+    departureAt: string,) => {
+
+
+
+
+  return `/api/flights/${airlineId}/${number}/${departureAt}`
+}
+
+export const deleteFlightResource = async (airlineId: number,
+    number: string,
+    departureAt: string, options?: RequestInit): Promise<deleteFlightResourceResponse> => {
+
+  const res = await fetch(getDeleteFlightResourceUrl(airlineId,number,departureAt),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+)
 
   const body = [204, 205, 304].includes(res.status) ? null : await res.text();
 
-  const data: putFlightResourceResponse["data"] = body ? JSON.parse(body) : {};
-  return {
-    data,
-    status: res.status,
-    headers: res.headers,
-  } as putFlightResourceResponse;
-};
+  const data: deleteFlightResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as deleteFlightResourceResponse
+}
 
-export const getPutFlightResourceMutationOptions = <
-  TError = unknown,
-  TContext = unknown,
->(options?: {
-  mutation?: UseMutationOptions<
-    Awaited<ReturnType<typeof putFlightResource>>,
-    TError,
-    {
-      airlineId: number;
-      number: string;
-      departureAt: string;
-      data: NonReadonly<Flight>;
-    },
-    TContext
-  >;
-  fetch?: RequestInit;
-}): UseMutationOptions<
-  Awaited<ReturnType<typeof putFlightResource>>,
-  TError,
-  {
-    airlineId: number;
-    number: string;
-    departureAt: string;
-    data: NonReadonly<Flight>;
-  },
-  TContext
-> => {
-  const mutationKey = ["putFlightResource"];
-  const { mutation: mutationOptions, fetch: fetchOptions } = options
-    ? options.mutation &&
-      "mutationKey" in options.mutation &&
-      options.mutation.mutationKey
-      ? options
-      : { ...options, mutation: { ...options.mutation, mutationKey } }
-    : { mutation: { mutationKey }, fetch: undefined };
 
-  const mutationFn: MutationFunction<
-    Awaited<ReturnType<typeof putFlightResource>>,
-    {
-      airlineId: number;
-      number: string;
-      departureAt: string;
-      data: NonReadonly<Flight>;
+
+
+export const getDeleteFlightResourceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteFlightResource>>, TError,{airlineId: number;number: string;departureAt: string}, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteFlightResource>>, TError,{airlineId: number;number: string;departureAt: string}, TContext> => {
+
+const mutationKey = ['deleteFlightResource'];
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteFlightResource>>, {airlineId: number;number: string;departureAt: string}> = (props) => {
+          const {airlineId,number,departureAt} = props ?? {};
+
+          return  deleteFlightResource(airlineId,number,departureAt,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteFlightResourceMutationResult = NonNullable<Awaited<ReturnType<typeof deleteFlightResource>>>
+
+    export type DeleteFlightResourceMutationError = unknown
+
+    export const useDeleteFlightResource = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteFlightResource>>, TError,{airlineId: number;number: string;departureAt: string}, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof deleteFlightResource>>,
+        TError,
+        {airlineId: number;number: string;departureAt: string},
+        TContext
+      > => {
+      return useMutation(getDeleteFlightResourceMutationOptions(options), queryClient);
     }
-  > = (props) => {
-    const { airlineId, number, departureAt, data } = props ?? {};
+    export type putFlightResourceResponse200 = {
+  data: Flight
+  status: 200
+}
 
-    return putFlightResource(
-      airlineId,
-      number,
-      departureAt,
-      data,
-      fetchOptions,
-    );
-  };
-
-  return { mutationFn, ...mutationOptions };
+export type putFlightResourceResponseSuccess = (putFlightResourceResponse200) & {
+  headers: Headers;
 };
+;
 
-export type PutFlightResourceMutationResult = NonNullable<
-  Awaited<ReturnType<typeof putFlightResource>>
->;
-export type PutFlightResourceMutationBody = NonReadonly<Flight>;
-export type PutFlightResourceMutationError = unknown;
+export type putFlightResourceResponse = (putFlightResourceResponseSuccess)
 
-export const usePutFlightResource = <TError = unknown, TContext = unknown>(
-  options?: {
-    mutation?: UseMutationOptions<
-      Awaited<ReturnType<typeof putFlightResource>>,
-      TError,
-      {
-        airlineId: number;
-        number: string;
-        departureAt: string;
-        data: NonReadonly<Flight>;
-      },
-      TContext
-    >;
-    fetch?: RequestInit;
-  },
-  queryClient?: QueryClient,
-): UseMutationReturnType<
-  Awaited<ReturnType<typeof putFlightResource>>,
-  TError,
+export const getPutFlightResourceUrl = (airlineId: number,
+    number: string,
+    departureAt: string,) => {
+
+
+
+
+  return `/api/flights/${airlineId}/${number}/${departureAt}`
+}
+
+export const putFlightResource = async (airlineId: number,
+    number: string,
+    departureAt: string,
+    flight: NonReadonly<Flight>, options?: RequestInit): Promise<putFlightResourceResponse> => {
+
+  const res = await fetch(getPutFlightResourceUrl(airlineId,number,departureAt),
   {
-    airlineId: number;
-    number: string;
-    departureAt: string;
-    data: NonReadonly<Flight>;
-  },
-  TContext
-> => {
-  return useMutation(getPutFlightResourceMutationOptions(options), queryClient);
-};
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      flight,)
+  }
+)
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: putFlightResourceResponse['data'] = body ? JSON.parse(body) : {}
+  return { data, status: res.status, headers: res.headers } as putFlightResourceResponse
+}
+
+
+
+
+export const getPutFlightResourceMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putFlightResource>>, TError,{airlineId: number;number: string;departureAt: string;data: NonReadonly<Flight>}, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof putFlightResource>>, TError,{airlineId: number;number: string;departureAt: string;data: NonReadonly<Flight>}, TContext> => {
+
+const mutationKey = ['putFlightResource'];
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putFlightResource>>, {airlineId: number;number: string;departureAt: string;data: NonReadonly<Flight>}> = (props) => {
+          const {airlineId,number,departureAt,data} = props ?? {};
+
+          return  putFlightResource(airlineId,number,departureAt,data,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutFlightResourceMutationResult = NonNullable<Awaited<ReturnType<typeof putFlightResource>>>
+    export type PutFlightResourceMutationBody = NonReadonly<Flight>
+    export type PutFlightResourceMutationError = unknown
+
+    export const usePutFlightResource = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putFlightResource>>, TError,{airlineId: number;number: string;departureAt: string;data: NonReadonly<Flight>}, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationReturnType<
+        Awaited<ReturnType<typeof putFlightResource>>,
+        TError,
+        {airlineId: number;number: string;departureAt: string;data: NonReadonly<Flight>},
+        TContext
+      > => {
+      return useMutation(getPutFlightResourceMutationOptions(options), queryClient);
+    }

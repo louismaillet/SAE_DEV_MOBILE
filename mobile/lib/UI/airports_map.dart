@@ -4,7 +4,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:provider/provider.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -38,14 +37,12 @@ class _AirportsMapState extends State<AirportsMap>
     dio: Dio(BaseOptions(baseUrl: _baseUrl)),
   ).getAirportsApi();
 
-  late final _flightsApi = MyApiClient(
-    dio: Dio(BaseOptions(baseUrl: _baseUrl)),
-  ).getFlightsApi();
-
   List<Airport> _airports = [];
-  List<Flight> _flights = [];
+  final Map<int, List<Flight>> _airportFlightsCache = {};
   bool _isLoading = true;
+  bool _isLoadingAirportFlights = false;
   Airport? _selectedAirport;
+  String? _airportFlightsError;
   bool _hasShownSheetOnce = false;
   bool _isSheetExpanded = false;
 
@@ -56,7 +53,13 @@ class _AirportsMapState extends State<AirportsMap>
   AnimationController? _mapCenterAnimationController;
   Size _mapViewportSize = Size.zero;
 
-  LatLng _initialPosition = const LatLng(46.2276, 2.2137);
+  final LatLng _initialPosition = const LatLng(46.2276, 2.2137);
+
+  List<Flight> get _selectedAirportFlights {
+    final airportId = _selectedAirport?.id;
+    if (airportId == null) return const <Flight>[];
+    return _airportFlightsCache[airportId] ?? const <Flight>[];
+  }
 
   @override
   void initState() {
@@ -177,6 +180,8 @@ class _AirportsMapState extends State<AirportsMap>
         curve: Curves.easeOut,
       );
     });
+
+    _loadAirportFlights(airport);
   }
 
   void _selectAirportFromSearch(Airport airport) {
@@ -196,15 +201,12 @@ class _AirportsMapState extends State<AirportsMap>
   }
 
   Future<void> _initializeData() async {
-    await _determinePosition();
     try {
       final airportResponse = await _airportsApi.getAirportListResource();
-      final flightResponse = await _flightsApi.getFlightListResource();
 
       if (mounted) {
         setState(() {
           _airports = airportResponse.data?.items?.toList() ?? [];
-          _flights = flightResponse.data?.items?.toList() ?? [];
           _isLoading = false;
         });
       }
@@ -214,23 +216,45 @@ class _AirportsMapState extends State<AirportsMap>
     }
   }
 
-  Future<void> _determinePosition() async {
-    LocationPermission perm = await Geolocator.checkPermission();
-    if (perm == LocationPermission.denied) {
-      perm = await Geolocator.requestPermission();
+  Future<void> _loadAirportFlights(Airport airport) async {
+    final airportId = airport.id;
+    if (airportId == null) return;
+
+    final cachedFlights = _airportFlightsCache[airportId];
+    if (cachedFlights != null) {
+      if (!mounted) return;
+      setState(() {
+        _airportFlightsError = null;
+        _isLoadingAirportFlights = false;
+      });
+      return;
     }
-    if (perm == LocationPermission.whileInUse ||
-        perm == LocationPermission.always) {
-      try {
-        final pos = await Geolocator.getCurrentPosition();
-        if (mounted) {
-          setState(() {
-            _initialPosition = LatLng(pos.latitude, pos.longitude);
-          });
-        }
-      } catch (e) {
-        debugPrint('Erreur de localisation : $e');
-      }
+
+    setState(() {
+      _isLoadingAirportFlights = true;
+      _airportFlightsError = null;
+    });
+
+    try {
+      final response = await _airportsApi.getAirportFlightsResource(
+        airportId: airportId,
+        direction: 'all',
+      );
+      final flights = response.data?.items?.toList() ?? [];
+
+      if (!mounted || _selectedAirport?.id != airportId) return;
+
+      setState(() {
+        _airportFlightsCache[airportId] = flights;
+        _isLoadingAirportFlights = false;
+      });
+    } catch (e) {
+      debugPrint('Erreur API vols aéroport : $e');
+      if (!mounted || _selectedAirport?.id != airportId) return;
+      setState(() {
+        _airportFlightsError = 'Erreur lors du chargement des vols';
+        _isLoadingAirportFlights = false;
+      });
     }
   }
 
@@ -325,28 +349,21 @@ class _AirportsMapState extends State<AirportsMap>
                     snap: true,
                     snapSizes: const [_snapCollapsed, _snapExpanded],
                     builder: (context, scrollController) {
-                      final depCount = _flights
+                      final relatedFlights = _selectedAirportFlights;
+                      final depCount = relatedFlights
                           .where(
                             (f) => f.departureAirportId == _selectedAirport!.id,
                           )
                           .length;
-                      final arrCount = _flights
+                      final arrCount = relatedFlights
                           .where(
                             (f) => f.arrivalAirportId == _selectedAirport!.id,
                           )
                           .length;
-                      final related =
-                          _flights
-                              .where(
-                                (f) =>
-                                    f.departureAirportId ==
-                                        _selectedAirport!.id ||
-                                    f.arrivalAirportId == _selectedAirport!.id,
-                              )
-                              .toList()
-                            ..sort(
-                              (a, b) => a.departureAt.compareTo(b.departureAt),
-                            );
+                      final related = [...relatedFlights]
+                        ..sort(
+                          (a, b) => a.departureAt.compareTo(b.departureAt),
+                        );
 
                       return _AirportSheet(
                         scrollController: scrollController,
@@ -354,6 +371,8 @@ class _AirportsMapState extends State<AirportsMap>
                         departureCount: depCount,
                         arrivalCount: arrCount,
                         relatedFlights: related,
+                        isLoadingFlights: _isLoadingAirportFlights,
+                        flightsError: _airportFlightsError,
                         isExpanded: _isSheetExpanded,
                       );
                     },
@@ -375,6 +394,8 @@ class _AirportSheet extends StatelessWidget {
   final int departureCount;
   final int arrivalCount;
   final List<Flight> relatedFlights;
+  final bool isLoadingFlights;
+  final String? flightsError;
   final bool isExpanded;
 
   const _AirportSheet({
@@ -383,6 +404,8 @@ class _AirportSheet extends StatelessWidget {
     required this.departureCount,
     required this.arrivalCount,
     required this.relatedFlights,
+    required this.isLoadingFlights,
+    required this.flightsError,
     required this.isExpanded,
   });
 
@@ -503,7 +526,24 @@ class _AirportSheet extends StatelessWidget {
               ),
             ),
           ),
-          if (relatedFlights.isEmpty)
+          if (isLoadingFlights)
+            const Padding(
+              padding: EdgeInsets.all(20),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (flightsError != null)
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Center(
+                child: Text(
+                  flightsError!,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.error,
+                  ),
+                ),
+              ),
+            )
+          else if (relatedFlights.isEmpty)
             Padding(
               padding: const EdgeInsets.all(20),
               child: Center(

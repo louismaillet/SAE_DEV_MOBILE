@@ -7,6 +7,7 @@ from app.api.pagination import (
     paginate,
     paginated_model,
     pagination_parser,
+    parse_sort,
 )
 from app.extensions import db
 from app.models import AirlineModel
@@ -27,6 +28,12 @@ paginated_airline_model = paginated_model(ns, "Airline", airline_model)
 
 airline_list_parser = pagination_parser.copy()
 airline_list_parser.add_argument(
+    "sort",
+    type=str,
+    location="args",
+    help="Sort by id, name, or icao; prefix with - for descending",
+)
+airline_list_parser.add_argument(
     "search",
     type=str,
     location="args",
@@ -41,6 +48,15 @@ class AirlineListResource(Resource):
     def get(self):
         args = airline_list_parser.parse_args()
         page, per_page = extract_pagination(args)
+        sort = parse_sort(
+            args.get("sort"),
+            {
+                "id": AirlineModel.id,
+                "name": AirlineModel.name,
+                "icao": AirlineModel.icao,
+            },
+            "id",
+        )
         query = db.session.query(AirlineModel)
 
         search = args.get("search")
@@ -49,7 +65,7 @@ class AirlineListResource(Resource):
         if search:
             query = query.filter(AirlineModel.name.ilike(f"%{search}%"))
 
-        return paginate(query.order_by(AirlineModel.id), page, per_page)
+        return paginate(query.order_by(sort), page, per_page)
 
     @ns.expect(airline_model, validate=True)
     @ns.response(201, "Airline created")

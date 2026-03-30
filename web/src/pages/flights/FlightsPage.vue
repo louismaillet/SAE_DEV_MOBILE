@@ -40,6 +40,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import FlightFormDialog from "@/components/flights/FlightFormDialog.vue";
 import DeleteConfirmDialog from "@/components/DeleteConfirmDialog.vue";
+import { useServerSort } from "@/composables/useServerSort";
 import {
   useGetFlightListResource,
   usePostFlightListResource,
@@ -50,6 +51,13 @@ import {
 import type { Flight } from "@/api/model";
 
 const queryClient = useQueryClient();
+const { sorting, sortParam, createSortableHeader } = useServerSort({
+  flight: "number",
+  departure: "departure_airport_id",
+  arrival: "arrival_airport_id",
+  departure_time: "departure_at",
+  arrival_time: "scheduled_arrival_at",
+});
 
 const page = ref(1);
 const perPage = ref(20);
@@ -57,6 +65,7 @@ const perPage = ref(20);
 const params = computed(() => ({
   page: page.value,
   per_page: perPage.value,
+  ...(sortParam.value ? { sort: sortParam.value } : {}),
 }));
 
 const { data, isPending } = useGetFlightListResource(params);
@@ -149,7 +158,7 @@ async function handleDelete() {
 const columns: ColumnDef<Flight>[] = [
   {
     id: "flight",
-    header: "Vol",
+    header: createSortableHeader("Vol", "flight"),
     cell: ({ row }) => {
       const flight = row.original;
       const airlineIcao =
@@ -163,7 +172,7 @@ const columns: ColumnDef<Flight>[] = [
   },
   {
     id: "departure",
-    header: "Départ",
+    header: createSortableHeader("Départ", "departure"),
     cell: ({ row }) => {
       const flight = row.original;
       return h("div", {}, [
@@ -183,7 +192,7 @@ const columns: ColumnDef<Flight>[] = [
   },
   {
     id: "arrival",
-    header: "Arrivée",
+    header: createSortableHeader("Arrivée", "arrival"),
     cell: ({ row }) => {
       const flight = row.original;
       return h("div", {}, [
@@ -203,13 +212,13 @@ const columns: ColumnDef<Flight>[] = [
   },
   {
     id: "departure_time",
-    header: "Heure de départ",
+    header: createSortableHeader("Heure de départ", "departure_time"),
     cell: ({ row }) =>
       h("span", { class: "text-sm" }, formatDate(row.original.departure_at)),
   },
   {
     id: "arrival_time",
-    header: "Heure d’arrivée",
+    header: createSortableHeader("Heure d’arrivée", "arrival_time"),
     cell: ({ row }) =>
       h(
         "span",
@@ -219,6 +228,7 @@ const columns: ColumnDef<Flight>[] = [
   },
   {
     id: "actions",
+    enableSorting: false,
     cell: ({ row }) => {
       const flight = row.original;
       return h("div", { class: "flex justify-end pr-1" }, [
@@ -284,10 +294,14 @@ const table = useVueTable({
   columns,
   getCoreRowModel: getCoreRowModel(),
   manualPagination: true,
+  manualSorting: true,
   get pageCount() {
     return pageCount.value;
   },
   state: {
+    get sorting() {
+      return sorting.value;
+    },
     get pagination() {
       return { pageIndex: page.value - 1, pageSize: perPage.value };
     },
@@ -295,6 +309,10 @@ const table = useVueTable({
 });
 
 watch(perPage, () => {
+  page.value = 1;
+});
+
+watch(sorting, () => {
   page.value = 1;
 });
 </script>
