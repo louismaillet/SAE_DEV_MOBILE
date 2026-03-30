@@ -3,7 +3,7 @@ import 'package:my_api_client/my_api_client.dart';
 import 'package:timezone/timezone.dart' as tz;
 import '../model/bookmarked_itinerary.dart';
 import '../repository/bookmark_repository.dart';
-import '../repository/notification_preferences.dart';
+import '../repository/settingsRepository.dart';
 
 /// Manages push notifications for flight departure alerts
 class NotificationService {
@@ -19,7 +19,9 @@ class NotificationService {
   }
 
   Future<void> initialize() async {
-    const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const initSettings = InitializationSettings(android: androidSettings);
     await _plugin.initialize(initSettings);
   }
@@ -36,8 +38,9 @@ class NotificationService {
 
     for (final bookmark in bookmarks) {
       for (final flight in bookmark.flights) {
-        final notificationTime =
-            flight.departureAt.subtract(Duration(hours: hoursBeforeFlight));
+        final notificationTime = flight.departureAt.subtract(
+          Duration(hours: hoursBeforeFlight),
+        );
 
         if (notificationTime.isAfter(now) &&
             notificationTime.isBefore(now.add(const Duration(days: 30)))) {

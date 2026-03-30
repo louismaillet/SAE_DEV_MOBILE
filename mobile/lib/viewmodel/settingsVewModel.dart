@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../repository/settingsRepository.dart';
-import '../repository/notification_preferences.dart';
 import '../service/notification_service.dart';
 
 class SettingViewModel extends ChangeNotifier {
@@ -47,10 +46,10 @@ class SettingViewModel extends ChangeNotifier {
 
   Future<void> getSettings() async {
     _isDark = await SettingRepository().getSettings();
-    _notificationsEnabled =
-        await _notificationPreferences.isNotificationsEnabled();
-    _hoursBeforeNotification =
-        await _notificationPreferences.getHoursBeforeNotification();
+    _notificationsEnabled = await _notificationPreferences
+        .isNotificationsEnabled();
+    _hoursBeforeNotification = await _notificationPreferences
+        .getHoursBeforeNotification();
     notifyListeners();
   }
 }
