@@ -3,10 +3,10 @@ from flask import request
 from flask_restx import Namespace, Resource, fields
 
 from app.api.pagination import (
-    get_pagination_params,
+    extract_pagination,
     paginate,
     paginated_model,
-    pagination_params,
+    pagination_parser,
 )
 from app.extensions import db
 from app.models import AirlineModel
@@ -25,27 +25,29 @@ airline_model = ns.model(
 
 paginated_airline_model = paginated_model(ns, "Airline", airline_model)
 
-airline_list_params = {
-    **pagination_params,
-    "search": {
-        "description": "Search by airline name",
-        "type": "string",
-    },
-}
+airline_list_parser = pagination_parser.copy()
+airline_list_parser.add_argument(
+    "search",
+    type=str,
+    location="args",
+    help="Search by airline name",
+)
+
 
 @ns.route("/")
 class AirlineListResource(Resource):
-    @ns.doc(params=airline_list_params)
+    @ns.expect(airline_list_parser)
     @ns.marshal_with(paginated_airline_model)
     def get(self):
-        page, per_page = get_pagination_params()
+        args = airline_list_parser.parse_args()
+        page, per_page = extract_pagination(args)
         query = db.session.query(AirlineModel)
 
-        search = request.args.get("search", type=str)
-        if search is not None:
+        search = args.get("search")
+        if search:
             search = search.strip()
-            if search:
-                query = query.filter(AirlineModel.name.ilike(f"%{search}%"))
+        if search:
+            query = query.filter(AirlineModel.name.ilike(f"%{search}%"))
 
         return paginate(query.order_by(AirlineModel.id), page, per_page)
 
