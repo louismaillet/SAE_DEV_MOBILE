@@ -196,31 +196,33 @@ const columns: ColumnDef<Flight>[] = [
     id: 'actions',
     cell: ({ row }) => {
       const flight = row.original
-      return h(DropdownMenu, {}, {
-        default: () => [
-          h(DropdownMenuTrigger, { asChild: true }, {
-            default: () => h(Button, {
-              variant: 'ghost',
-              class: 'h-8 w-8 p-0',
-            }, {
+      return h('div', { class: 'flex justify-end pr-1' }, [
+        h(DropdownMenu, {}, {
+          default: () => [
+            h(DropdownMenuTrigger, { asChild: true }, {
+              default: () => h(Button, {
+                variant: 'ghost',
+                class: 'h-8 w-8 p-0',
+              }, {
+                default: () => [
+                  h('span', { class: 'sr-only' }, 'Ouvrir le menu'),
+                  h(EllipsisVertical, { class: 'h-4 w-4' }),
+                ],
+              }),
+            }),
+            h(DropdownMenuContent, { align: 'end' }, {
               default: () => [
-                h('span', { class: 'sr-only' }, 'Ouvrir le menu'),
-                h(EllipsisVertical, { class: 'h-4 w-4' }),
+                h(DropdownMenuItem, { onClick: () => openEdit(flight) }, () => 'Modifier'),
+                h(DropdownMenuSeparator),
+                h(DropdownMenuItem, {
+                  class: 'text-destructive',
+                  onClick: () => openDelete(flight),
+                }, () => 'Supprimer'),
               ],
             }),
-          }),
-          h(DropdownMenuContent, { align: 'end' }, {
-            default: () => [
-              h(DropdownMenuItem, { onClick: () => openEdit(flight) }, () => 'Modifier'),
-              h(DropdownMenuSeparator),
-              h(DropdownMenuItem, {
-                class: 'text-destructive',
-                onClick: () => openDelete(flight),
-              }, () => 'Supprimer'),
-            ],
-          }),
-        ],
-      })
+          ],
+        }),
+      ])
     },
   },
 ]

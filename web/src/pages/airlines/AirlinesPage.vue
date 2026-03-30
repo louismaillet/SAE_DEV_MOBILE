@@ -16,6 +16,7 @@ import {
   EllipsisVertical,
   Plus,
   Search,
+  SearchX,
 } from 'lucide-vue-next'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -153,31 +154,33 @@ const columns: ColumnDef<Airline>[] = [
     id: 'actions',
     cell: ({ row }) => {
       const airline = row.original
-      return h(DropdownMenu, {}, {
-        default: () => [
-          h(DropdownMenuTrigger, { asChild: true }, {
-            default: () => h(Button, {
-              variant: 'ghost',
-              class: 'h-8 w-8 p-0',
-            }, {
+      return h('div', { class: 'flex justify-end pr-1' }, [
+        h(DropdownMenu, {}, {
+          default: () => [
+            h(DropdownMenuTrigger, { asChild: true }, {
+              default: () => h(Button, {
+                variant: 'ghost',
+                class: 'h-8 w-8 p-0',
+              }, {
+                default: () => [
+                  h('span', { class: 'sr-only' }, 'Ouvrir le menu'),
+                  h(EllipsisVertical, { class: 'h-4 w-4' }),
+                ],
+              }),
+            }),
+            h(DropdownMenuContent, { align: 'end' }, {
               default: () => [
-                h('span', { class: 'sr-only' }, 'Ouvrir le menu'),
-                h(EllipsisVertical, { class: 'h-4 w-4' }),
+                h(DropdownMenuItem, { onClick: () => openEdit(airline) }, () => 'Modifier'),
+                h(DropdownMenuSeparator),
+                h(DropdownMenuItem, {
+                  class: 'text-destructive',
+                  onClick: () => openDelete(airline),
+                }, () => 'Supprimer'),
               ],
             }),
-          }),
-          h(DropdownMenuContent, { align: 'end' }, {
-            default: () => [
-              h(DropdownMenuItem, { onClick: () => openEdit(airline) }, () => 'Modifier'),
-              h(DropdownMenuSeparator),
-              h(DropdownMenuItem, {
-                class: 'text-destructive',
-                onClick: () => openDelete(airline),
-              }, () => 'Supprimer'),
-            ],
-          }),
-        ],
-      })
+          ],
+        }),
+      ])
     },
   },
 ]
@@ -225,7 +228,7 @@ watch(perPage, () => {
 
     <div class="relative flex flex-col gap-4 overflow-auto px-4 lg:px-6">
       <div class="overflow-hidden rounded-lg border">
-        <Table>
+        <Table v-if="isPending || table.getRowModel().rows.length">
           <TableHeader class="bg-muted sticky top-0 z-10">
             <TableRow v-for="headerGroup in table.getHeaderGroups()" :key="headerGroup.id">
               <TableHead v-for="header in headerGroup.headers" :key="header.id" :col-span="header.colSpan">
@@ -245,22 +248,22 @@ watch(perPage, () => {
                 </TableCell>
               </TableRow>
             </template>
-            <template v-else-if="table.getRowModel().rows.length">
+            <template v-else>
               <TableRow v-for="row in table.getRowModel().rows" :key="row.id" class="h-14">
                 <TableCell v-for="cell in row.getVisibleCells()" :key="cell.id">
                   <FlexRender :render="cell.column.columnDef.cell" :props="cell.getContext()" />
                 </TableCell>
               </TableRow>
             </template>
-            <template v-else>
-              <TableRow>
-                <TableCell :col-span="columns.length" class="text-center" :style="{ height: tableMinHeight }">
-                  Aucun résultat.
-                </TableCell>
-              </TableRow>
-            </template>
           </TableBody>
         </Table>
+        <div
+          v-else
+          class="text-muted-foreground flex min-h-56 flex-col items-center justify-center gap-3 px-6 text-center"
+        >
+          <SearchX class="size-8" />
+          <p>Aucune compagnie trouvée.</p>
+        </div>
       </div>
 
       <!-- Pagination -->
