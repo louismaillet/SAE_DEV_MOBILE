@@ -105,7 +105,7 @@ function handleSubmit() {
             <Input
               id="name"
               v-model="form.name"
-              placeholder="Nom de l\'aéroport"
+              placeholder="Nom de l'aéroport"
               required
             />
           </div>
