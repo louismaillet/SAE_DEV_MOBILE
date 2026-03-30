@@ -1,5 +1,105 @@
-# Vue 3 + TypeScript + Vite
+# Web - Interface SAE Flight Management
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Interface web SPA pour la recherche et gestion de vols aériens.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+## Démarrage
+
+### Installation
+
+```bash
+cd web
+
+# Installer les dépendances
+pnpm install
+# ou
+npm install
+```
+
+### Développement
+
+```bash
+pnpm dev
+# ou
+npm run dev
+```
+
+L'application sera disponible sur `http://localhost:5173`
+
+## Structure du projet
+
+```
+src/
+├── main.ts                    # Point d'entrée
+├── App.vue                    # Composant racine
+├── router/                    # Configuration du routage Vue Router
+│   └── index.ts
+├── pages/                     # Pages de l'application
+│   ├── Home.vue
+│   ├── Flights.vue
+│   ├── Airlines.vue
+│   ├── Airports.vue
+│   └── ...
+├── components/                # Composants réutilisables
+│   ├── FlightCard.vue
+│   ├── SearchForm.vue
+│   ├── Navigation.vue
+│   └── ...
+├── composables/               # Logique réutilisable (Composition API)
+│   ├── useFlights.ts
+│   ├── useAirlines.ts
+│   ├── useAirports.ts
+│   └── ...
+├── api/                       # Client API généré avec Orval
+│   ├── client/
+│   └── types/
+├── assets/                    # Images, styles globaux
+│   └── styles/
+└── lib/                       # Utilitaires et helpers
+```
+
+---
+
+## Architecture
+
+### Composition API + TypeScript
+
+L'application utilise la Composition API de Vue avec TypeScript pour une meilleure réutilisabilité et typage.
+
+**Composables** : Logique métier encapsulée et réutilisable
+
+```typescript
+import { useFlights } from '@/composables/useFlights'
+
+const { flights, loading, searchFlights } = useFlights()
+```
+
+**Composants** : UI réutilisables avec slots et props typées
+
+```vue
+<template>
+  <FlightCard :flight="flight" @select="selectFlight" />
+</template>
+```
+
+---
+
+### Routeur
+
+Le routeur est configuré dans `src/router/index.ts`
+
+Routes principales :
+
+- `/` - Accueil
+- `/flights` - Recherche de vols
+- `/airlines` - Gestion des compagnies
+- `/airports` - Gestion des aéroports
+
+---
+
+## Ressources
+
+- [Vue 3 Documentation](https://vuejs.org)
+- [TypeScript in Vue](https://vuejs.org/guide/typescript/overview.html)
+- [Vite](https://vitejs.dev)
+- [Vue Router](https://router.vuejs.org)
+- [Composition API](https://vuejs.org/guide/extras/composition-api-faq.html)
