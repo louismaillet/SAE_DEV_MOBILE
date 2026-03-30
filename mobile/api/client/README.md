@@ -91,9 +91,11 @@ Class | Method | HTTP request | Description
  - [Flight](doc/Flight.md)
  - [FlightPagination](doc/FlightPagination.md)
  - [Itinerary](doc/Itinerary.md)
+ - [ItinerarySearchPagination](doc/ItinerarySearchPagination.md)
  - [PaginatedAirline](doc/PaginatedAirline.md)
  - [PaginatedAirport](doc/PaginatedAirport.md)
  - [PaginatedFlight](doc/PaginatedFlight.md)
+ - [PaginatedItinerarySearch](doc/PaginatedItinerarySearch.md)
 
 
 ## Documentation For Authorization

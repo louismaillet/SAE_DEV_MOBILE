@@ -8,11 +8,10 @@ import 'package:built_value/json_object.dart';
 import 'package:built_value/serializer.dart';
 import 'package:dio/dio.dart';
 
-import 'package:built_collection/built_collection.dart';
 import 'package:my_api_client/src/api_util.dart';
 import 'package:my_api_client/src/model/flight.dart';
-import 'package:my_api_client/src/model/itinerary.dart';
 import 'package:my_api_client/src/model/paginated_flight.dart';
+import 'package:my_api_client/src/model/paginated_itinerary_search.dart';
 
 class FlightsApi {
 
@@ -245,10 +244,12 @@ class FlightsApi {
   /// 
   ///
   /// Parameters:
+  /// * [page] - Page number (optional)
+  /// * [perPage] - Items per page (optional, default: 20 when pagination is enabled)
   /// * [departureAirportId] - Departure airport ID (required)
   /// * [arrivalAirportId] - Arrival airport ID (required)
   /// * [maxStops] - Maximum number of stops (default: 3)
-  /// * [departureDate] - Departure date for the first flight (ISO 8601, optional)
+  /// * [departureDate] - Departure date for the first flight (ISO 8601, required)
   /// * [airlineId] - Restrict results to a specific airline ID (optional)
   /// * [xFields] - An optional fields mask
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
@@ -258,9 +259,11 @@ class FlightsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BuiltList<Itinerary>] as data
+  /// Returns a [Future] containing a [Response] with a [PaginatedItinerarySearch] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuiltList<Itinerary>>> getFlightSearchResource({ 
+  Future<Response<PaginatedItinerarySearch>> getFlightSearchResource({ 
+    int? page,
+    int? perPage,
     String? departureAirportId,
     String? arrivalAirportId,
     String? maxStops,
@@ -289,6 +292,8 @@ class FlightsApi {
     );
 
     final _queryParameters = <String, dynamic>{
+      if (page != null) r'page': encodeQueryParameter(_serializers, page, const FullType(int)),
+      if (perPage != null) r'per_page': encodeQueryParameter(_serializers, perPage, const FullType(int)),
       if (departureAirportId != null) r'departure_airport_id': encodeQueryParameter(_serializers, departureAirportId, const FullType(String)),
       if (arrivalAirportId != null) r'arrival_airport_id': encodeQueryParameter(_serializers, arrivalAirportId, const FullType(String)),
       if (maxStops != null) r'max_stops': encodeQueryParameter(_serializers, maxStops, const FullType(String)),
@@ -305,14 +310,14 @@ class FlightsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BuiltList<Itinerary>? _responseData;
+    PaginatedItinerarySearch? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(BuiltList, [FullType(Itinerary)]),
-      ) as BuiltList<Itinerary>;
+        specifiedType: const FullType(PaginatedItinerarySearch),
+      ) as PaginatedItinerarySearch;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -324,7 +329,7 @@ class FlightsApi {
       );
     }
 
-    return Response<BuiltList<Itinerary>>(
+    return Response<PaginatedItinerarySearch>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
