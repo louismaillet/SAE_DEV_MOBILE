@@ -16,7 +16,7 @@ class FlightSearchPanel extends StatelessWidget {
     this.onSearch,
     this.onClearDate,
     this.onSwapAirports,
-    this.maxStops,
+    this.maxStops = 0,
     this.onMaxStopsChanged,
     this.showMaxStops = false,
     this.isSearching = false,
@@ -201,7 +201,6 @@ class FlightSearchPanel extends StatelessWidget {
             width: double.infinity,
             child: SegmentedButton<int?>(
               segments: const [
-                ButtonSegment(value: null, label: Text('Tous')),
                 ButtonSegment(value: 0, label: Text('Direct')),
                 ButtonSegment(value: 1, label: Text('1 max')),
                 ButtonSegment(value: 2, label: Text('2 max')),
