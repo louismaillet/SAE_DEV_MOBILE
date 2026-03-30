@@ -22,7 +22,7 @@ class SearchPage extends StatefulWidget {
     this.initialArrival,
     this.initialDate,
     this.initialArrivalCity,
-    this.initialMaxStops,
+    this.initialMaxStops = 0,
   });
 
   @override
@@ -68,7 +68,7 @@ class _SearchPageState extends State<SearchPage> {
     _selectedDeparture = widget.initialDeparture;
     _selectedArrival = widget.initialArrival;
     _selectedDepartureDate = widget.initialDate;
-    _maxStops = widget.initialMaxStops;
+    _maxStops = widget.initialMaxStops ?? 0;
 
     if (widget.initialArrivalCity != null && _selectedArrival == null) {
       _lookupArrivalCity(widget.initialArrivalCity!);
