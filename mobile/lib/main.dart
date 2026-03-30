@@ -10,6 +10,7 @@ import 'package:sae_dev_mobile/UI/itinerary_detail.dart';
 import 'package:sae_dev_mobile/UI/settings.dart';
 import 'package:sae_dev_mobile/viewmodel/bookmark_view_model.dart';
 import 'package:sae_dev_mobile/viewmodel/settingsVewModel.dart';
+import 'package:sae_dev_mobile/service/notification_service.dart';
 
 final GoRouter _router = GoRouter(
   initialLocation: '/',
@@ -38,13 +39,28 @@ final GoRouter _router = GoRouter(
   ],
 );
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final notificationService = NotificationService();
+  await notificationService.initialize();
   runApp(const App());
 }
 
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key});
+
+  @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NotificationService().checkAndScheduleNotifications();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
