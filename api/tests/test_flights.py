@@ -163,7 +163,8 @@ def test_recherche_vols_pagination(client, setup_db):
     assert data["pagination"] == {
         "page": 2,
         "per_page": 1,
-        "has_next": True,
+        "total": 3,
+        "pages": 3,
     }
 
 
@@ -206,7 +207,8 @@ def test_recherche_vols_derniere_page_indique_absence_suivant(client, setup_db):
     assert data["pagination"] == {
         "page": 2,
         "per_page": 1,
-        "has_next": False,
+        "total": 2,
+        "pages": 2,
     }
 
 
