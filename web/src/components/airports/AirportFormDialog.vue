@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, watch } from 'vue'
+import { computed, reactive, watch } from 'vue'
 import {
   Dialog,
   DialogContent,
@@ -11,6 +11,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import OsmLocationPicker from '@/components/maps/OsmLocationPicker.vue'
 import type { Airport } from '@/api/model'
 
 const props = defineProps<{
@@ -32,6 +33,8 @@ const form = reactive({
   latitude: 0,
   longitude: 0,
 })
+
+const hasSelectedPosition = computed(() => !!props.airport || Number(form.latitude) !== 0 || Number(form.longitude) !== 0)
 
 watch(
   () => props.open,
@@ -68,7 +71,7 @@ function handleSubmit() {
 
 <template>
   <Dialog :open="open" @update:open="emit('update:open', $event)">
-    <DialogContent class="sm:max-w-lg">
+    <DialogContent class="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
       <DialogHeader>
         <DialogTitle>{{ airport ? 'Modifier l\'aéroport' : 'Créer un aéroport' }}</DialogTitle>
         <DialogDescription>
@@ -76,7 +79,7 @@ function handleSubmit() {
         </DialogDescription>
       </DialogHeader>
       <form class="grid gap-4" @submit.prevent="handleSubmit">
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="grid gap-2">
             <Label for="name">Nom</Label>
             <Input id="name" v-model="form.name" placeholder="Nom de l\'aéroport" required />
@@ -86,7 +89,7 @@ function handleSubmit() {
             <Input id="iata" v-model="form.iata" placeholder="ex. CDG" required />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="grid gap-2">
             <Label for="city">Ville</Label>
             <Input id="city" v-model="form.city" placeholder="Ville" required />
@@ -96,15 +99,28 @@ function handleSubmit() {
             <Input id="country" v-model="form.country" placeholder="Pays" required />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="grid gap-2">
             <Label for="latitude">Latitude</Label>
-            <Input id="latitude" v-model="form.latitude" type="number" step="any" required />
+            <Input id="latitude" v-model.number="form.latitude" type="number" step="any" required />
           </div>
           <div class="grid gap-2">
             <Label for="longitude">Longitude</Label>
-            <Input id="longitude" v-model="form.longitude" type="number" step="any" required />
+            <Input id="longitude" v-model.number="form.longitude" type="number" step="any" required />
           </div>
+        </div>
+        <div class="grid gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <Label>Position sur la carte</Label>
+            <span class="text-muted-foreground text-xs">Cliquez sur la carte ou déplacez le marqueur.</span>
+          </div>
+          <OsmLocationPicker
+            :visible="open"
+            :latitude="hasSelectedPosition ? Number(form.latitude) : null"
+            :longitude="hasSelectedPosition ? Number(form.longitude) : null"
+            @update:latitude="form.latitude = $event"
+            @update:longitude="form.longitude = $event"
+          />
         </div>
         <DialogFooter>
           <Button type="button" variant="outline" @click="emit('update:open', false)">Annuler</Button>
