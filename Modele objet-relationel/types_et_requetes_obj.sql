@@ -1,11 +1,11 @@
 -- Création des types
-CREATE OR REPLACE TYPE IndicesQualite AS OBJECT (nom VARCHAR2(50), chiffre1 NUMBER, chiffre2 NUMBER);
+CREATE TYPE IndicesQualite AS OBJECT (nom VARCHAR2(50), chiffre1 NUMBER, chiffre2 NUMBER);
 /
-CREATE OR REPLACE TYPE EQUIPAGE AS OBJECT (nom VARCHAR2(50), fonction VARCHAR2(50));
+CREATE TYPE EQUIPAGE AS OBJECT (nom VARCHAR2(50), fonction VARCHAR2(50));
 /
-CREATE OR REPLACE TYPE indice_liste AS TABLE OF IndicesQualite;
+CREATE TYPE indice_liste AS TABLE OF IndicesQualite;
 /
-CREATE OR REPLACE TYPE equipage_list AS TABLE OF EQUIPAGE;
+CREATE TYPE equipage_list AS TABLE OF EQUIPAGE;
 /
 
 -- Modification table
