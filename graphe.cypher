@@ -22,8 +22,8 @@ CREATE (a)-[:VOL]->(b);
 
 MATCH path = (v1:Ville)-[:VOL*]->(v2:Ville)
 WHERE v1.nom <> v2.nom
-RETURN DISTINCT
+RETURN
     v1.nom AS Depart,
     v2.nom AS Arrivee,
-    length(path) AS Distance
-ORDER BY Depart;
+    min(length(path)) AS Distance
+ORDER BY Depart, Arrivee;
