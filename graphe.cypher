@@ -20,10 +20,8 @@ CREATE (a)-[:VOL]->(b);
 
 # Requete
 
-MATCH path = (v1:Ville)-[:VOL*]->(v2:Ville)
+MATCH (v1:Ville), (v2:Ville)
 WHERE v1.nom <> v2.nom
-RETURN
-    v1.nom AS Depart,
-    v2.nom AS Arrivee,
-    min(length(path)) AS Distance
+MATCH path = shortestPath((v1)-[:VOL*]->(v2))
+RETURN v1.nom AS Depart, v2.nom AS Arrivee, length(path) AS Distance
 ORDER BY Depart;
