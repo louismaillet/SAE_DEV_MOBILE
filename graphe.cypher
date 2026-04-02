@@ -26,4 +26,4 @@ RETURN
     v1.nom AS Depart,
     v2.nom AS Arrivee,
     min(length(path)) AS Distance
-ORDER BY Depart, Arrivee;
+ORDER BY Depart;
