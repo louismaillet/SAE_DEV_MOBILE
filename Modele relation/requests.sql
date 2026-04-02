@@ -33,9 +33,7 @@ WITH trajets (
         v.date_heure_arrivee
     FROM vol v
     WHERE v.ville_depart = 'Paris'
-
     UNION ALL
-
     SELECT
         v.aeroport_arriver,
         v.ville_arriver,
