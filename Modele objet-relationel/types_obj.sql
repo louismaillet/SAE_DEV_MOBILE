@@ -12,7 +12,3 @@ CREATE OR REPLACE TYPE equipage_list AS TABLE OF EQUIPAGE;
 ALTER TABLE VOL ADD (indices indice_liste, equipages equipage_list)
 NESTED TABLE indices STORE AS indices_store
 NESTED TABLE equipages STORE AS equipages_store;
-
--- Requêtes
-SELECT V.num_vol, E.fonction, COUNT(*) FROM VOL V, TABLE(V.equipages) E GROUP BY V.num_vol, E.fonction;
-SELECT V.num_vol, I.nom, (I.chiffre1 * I.chiffre2) as impact FROM VOL V, TABLE(V.indices) I;
