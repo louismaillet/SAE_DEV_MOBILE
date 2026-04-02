@@ -1,5 +1,4 @@
--- Création de la table VOL
-
+-- Création
 CREATE TABLE VOL (
     num_vol NUMBER NOT NULL,
     compagnie VARCHAR2(50) NOT NULL,
@@ -13,52 +12,23 @@ CREATE TABLE VOL (
     aeroport_arriver VARCHAR2(100) NOT NULL,
     terminal_arrivee VARCHAR2(10) NOT NULL,
     date_heure_arrivee TIMESTAMP NOT NULL,
-    
     PRIMARY KEY (compagnie, num_vol, date_heure_depart)
 );
 
--- Requêtes de recherche (Villes au départ de Paris)
+-- Requêtes
+-- Vols directs
+SELECT DISTINCT ville_arriver FROM VOL WHERE ville_depart = 'Paris';
 
--- 1. Vols directs
-SELECT DISTINCT ville_arriver 
-FROM VOL
-WHERE ville_depart = 'Paris';
+-- 1 correspondance
+SELECT DISTINCT V2.ville_arriver FROM VOL V1 JOIN VOL V2 ON V1.aeroport_arriver = V2.aeroport_depart
+WHERE V1.ville_depart = 'Paris' AND V2.date_heure_depart > V1.date_heure_arrivee AND V2.ville_arriver <> 'Paris';
 
--- 2. Vols avec UNE correspondance
-SELECT DISTINCT V2.ville_arriver
-FROM VOL V1
-JOIN VOL V2 ON V1.ville_arriver = V2.ville_depart 
-           AND V1.pays_arriver = V2.pays_depart
-WHERE V1.ville_depart = 'Paris'
-  AND V2.date_heure_depart > V1.date_heure_arrivee
-  AND V2.ville_arriver <> 'Paris';
-
--- 3. Vols avec DEUX correspondances
-SELECT DISTINCT V3.ville_arriver
-FROM VOL V1
-JOIN VOL V2 ON V1.ville_arriver = V2.ville_depart 
-           AND V1.pays_arriver = V2.pays_depart
-JOIN VOL V3 ON V2.ville_arriver = V3.ville_depart 
-           AND V2.pays_arriver = V3.pays_depart
-WHERE V1.ville_depart = 'Paris'
-  AND V2.date_heure_depart > V1.date_heure_arrivee
-  AND V3.date_heure_depart > V2.date_heure_arrivee
-  AND V3.ville_arriver <> 'Paris';
-
--- 4. Nombre quelconque de correspondances
-WITH villes_accessibles (ville_origine, ville_courante, date_heure_arrivee) AS (
-    SELECT ville_depart, ville_arriver, date_heure_arrivee
-    FROM VOL
-    WHERE ville_depart = 'Paris'
+-- n-correspondances (Récursif)
+WITH accessibles (v_dep, v_curr, h_arr) AS (
+    SELECT ville_depart, ville_arriver, date_heure_arrivee FROM VOL WHERE ville_depart = 'Paris'
     UNION ALL
-    SELECT va.ville_origine, v.ville_arriver, v.date_heure_arrivee
-    FROM villes_accessibles va
-    JOIN VOL v ON v.ville_depart = va.ville_courante
-              AND v.date_heure_depart >= va.date_heure_arrivee
+    SELECT a.v_dep, v.ville_arriver, v.date_heure_arrivee FROM accessibles a
+    JOIN VOL v ON v.ville_depart = a.v_curr AND v.date_heure_depart >= a.h_arr
 )
-CYCLE ville_courante SET est_cycle TO 'O' DEFAULT 'N'
-SELECT DISTINCT ville_courante AS ville_accessible
-FROM villes_accessibles
-WHERE ville_courante <> 'Paris'
-  AND est_cycle = 'N'
-ORDER BY ville_accessible;
+CYCLE v_curr SET est_cycle TO 'O' DEFAULT 'N'
+SELECT DISTINCT v_curr FROM accessibles WHERE v_curr <> 'Paris' AND est_cycle = 'N';

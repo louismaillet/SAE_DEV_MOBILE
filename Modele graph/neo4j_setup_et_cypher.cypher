@@ -1,20 +1,22 @@
-// Initialisation du Graphe (Noeuds et Relations)
-CREATE (:Ville {nom:"Paris"});
-CREATE (:Ville {nom:"Rio"});
-CREATE (:Ville {nom:"New York"});
-CREATE (:Ville {nom:"Tokyo"});
-CREATE (:Ville {nom:"Londres"});
+// Nettoyage de la base existante
+MATCH (n) DETACH DELETE n;
 
-MATCH (a:Ville {nom:"Paris"}), (b:Ville {nom:"Rio"}) CREATE (a)-[:VOL]->(b);
-MATCH (a:Ville {nom:"Paris"}), (b:Ville {nom:"New York"}) CREATE (a)-[:VOL]->(b);
-MATCH (a:Ville {nom:"New York"}), (b:Ville {nom:"Tokyo"}) CREATE (a)-[:VOL]->(b);
-MATCH (a:Ville {nom:"Londres"}), (b:Ville {nom:"Paris"}) CREATE (a)-[:VOL]->(b);
+// Création des nœuds (Villes)
+CREATE (p:Ville {nom:"Paris"}), 
+       (l:Ville {nom:"Londres"}), 
+       (m:Ville {nom:"Madrid"}), 
+       (ny:Ville {nom:"New York"}), 
+       (t:Ville {nom:"Tokyo"}), 
+       (r:Ville {nom:"Rio"}),
+       (s:Ville {nom:"Santiago"}), 
+       (d:Ville {nom:"Dubaï"}), 
+       (si:Ville {nom:"Singapour"});
 
-// Requête : Distances entre villes (Directes ou Indirectes)
-MATCH (v1:Ville), (v2:Ville)
-WHERE v1.nom <> v2.nom
-MATCH path = shortestPath((v1)-[:VOL*]->(v2))
-RETURN v1.nom AS Depart, 
-       v2.nom AS Arrivee, 
-       length(path) AS Distance
-ORDER BY Depart;
+// Création des relations (Vols directs)
+CREATE (p)-[:VOL]->(l), (p)-[:VOL]->(m), (p)-[:VOL]->(d);
+CREATE (l)-[:VOL]->(ny), (m)-[:VOL]->(r), (d)-[:VOL]->(si);
+CREATE (ny)-[:VOL]->(t), (r)-[:VOL]->(s), (si)-[:VOL]->(t);
+CREATE (s)-[:VOL]->(p);
+
+// Ajout d'un chemin alternatif pour tester le "shortestPath"
+CREATE (p)-[:VOL]->(ny);
